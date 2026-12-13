@@ -659,7 +659,7 @@ html.intro .hero h1 {
 
 /* ---------- the Hello / Let's Connect card, overlapping the section edge ---------- */
 .connect-card {
-  float: right; margin: 0 6px 1.6rem 1.6rem;
+  float: right; margin: 0 14px 1.6rem 1.6rem;
   width: 232px; padding: 1.1rem 1.15rem 1rem; border-radius: 20px;
   background: color-mix(in srgb, var(--bg-2) 88%, transparent);
   border: 1px solid var(--line-2); backdrop-filter: blur(10px);
