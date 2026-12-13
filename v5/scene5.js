@@ -494,11 +494,12 @@
       canvas.style.display = "";
       return m;
     }
+    visible = true;
     size();
     window.addEventListener("resize", size);
-    if ("IntersectionObserver" in window) {
-      new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }, { threshold: 0 }).observe(host);
-    }
+    /* layout can settle after this runs: re-measure once the page has painted */
+    requestAnimationFrame(size);
+    setTimeout(size, 400);
     window.addEventListener("pointermove", function (e) {
       var m = place();
       if (!m) return;
