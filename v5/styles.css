@@ -771,7 +771,7 @@ html.intro .hero h1 .wm { animation: wm-in .5s ease 1.7s both; }
   display: grid;
   grid-template-columns: minmax(0, 1fr) clamp(140px, 15vw, 190px);
   gap: clamp(1.4rem, 3vw, 3rem);
-  align-items: center;
+  align-items: end;
   max-width: 1140px;
   margin-inline: auto;
 }
@@ -800,13 +800,13 @@ html.intro .hero h1 .wm { animation: wm-in .5s ease 1.7s both; }
   justify-content: center;
   gap: .34rem;
   min-height: 86px;
-  padding: .9rem .7rem;
+  padding: .9rem .5rem;
   height: 100%;
   text-align: center;
 }
 .contact-list .contact-label { min-width: 0; }
-.contact-list .contact-value { font-size: .93rem; line-height: 1.25; }
-.contact-sphere-slot { position: relative; aspect-ratio: 1 / 1; min-height: 140px; }
+.contact-list .contact-value { font-size: .82rem; line-height: 1.3; overflow-wrap: anywhere; hyphens: none; }
+.contact-sphere-slot { position: relative; aspect-ratio: 1 / 1; min-height: 140px; align-self: end; }
 .contact-sphere { position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important;
   pointer-events: none; z-index: 0; opacity: .8; }
 
