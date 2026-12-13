@@ -87,9 +87,9 @@
       { geo: new THREE.SphereGeometry(1.05, 48, 32), mat: M.mint,    p: [-6.9, 3.1, 0.6] },
       { geo: new THREE.TorusKnotGeometry(0.75, 0.24, 120, 18), mat: M.chrome, p: [3.7, 1.9, -0.4] },
       { geo: new THREE.IcosahedronGeometry(0.95, 1), mat: M.clay,    p: [-6.1, -3.7, 1.4] },
-      { geo: roundedBox(1.35), mat: M.ink,                            p: [3.2, -2.0, 1.0] },
-      { geo: new THREE.CapsuleGeometry(0.5, 1.1, 12, 24), mat: M.glass, p: [2.6, 3.7, -1.6] },
-      { geo: new THREE.ConeGeometry(0.8, 1.6, 40), mat: M.pearl,      p: [-2.4, -4.3, -1.2] },
+      { geo: roundedBox(1.35), mat: M.ink,                            p: [3.0, -1.2, -1.4] },
+      { geo: new THREE.CapsuleGeometry(0.5, 1.1, 12, 24), mat: M.mint,  p: [1.6, 3.6, -1.6] },
+      { geo: new THREE.ConeGeometry(0.8, 1.6, 40), mat: M.pearl,      p: [-3.2, -5.0, -1.2] },
       { geo: new THREE.TorusGeometry(0.72, 0.26, 24, 64), mat: M.mint, p: [5.1, -0.3, 2.0] },
       { geo: new THREE.SphereGeometry(0.5, 32, 24), mat: M.chrome,    p: [2.5, 2.7, 1.9] }
     ];
