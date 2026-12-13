@@ -142,7 +142,9 @@
       var pxPerWorld = (h / 2) / (tan * asp * d);
       /* pick the first band that is really empty, top to bottom */
       var b1t = st ? st.bottom + 6 : 0, b1b = fig ? fig.top - 6 : 0;
-      var b2t = nav ? nav.bottom + 6 : 70, b2b = h1 ? h1.top - 6 : 190;
+      var eb = R(".hero .eyebrow"), yr = R(".hero-year");
+      var tops = [eb, yr, h1].filter(Boolean).map(function (r) { return r.top; });
+      var b2t = nav ? nav.bottom + 6 : 70, b2b = (tops.length ? Math.min.apply(null, tops) : 190) - 6;
       var top, bottom, nx = 0;
       if (b1b - b1t >= 44) { top = b1t; bottom = b1b; }
       else if (b2b - b2t >= 44) { top = b2t; bottom = b2b; nx = 0.28; }
