@@ -764,3 +764,104 @@ html.intro .hero h1 .wm { animation: wm-in .5s ease 1.7s both; }
   pointer-events: none; z-index: 0; opacity: .8; }
 .contact-card > *:not(.contact-sphere) { position: relative; z-index: 1; }
 .hero h1 .word { display: inline-block; white-space: nowrap; }
+
+/* ---------- contact: one grid, four equal pills, the sphere on its own column ---------- */
+.contact-card { text-align: center; }
+.contact-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(140px, 15vw, 190px);
+  gap: clamp(1.4rem, 3vw, 3rem);
+  align-items: center;
+  max-width: 1140px;
+  margin-inline: auto;
+}
+.contact-main { min-width: 0; }
+.contact-list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .9rem;
+  margin: clamp(1.8rem, 4vw, 2.8rem) 0 0;
+  padding: 0;
+  list-style: none;
+  border: 0;
+  justify-content: stretch;
+}
+.contact-list li {
+  border: 1px solid var(--line-2);
+  border-radius: 18px;
+  padding: 0;
+  transform: none !important;
+  overflow: hidden;
+}
+.contact-list a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .34rem;
+  min-height: 86px;
+  padding: .9rem .7rem;
+  height: 100%;
+  text-align: center;
+}
+.contact-list .contact-label { min-width: 0; }
+.contact-list .contact-value { font-size: .93rem; line-height: 1.25; }
+.contact-sphere-slot { position: relative; aspect-ratio: 1 / 1; min-height: 140px; }
+.contact-sphere { position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important;
+  pointer-events: none; z-index: 0; opacity: .8; }
+
+@media (max-width: 1080px) {
+  .contact-grid { grid-template-columns: minmax(0, 1fr); }
+  .contact-sphere-slot { display: none; }
+}
+@media (max-width: 820px) {
+  .contact-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 460px) {
+  .contact-list { grid-template-columns: minmax(0, 1fr); }
+  .contact-list a { min-height: 72px; }
+}
+
+/* ---------- the quiet line between About and Services ---------- */
+.statement {
+  padding: clamp(2.6rem, 6vw, 4.6rem) var(--gutter);
+  text-align: center;
+}
+.statement p {
+  font-family: "Fraunces", Georgia, serif;
+  font-style: italic;
+  font-size: clamp(1.15rem, 2.2vw, 1.7rem);
+  color: var(--text-2);
+  max-width: 34ch;
+  margin: 0 auto;
+  line-height: 1.35;
+}
+
+/* ---------- interaction: sweeps, lifts, presses (fine pointers only) ---------- */
+.site-nav a, .contact-list a { position: relative; }
+.site-nav a::after {
+  content: ""; position: absolute; inset-inline: 0; bottom: -5px; height: 1px;
+  background: var(--mint); transform: scaleX(0); transform-origin: left center;
+  transition: transform .38s cubic-bezier(.2,.7,.2,1);
+}
+.contact-list a::after {
+  content: ""; position: absolute; inset-inline: 22%; bottom: 14px; height: 1px;
+  background: var(--mint); transform: scaleX(0); transform-origin: center;
+  transition: transform .38s cubic-bezier(.2,.7,.2,1); opacity: .8;
+}
+.site-nav a:hover::after, .site-nav a:focus-visible::after,
+.contact-list a:hover::after, .contact-list a:focus-visible::after { transform: scaleX(1); }
+.btn { transition: transform .28s cubic-bezier(.2,.7,.2,1), background .25s ease, color .25s ease, box-shadow .3s ease; }
+.btn:active { transform: scale(.972); }
+.contact-list li, .card, .project { transition: transform .42s cubic-bezier(.2,.7,.2,1), border-color .3s ease, box-shadow .42s ease; }
+.contact-list li:hover, .card:hover, .project:hover {
+  border-color: color-mix(in srgb, var(--mint) 45%, var(--line-2));
+  box-shadow: 0 18px 44px rgba(0, 0, 0, .34);
+}
+.portrait-wrap img { will-change: transform; }
+
+@media (hover: none), (prefers-reduced-motion: reduce) {
+  .site-nav a::after, .contact-list a::after { transition: none; transform: scaleX(1); opacity: .35; }
+  .btn:active { transform: none; }
+  .contact-list li:hover, .card:hover, .project:hover { transform: none !important; box-shadow: none; }
+}
