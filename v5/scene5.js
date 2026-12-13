@@ -137,7 +137,7 @@
       camera.updateProjectionMatrix();
       var k = narrow ? 0.5 : 0.92;
       group.scale.setScalar(k);
-      group.position.y = narrow ? 2.6 : 0; /* lift the phone props above the copy column */
+      group.position.y = narrow ? 4.7 : 0; /* lift the phone props above the copy column */
     }
     size();
     window.addEventListener("resize", size);
