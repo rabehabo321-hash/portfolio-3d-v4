@@ -469,12 +469,29 @@
     scene.add(ball);
     var l1 = new THREE.DirectionalLight(0xffffff, 1.7); l1.position.set(3, 4, 6); scene.add(l1);
     var l2 = new THREE.DirectionalLight(0x35b98b, 1.1); l2.position.set(-4, -2, 3); scene.add(l2);
-    var tx = 1.0, ty = -0.2, x = 1.0, y = -0.2, visible = false;
-    function size() {
-      var r = host.getBoundingClientRect();
-      renderer.setSize(r.width, r.height, false);
-      camera.aspect = r.width / Math.max(1, r.height);
-      camera.updateProjectionMatrix();
+    var tx = 0, ty = 0, x = 0, y = 0, visible = false;
+    var RADIUS = 0.72;
+    function cardBox() { return host.getBoundingClientRect(); }
+    /* the sphere lives in the card's right margin: right of the widest text, inside the card */
+    function marginX() {
+      var r = cardBox();
+      var right = 0;
+      [].forEach.call(host.querySelectorAll("h2, .contact-lede"), function (el) {
+        if (el.classList.contains("contact-sphere")) return;
+        var b = el.getBoundingClientRect();
+        if (b.width > 0) right = Math.max(right, b.right - r.left);
+      });
+      var tanH = Math.tan(camera.fov * Math.PI / 360);
+      var radPx = (RADIUS / (tanH * camera.aspect * camera.position.z)) * (r.height / 2);
+      var lo = right + radPx + 14, hi = r.width - radPx - 10;
+      if (hi - lo < 8) return null;                 /* no room: hide rather than overlap */
+      return { px: (lo + hi) / 2, lo: lo, hi: hi, r: r, radPx: radPx, tanH: tanH };
+    }
+    function place() {
+      var m = marginX();
+      if (!m) { canvas.style.display = "none"; return null; }
+      canvas.style.display = "";
+      return m;
     }
     size();
     window.addEventListener("resize", size);
@@ -482,10 +499,17 @@
       new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }, { threshold: 0 }).observe(host);
     }
     window.addEventListener("pointermove", function (e) {
-      var r = host.getBoundingClientRect();
-      tx = 1.0 + ((e.clientX - r.left) / Math.max(1, r.width) - 0.5) * 1.5; /* keep it off the text column */
-      ty = -((e.clientY - r.top) / Math.max(1, r.height) - 0.5) * 1.1;
+      var m = place();
+      if (!m) return;
+      var px = Math.max(m.lo, Math.min(m.hi, (e.clientX - m.r.left)));
+      var ndc = (px / m.r.width) * 2 - 1;
+      tx = ndc * m.tanH * camera.aspect * camera.position.z;
+      ty = 0.55 - ((e.clientY - m.r.top) / Math.max(1, m.r.height) - 0.35) * 0.9; /* stays in the heading band */
     }, { passive: true });
+    var m0 = place();
+    if (m0) { var nd0 = (m0.px / m0.r.width) * 2 - 1; tx = x = nd0 * m0.tanH * camera.aspect * camera.position.z; }
+    window.addEventListener("scroll", function () { place(); }, { passive: true });
+
     (function loop() {
       requestAnimationFrame(loop);
       if (!visible || document.hidden) return;
@@ -537,8 +561,9 @@
   letters.forEach(function (l, i) { l.style.animationDelay = (i * STEP) + "ms"; });
   var t0 = performance.now(), total = letters.length * STEP + DUR;
   function place(now) {
-    var t = now - t0;
-    var i = Math.min(letters.length - 1, Math.floor(t / STEP));
+    var t = Math.max(0, (now || 0) - t0);
+    var i = Math.max(0, Math.min(letters.length - 1, Math.floor(t / STEP)));
+    if (!letters[i]) { cursor.remove(); return; }
     var r = letters[i].getBoundingClientRect(), hr = h1.getBoundingClientRect();
     cursor.style.transform = "translate(" + (r.left - hr.left + r.width * 0.55) + "px," + (r.top - hr.top) + "px)";
     cursor.style.height = r.height + "px";
