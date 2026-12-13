@@ -332,11 +332,20 @@
       { mark: "React", ink: "#0b1113", colour: 0x61dafb },
       { mark: "Excel", ink: "#ffffff", colour: 0x217346 }
     ];
-    var N = TOOLS.length, gap = 1.26;
+    /* on phone widths five keycaps are too small to read: show three, larger,
+       so each mark stays legible; the text list below still names all five */
+    var tiny = window.innerWidth < 640;
+    if (tiny) TOOLS = [TOOLS[0], TOOLS[2], TOOLS[3]];
+    var CAPW = tiny ? 1.72 : 1.06;
+    var CAPD = tiny ? 0.5 : 0.34;
+    var FACE = tiny ? 1.5 : 0.92;
+    var CAPY = 0.02;
+    var FACEY = CAPY + CAPD + 0.06;
+    var N = TOOLS.length, gap = tiny ? 2.15 : 1.26;
     for (var i = 0; i < N; i++) {
       var t = TOOLS[i];
       var capMat = new THREE.MeshStandardMaterial({ color: new THREE.Color(t.colour), roughness: 0.9, metalness: 0.02 });
-      var cap = new THREE.Mesh(keycap(1.06, 1.06, 0.34, 0.17), capMat);
+      var cap = new THREE.Mesh(keycap(CAPW, CAPW, CAPD, tiny ? 0.26 : 0.17), capMat);
       var x = (i - (N - 1) / 2) * gap;
 
       var cv = document.createElement("canvas");
@@ -352,15 +361,15 @@
       if (THREE.SRGBColorSpace) tex.colorSpace = THREE.SRGBColorSpace;
 
       var face = new THREE.Mesh(
-        new THREE.PlaneGeometry(0.92, 0.92),
+        new THREE.PlaneGeometry(FACE, FACE),
         new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, depthTest: false, side: THREE.DoubleSide })
       );
       face.rotation.x = -Math.PI / 2;
       face.renderOrder = 3;
-      face.position.set(x, 0.4, 0);
+      face.position.set(x, FACEY, 0);
       scene.add(face);
 
-      cap.position.set(x, 0.02, 0);
+      cap.position.set(x, CAPY, 0);
       cap.rotation.x = -0.2;
       face.rotation.z = 0;
       scene.add(cap);
@@ -395,9 +404,9 @@
       camera.lookAt(0, -0.05, 0);
       for (var k = 0; k < caps.length; k++) {
         var o = caps[k], dy = Math.sin(clock * 1.2 + o.phase) * 0.035;
-        o.cap.position.y = 0.02 + dy;
+        o.cap.position.y = CAPY + dy;
         o.cap.rotation.y = Math.sin(clock * 0.6 + k * 0.9) * 0.08;
-        o.face.position.y = 0.4 + dy;
+        o.face.position.y = FACEY + dy;
       }
       renderer.render(scene, camera);
     }
