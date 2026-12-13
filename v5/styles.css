@@ -539,7 +539,16 @@ html[lang="ar"] .contact-card h2 { font-family: "IBM Plex Sans Arabic", sans-ser
 /* ---------- the intro: an ink edge writes the name on ----------
    Under two seconds, finished instantly on scroll or key, and no animation at
    all under reduced motion (the CSS default is the finished state). */
-html.intro .hero h1 { position: relative; clip-path: inset(0 100% 0 0); filter: blur(7px); animation: rm-ink 1.15s cubic-bezier(.22,.61,.36,1) .12s forwards; }
+html.intro .hero h1 {
+  clip-path: none;
+  -webkit-mask-image: url("data:image/svg+xml;utf8,<svg xmlns=%27http://www.w3.org/2000/svg%27 width=%271200%27 height=%27320%27 preserveAspectRatio=%27none%27><defs><filter id=%27f%27 x=%27-6%%27 y=%27-6%%27 width=%27112%%27 height=%27112%%27><feTurbulence type=%27fractalNoise%27 baseFrequency=%270.018 0.045%27 numOctaves=%273%27 seed=%2711%27 result=%27n%27/><feDisplacementMap in=%27SourceGraphic%27 in2=%27n%27 scale=%2724%27 xChannelSelector=%27R%27 yChannelSelector=%27G%27/></filter></defs><path d=%27M0 0 H985 L975.8 0.0 L962.8 16.2 L962.0 29.2 L961.2 38.6 L978.2 52.3 L1008.3 68.2 L969.4 81.5 L940.5 93.7 L968.4 111.7 L978.4 127.7 L962.1 137.4 L981.2 153.9 L982.6 169.3 L995.3 187.1 L986.3 202.4 L974.0 219.4 L980.7 229.7 L949.1 240.4 L988.8 257.8 L995.2 270.3 L982.7 285.6 L983.7 305.0 L995.5 314.7 L985 320 H0 Z%27 filter=%27url(%23f)%27 fill=%27%23000%27/></svg>");
+  mask-image: url("data:image/svg+xml;utf8,<svg xmlns=%27http://www.w3.org/2000/svg%27 width=%271200%27 height=%27320%27 preserveAspectRatio=%27none%27><defs><filter id=%27f%27 x=%27-6%%27 y=%27-6%%27 width=%27112%%27 height=%27112%%27><feTurbulence type=%27fractalNoise%27 baseFrequency=%270.018 0.045%27 numOctaves=%273%27 seed=%2711%27 result=%27n%27/><feDisplacementMap in=%27SourceGraphic%27 in2=%27n%27 scale=%2724%27 xChannelSelector=%27R%27 yChannelSelector=%27G%27/></filter></defs><path d=%27M0 0 H985 L975.8 0.0 L962.8 16.2 L962.0 29.2 L961.2 38.6 L978.2 52.3 L1008.3 68.2 L969.4 81.5 L940.5 93.7 L968.4 111.7 L978.4 127.7 L962.1 137.4 L981.2 153.9 L982.6 169.3 L995.3 187.1 L986.3 202.4 L974.0 219.4 L980.7 229.7 L949.1 240.4 L988.8 257.8 L995.2 270.3 L982.7 285.6 L983.7 305.0 L995.5 314.7 L985 320 H0 Z%27 filter=%27url(%23f)%27 fill=%27%23000%27/></svg>");
+  -webkit-mask-size: 104% 100%;
+  mask-size: 104% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  animation: rm-brush 1.4s cubic-bezier(.3,.65,.3,1) .08s forwards;
+}
 html.intro .hero h1::after {
   content: ""; position: absolute; top: 8%; bottom: 8%; left: 0; width: 3px;
   background: var(--mint); filter: blur(1.2px); opacity: .95;
@@ -642,7 +651,7 @@ html.intro .hero h1 {
   mask-size: 104% 100%;
   -webkit-mask-repeat: no-repeat;
   mask-repeat: no-repeat;
-  animation: rm-brush 1.25s cubic-bezier(.3,.65,.3,1) .08s forwards;
+  animation: rm-brush 1.4s cubic-bezier(.3,.65,.3,1) .08s forwards;
 }
 @media (prefers-reduced-motion: reduce) {
   html.intro .hero h1 { -webkit-mask-image: none; mask-image: none; animation: none; clip-path: none; filter: none; }
@@ -650,7 +659,7 @@ html.intro .hero h1 {
 
 /* ---------- the Hello / Let's Connect card, overlapping the section edge ---------- */
 .connect-card {
-  float: right; margin: 0 0 1.6rem 1.6rem;
+  float: right; margin: 0 6px 1.6rem 1.6rem;
   width: 232px; padding: 1.1rem 1.15rem 1rem; border-radius: 20px;
   background: color-mix(in srgb, var(--bg-2) 88%, transparent);
   border: 1px solid var(--line-2); backdrop-filter: blur(10px);
