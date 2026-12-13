@@ -1397,6 +1397,19 @@ html.alt {
 html.alt body { background: var(--pitch-black); }
 html.alt .header { background: rgba(23, 26, 34, .88); }
 
+/* Arabic mirrors the hero photo to the left column so the copy never sits on the portrait */
+html[dir="rtl"] .home-photo {
+  inset: 108px 54% 0 0;
+  -webkit-mask-image: linear-gradient(to left, transparent 0%, #000 26%);
+  mask-image: linear-gradient(to left, transparent 0%, #000 26%);
+}
+@media (max-width: 700px) {
+  html[dir="rtl"] .home-photo {
+    inset: clamp(170px, 24vh, 220px) 0 0;
+    -webkit-mask-image: linear-gradient(to left, transparent 34%, #000 66%);
+    mask-image: linear-gradient(to left, transparent 34%, #000 66%);
+  }
+}
 html[dir="rtl"] .logo { direction: ltr; unicode-bidi: isolate; }
 html[dir="rtl"] .home-content .text { direction: ltr; unicode-bidi: isolate; display: inline-block; }
 html[lang="ar"] body,
