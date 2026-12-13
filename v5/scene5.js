@@ -467,6 +467,7 @@
       new THREE.MeshPhysicalMaterial({ color: 0xffffff, metalness: 1, roughness: 0.06, envMapIntensity: 1.3 })
     );
     scene.add(ball);
+    window.__rmBall = { ball: ball, camera: camera, renderer: renderer, host: host };
     var l1 = new THREE.DirectionalLight(0xffffff, 1.7); l1.position.set(3, 4, 6); scene.add(l1);
     var l2 = new THREE.DirectionalLight(0x35b98b, 1.1); l2.position.set(-4, -2, 3); scene.add(l2);
     var tx = 0, ty = 0, x = 0, y = 0, visible = false;
