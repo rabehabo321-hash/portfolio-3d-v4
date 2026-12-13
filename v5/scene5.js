@@ -111,7 +111,7 @@
     var SHADOW = shadowTex();
     var props = [];
     items.forEach(function (it, i) {
-      if (narrow && it.p[1] < -3) return; /* on phones the low props would land on the buttons */
+      if (narrow && it.p[1] < -1) return; /* on phones the low props would land on the buttons */
       var m = new THREE.Mesh(it.geo, it.mat);
       m.position.set(it.p[0], it.p[1], it.p[2]);
       m.rotation.set(i * 0.4, i * 0.7, i * 0.2);
@@ -137,7 +137,7 @@
       camera.updateProjectionMatrix();
       var k = narrow ? 0.5 : 0.92;
       group.scale.setScalar(k);
-      group.position.y = narrow ? 4.7 : 0; /* lift the phone props above the copy column */
+      group.position.y = narrow ? 6.4 : 0; /* lift the phone props above the copy column */
     }
     size();
     window.addEventListener("resize", size);
