@@ -143,3 +143,39 @@
   applyLang(lang);
   applyTheme(root.getAttribute("data-theme") || "dark", false);
 })();
+
+/* ---------- intro: the name writes itself on, then the hero settles ---------- */
+(function () {
+  "use strict";
+  var root = document.documentElement;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { root.classList.add("intro-done"); return; }
+  root.classList.add("intro");
+  var done = false;
+  function finish() {
+    if (done) return;
+    done = true;
+    root.classList.remove("intro");
+    root.classList.add("intro-done");
+    window.removeEventListener("scroll", onScroll);
+    window.removeEventListener("keydown", onKey);
+    window.removeEventListener("wheel", onScroll);
+  }
+  function onScroll() { if (window.scrollY > 24) finish(); }
+  function onKey(e) { if (e.key === "Escape" || e.key === " " || e.key === "Enter") finish(); }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("wheel", onScroll, { passive: true });
+  window.addEventListener("keydown", onKey);
+  setTimeout(finish, 2000);
+})();
+
+/* ---------- a little life on scroll: one number, used by CSS ---------- */
+(function () {
+  "use strict";
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var root = document.documentElement, y = 0, queued = false;
+  function apply() { queued = false; root.style.setProperty("--sy", String(y)); }
+  window.addEventListener("scroll", function () {
+    y = window.scrollY || 0;
+    if (!queued) { queued = true; requestAnimationFrame(apply); }
+  }, { passive: true });
+})();
