@@ -430,3 +430,102 @@
     window.addEventListener("resize", parallax);
     parallax();
   })();
+
+/* ---- the written name: per-letter reveal in the brand face, with an ink bloom
+   and a brush cursor. No mask, no font swap, nothing that can fail silently. ---- */
+(function () {
+  "use strict";
+  var h1 = document.querySelector(".hero h1");
+  if (!h1) return;
+  var ink = h1.querySelector(".ink");
+  if (ink) ink.remove();
+  var wms = [].slice.call(h1.querySelectorAll(".wm"));
+  if (!wms.length) return;
+  var letters = [];
+  wms.forEach(function (w) {
+    var txt = w.textContent;
+    w.textContent = "";
+    for (var i = 0; i < txt.length; i++) {
+      var ch = document.createElement("span");
+      ch.className = "ch";
+      ch.textContent = txt[i] === " " ? "\u00A0" : txt[i];
+      w.appendChild(ch);
+      letters.push(ch);
+    }
+  });
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduce) { h1.classList.add("written"); return; }
+  var STEP = 65, DUR = 420;
+  var cursor = document.createElement("span");
+  cursor.className = "brush-cursor";
+  cursor.setAttribute("aria-hidden", "true");
+  h1.appendChild(cursor);
+  h1.classList.add("writing");
+  letters.forEach(function (l, i) { l.style.animationDelay = (i * STEP) + "ms"; });
+  var t0 = performance.now(), total = letters.length * STEP + DUR;
+  function place(now) {
+    var t = now - t0;
+    var i = Math.min(letters.length - 1, Math.floor(t / STEP));
+    var r = letters[i].getBoundingClientRect(), hr = h1.getBoundingClientRect();
+    cursor.style.transform = "translate(" + (r.left - hr.left + r.width * 0.55) + "px," + (r.top - hr.top) + "px)";
+    cursor.style.height = r.height + "px";
+    if (t < total) requestAnimationFrame(place);
+    else { cursor.classList.add("gone"); setTimeout(function () { cursor.remove(); }, 420); }
+  }
+  requestAnimationFrame(place);
+  setTimeout(function () { h1.classList.add("written"); h1.classList.remove("writing"); }, total + 60);
+})();
+
+/* ---- contact: a chrome sphere that follows the pointer, damped ---- */
+(function () {
+  "use strict";
+  var host = document.querySelector(".contact-card") || document.querySelector("#contact");
+  if (!host) return;
+  if (!window.matchMedia("(pointer: fine)").matches) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var canvas = document.createElement("canvas");
+  canvas.className = "contact-sphere";
+  host.appendChild(canvas);
+  var renderer, scene, camera, ball, env;
+  try {
+    renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true });
+  } catch (e) { canvas.remove(); return; }
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  scene = new THREE.Scene();
+  camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
+  camera.position.set(0, 0, 6);
+  var pmrem = new THREE.PMREMGenerator(renderer);
+  try { env = pmrem.fromScene(new RoomEnvironment(), 0.04).texture; scene.environment = env; } catch (e) {}
+  ball = new THREE.Mesh(
+    new THREE.SphereGeometry(1.15, 64, 48),
+    new THREE.MeshPhysicalMaterial({ color: 0xffffff, metalness: 1, roughness: 0.06, envMapIntensity: 1.25 })
+  );
+  scene.add(ball);
+  var light = new THREE.DirectionalLight(0xffffff, 1.6); light.position.set(3, 4, 6); scene.add(light);
+  var key = new THREE.DirectionalLight(0x35b98b, 1.1); key.position.set(-4, -2, 3); scene.add(key);
+  var tx = 0, ty = 0, x = 0, y = 0, visible = false;
+  function size() {
+    var r = host.getBoundingClientRect();
+    renderer.setSize(r.width, r.height, false);
+    camera.aspect = r.width / Math.max(1, r.height);
+    camera.updateProjectionMatrix();
+  }
+  size();
+  window.addEventListener("resize", size);
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }, { threshold: 0 }).observe(host);
+  }
+  window.addEventListener("pointermove", function (e) {
+    var r = host.getBoundingClientRect();
+    tx = ((e.clientX - r.left) / Math.max(1, r.width) - 0.5) * 2.6;
+    ty = -((e.clientY - r.top) / Math.max(1, r.height) - 0.5) * 1.6;
+  }, { passive: true });
+  (function loop() {
+    requestAnimationFrame(loop);
+    if (!visible || document.hidden) return;
+    x += (tx - x) * 0.07; y += (ty - y) * 0.07;
+    ball.position.set(x, y, 0);
+    ball.rotation.y += 0.004;
+    renderer.render(scene, camera);
+  })();
+})();
