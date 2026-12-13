@@ -133,34 +133,35 @@
     function phonePlace() {
       if (!narrow || !props.length) return;
       var o = props[0];
-      camera.updateMatrixWorld(true); /* unproject needs a current matrixWorld */
+      camera.updateMatrixWorld(true);
       var stageTop = stage.getBoundingClientRect().top;
       var h = stage.clientHeight || window.innerHeight;
-      var R = function (sel) { var e = document.querySelector(sel); if (!e) return null; var r = e.getBoundingClientRect(); return { top: r.top - stageTop, bottom: r.bottom - stageTop, left: r.left, right: r.right }; };
+      var R = function (sel) { var e = document.querySelector(sel); if (!e) return null; var r = e.getBoundingClientRect(); return { top: r.top - stageTop, bottom: r.bottom - stageTop }; };
       var st = R(".hero .status"), fig = R(".portrait-wrap"), h1 = R(".hero h1"), nav = R("header") || R(".site-header") || R("nav");
-      var base = 1.05 * group.scale.x;              /* sphere radius in world units at this width */
-      function pxRadius(scale) {
-        var tan = Math.tan(camera.fov * Math.PI / 360);
-        return (base * scale) / (tan * camera.aspect * 10) * (h / 2);
-      }
-      /* 1. the band between the availability line and the portrait, full size */
-      var b1t = st ? st.bottom : 0, b1b = fig ? fig.top : 0, sc = 1, band = b1b - b1t;
-      if (!(band > pxRadius(1) * 2 + 18)) {
-        /* 2. the band above the wordmark, prop scaled down so it fits */
-        var b2t = nav ? nav.bottom + 6 : 70, b2b = h1 ? h1.top - 6 : 190;
-        if (b2b - b2t > pxRadius(0.55) * 2 + 10) { b1t = b2t; b1b = b2b; sc = 0.55; }
-        else { o.m.visible = false; if (o.sh) o.sh.visible = false; return; }   /* 3. no room: hide it */
-      }
+      var tan = Math.tan(camera.fov * Math.PI / 360), asp = camera.aspect, d = camera.position.z - 0.4, k = group.scale.x;
+      var pxPerWorld = (h / 2) / (tan * asp * d);
+      /* pick the first band that is really empty, top to bottom */
+      var b1t = st ? st.bottom + 6 : 0, b1b = fig ? fig.top - 6 : 0;
+      var b2t = nav ? nav.bottom + 6 : 70, b2b = h1 ? h1.top - 6 : 190;
+      var top, bottom, nx = 0;
+      if (b1b - b1t >= 44) { top = b1t; bottom = b1b; }
+      else if (b2b - b2t >= 44) { top = b2t; bottom = b2b; nx = 0.28; }
+      else { o.m.visible = false; if (o.sh) o.sh.visible = false; return; }
+      var band = bottom - top;
+      /* size the prop from the band it has to live in, so it can never reach the text */
+      var rWorld = (0.30 * band) / pxPerWorld;
+      var sc = Math.max(0.22, Math.min(1, rWorld / (1.05 * k)));
       o.m.visible = true;
       o.m.scale.setScalar(sc);
       if (o.sh) o.sh.visible = false;
-      var targetY = b1t + (b1b - b1t) * 0.5;
-      var v = new THREE.Vector3(0, 1 - 2 * (targetY / h), 0.5).unproject(camera);
-      var k = group.scale.x;
-      o.m.position.set(v.x / k, (v.y - group.position.y) / k, v.z / k);
+      var targetY = top + band * 0.5;
+      var ny = 1 - 2 * (targetY / h);
+      o.m.position.set((nx * tan * asp * d + camera.position.x) / k,
+                       ((ny * tan * d + camera.position.y) - group.position.y) / k,
+                       0.4 / k);
       o.y0 = o.m.position.y;
       o.ph = 0; o.sp = 0.06; o.ax = 0;
-      window.__rmBand = { top: Math.round(b1t), bottom: Math.round(b1b), y: Math.round(targetY), scale: sc };
+      window.__rmBand = { top: Math.round(top), bottom: Math.round(bottom), y: Math.round(targetY), scale: +sc.toFixed(2) };
     }
 
     function size() {
