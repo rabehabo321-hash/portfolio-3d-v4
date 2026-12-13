@@ -514,6 +514,7 @@
 
     (function loop() {
       requestAnimationFrame(loop);
+      if (window.__rmBall) { window.__rmBall.frames = (window.__rmBall.frames || 0) + 1; window.__rmBall.tx = tx; window.__rmBall.visible = visible; }
       if (!visible || document.hidden) return;
       x += (tx - x) * 0.07; y += (ty - y) * 0.07;
       ball.position.set(x, y, 0);
