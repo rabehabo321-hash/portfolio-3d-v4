@@ -133,6 +133,7 @@
     function phonePlace() {
       if (!narrow || !props.length) return;
       var o = props[0];
+      camera.updateMatrixWorld(true); /* unproject needs a current matrixWorld */
       var stageTop = stage.getBoundingClientRect().top;
       var h = stage.clientHeight || window.innerHeight;
       var R = function (sel) { var e = document.querySelector(sel); if (!e) return null; var r = e.getBoundingClientRect(); return { top: r.top - stageTop, bottom: r.bottom - stageTop, left: r.left, right: r.right }; };
