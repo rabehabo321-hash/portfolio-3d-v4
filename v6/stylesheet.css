@@ -1409,6 +1409,15 @@ html[dir="rtl"] .home-photo {
     -webkit-mask-image: linear-gradient(to left, transparent 34%, #000 66%);
     mask-image: linear-gradient(to left, transparent 34%, #000 66%);
   }
+  /* on phones the hero photo is full-bleed behind the copy, so Arabic gets a scrim on the copy's side */
+  html[dir="rtl"] .home-content::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: -28px -18px -30px -18px;
+    background: linear-gradient(to left, rgba(7, 7, 9, .95) 0%, rgba(7, 7, 9, .92) 58%, rgba(7, 7, 9, .55) 86%, rgba(7, 7, 9, .18) 100%);
+    border-radius: 14px;
+  }
 }
 html[dir="rtl"] .logo { direction: ltr; unicode-bidi: isolate; }
 html[dir="rtl"] .home-content .text { direction: ltr; unicode-bidi: isolate; display: inline-block; }
