@@ -83,17 +83,16 @@
       var g = new THREE.BoxGeometry(s, s, s, 4, 4, 4);
       return g;
     }
+    /* One family, five objects, one scale: mint ceramic and chrome, laid along a
+       loose diagonal that runs from the name out to the portrait and the right edge. */
     var items = [
-      { geo: new THREE.SphereGeometry(1.05, 48, 32), mat: M.mint,    p: [-6.9, 3.1, 0.6] },
-      { geo: new THREE.TorusKnotGeometry(0.75, 0.24, 120, 18), mat: M.chrome, p: [3.7, 1.9, -0.4], pn: [4.1, -9.6, -0.4] },
-      { geo: new THREE.IcosahedronGeometry(0.95, 1), mat: M.clay,    p: [-6.1, -3.7, 1.4] },
-      { geo: roundedBox(1.35), mat: M.ink,                            p: [3.0, -1.2, -1.4] },
-      { geo: new THREE.CapsuleGeometry(0.5, 1.1, 12, 24), mat: M.mint,  p: [1.6, 3.6, -1.6], pn: [0.2, -9.4, -1.6] },
-      { geo: new THREE.ConeGeometry(0.8, 1.6, 40), mat: M.pearl,      p: [-3.2, -5.0, -1.2] },
-      { geo: new THREE.TorusGeometry(0.72, 0.26, 24, 64), mat: M.mint, p: [5.1, -0.3, 2.0] },
-      { geo: new THREE.SphereGeometry(0.5, 32, 24), mat: M.chrome,    p: [2.5, 2.7, 1.9] }
+      { geo: new THREE.SphereGeometry(1.05, 48, 32),                  mat: M.mint,   p: [-6.6, 2.9, 0.4] },
+      { geo: new THREE.CapsuleGeometry(0.52, 1.15, 12, 24),           mat: M.mint,   p: [1.3, 3.3, -0.9] },
+      { geo: new THREE.TorusKnotGeometry(0.72, 0.23, 120, 18),        mat: M.chrome, p: [2.9, 1.7, -1.3] },
+      { geo: new THREE.TorusGeometry(0.74, 0.26, 24, 64),             mat: M.mint,   p: [5.6, 0.2, 0.6] },
+      { geo: new THREE.ConeGeometry(0.78, 1.6, 40),                   mat: M.pearl,  p: [4.9, -2.9, 1.0] }
     ];
-    if (narrow) items = [items[0]]; /* phones get one prop, placed in a laid-out band below the copy */
+    if (narrow) items = [items[0]]; /* phones: one prop, placed by measurement so it cannot touch text */
 
     /* a soft contact shadow under each prop so they sit on something */
     function shadowTex() {
@@ -207,6 +206,8 @@
     window.addEventListener("scroll", function () { sy = window.scrollY || 0; }, { passive: true });
     window.__rm = { scene: scene, camera: camera, renderer: renderer, env: envOK, props: props.length };
     if (reduce) { renderer.render(scene, camera); } else { frame(); }
+
+
   }).catch(function () { root.classList.add("no3d"); });
 })();
 
@@ -381,3 +382,51 @@
     };
   }).catch(function () {});
 })();
+
+/* ---- 3D in the sections ---- */
+  (function () {
+    "use strict";
+    var card = document.querySelector(".connect-card");
+    var fine = window.matchMedia("(pointer: fine)").matches;
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (card && fine && !reduce) {
+      var tX = 0, tY = 0, x = 0, y = 0, run = false;
+      function tick() {
+        x += (tX - x) * 0.12; y += (tY - y) * 0.12;
+        card.style.transform = "perspective(700px) rotateX(" + y.toFixed(2) + "deg) rotateY(" + x.toFixed(2) + "deg) translateZ(0)";
+        if (Math.abs(tX - x) > 0.02 || Math.abs(tY - y) > 0.02) requestAnimationFrame(tick); else run = false;
+      }
+      window.addEventListener("pointermove", function (e) {
+        var r = card.getBoundingClientRect();
+        if (r.bottom < -200 || r.top > innerHeight + 200) return;
+        var cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+        tX = Math.max(-7, Math.min(7, (e.clientX - cx) / 26));
+        tY = Math.max(-6, Math.min(6, -(e.clientY - cy) / 26));
+        if (!run) { run = true; requestAnimationFrame(tick); }
+      }, { passive: true });
+    }
+
+    var shots = [].slice.call(document.querySelectorAll(".project .card-visual"));
+    var toolsCv = document.getElementById("tools-scene");
+    function parallax() {
+      if (reduce) return;
+      var vh = innerHeight;
+      shots.forEach(function (el, i) {
+        var r = el.getBoundingClientRect();
+        if (r.bottom < -120 || r.top > vh + 120) return;
+        var k = (r.top + r.height / 2 - vh / 2) / vh;
+        var dir = i % 2 ? -1 : 1;
+        el.style.transform = "perspective(900px) rotateY(" + (dir * 7).toFixed(2) + "deg) rotateX(" + (-k * 5).toFixed(2) + "deg) translate3d(0," + (k * 18 * dir).toFixed(1) + "px,0)";
+      });
+      if (toolsCv) {
+        var tr = toolsCv.getBoundingClientRect();
+        if (tr.bottom > -160 && tr.top < vh + 160) {
+          var kk = (tr.top + tr.height / 2 - vh / 2) / vh;
+          toolsCv.style.transform = "perspective(1000px) rotateX(" + (6 + kk * 9).toFixed(2) + "deg) translate3d(0," + (kk * 26).toFixed(1) + "px,0)";
+        }
+      }
+    }
+    window.addEventListener("scroll", parallax, { passive: true });
+    window.addEventListener("resize", parallax);
+    parallax();
+  })();
