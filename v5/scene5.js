@@ -1,6 +1,7 @@
-/* v5 hero: a wide scattered scene of real 3D props around the name. Orthographic,
-   so framing is predictable at any aspect; props drift with scroll, settle once.
-   Real GLB models (see LICENCES.md), one matte light setup, DPR capped for phones. */
+/* v5 hero: the 3D is the design. Eight glossy forms in one physical-material
+   family (clearcoat, chrome, frosted glass, matte clay), lit by a generated room
+   environment, drifting on their own axes. Scroll dollies the camera through
+   them. Procedural, so it is a few KB and works offline; DPR capped for phones. */
 (function () {
   "use strict";
   var canvas = document.getElementById("scene");
@@ -8,7 +9,6 @@
   var root = document.documentElement;
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var narrow = window.innerWidth < 760;
-
   function hasWebGL() {
     try { var c = document.createElement("canvas");
       return !!(window.WebGLRenderingContext && (c.getContext("webgl") || c.getContext("experimental-webgl"))); }
@@ -18,110 +18,152 @@
 
   Promise.all([
     import("three"),
-    import("three/addons/loaders/GLTFLoader.js").catch(function () { return null; })
+    import("three/addons/environments/RoomEnvironment.js").catch(function () { return null; })
   ]).then(function (mods) {
-    var THREE = mods[0], GLTF = mods[1];
+    var THREE = mods[0], ROOM = mods[1];
     var stage = canvas.parentElement;
-    var renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true });
+    var renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true, powerPreference: "high-performance" });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
-    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    if (THREE.SRGBColorSpace) renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.1;
 
     var scene = new THREE.Scene();
-    var camera = new THREE.OrthographicCamera(-6, 6, 6, -6, 0.1, 100);
-    camera.position.set(0, 0, 14);
-    camera.lookAt(0, 0, 0);
+    var camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
+    camera.position.set(0, 0, 10);
 
-    scene.add(new THREE.HemisphereLight(0xf3ece0, 0x0b1113, 1.55));
-    var key = new THREE.DirectionalLight(0xfff4e2, 2.1);
-    key.position.set(3, 5, 6);
-    scene.add(key);
-    var rim = new THREE.DirectionalLight(0x35b98b, 0.5);
-    rim.position.set(-4, -2, 3);
-    scene.add(rim);
+    /* the environment is what makes the gloss read: a room probe, prefiltered */
+    var envOK = false;
+    try {
+      var pmrem = new THREE.PMREMGenerator(renderer);
+      pmrem.compileEquirectangularShader();
+      if (ROOM && ROOM.RoomEnvironment) {
+        scene.environment = pmrem.fromScene(new ROOM.RoomEnvironment(), 0.04).texture;
+        envOK = !!scene.environment;
+      }
+      if (!envOK) {
+        var ec = document.createElement("canvas");
+        ec.width = 512; ec.height = 256;
+        var ex = ec.getContext("2d");
+        var grad = ex.createLinearGradient(0, 0, 0, 256);
+        grad.addColorStop(0, "#fdf6e6"); grad.addColorStop(0.45, "#9fb2ab");
+        grad.addColorStop(0.55, "#22302d"); grad.addColorStop(1, "#0b1113");
+        ex.fillStyle = grad; ex.fillRect(0, 0, 512, 256);
+        ex.fillStyle = "rgba(255,255,255,0.95)"; ex.beginPath(); ex.arc(120, 52, 46, 0, 7); ex.fill();
+        ex.fillStyle = "rgba(53,185,139,0.9)"; ex.beginPath(); ex.arc(380, 74, 60, 0, 7); ex.fill();
+        var etex = new THREE.CanvasTexture(ec);
+        etex.mapping = THREE.EquirectangularReflectionMapping;
+        if (THREE.SRGBColorSpace) etex.colorSpace = THREE.SRGBColorSpace;
+        scene.environment = pmrem.fromEquirectangular(etex).texture;
+        envOK = !!scene.environment;
+      }
+      if ("environmentIntensity" in scene) scene.environmentIntensity = 1.2;
+    } catch (e) { root.classList.add("noenv"); }
+    root.classList.toggle("noenv", !envOK);
+    var key = new THREE.DirectionalLight(0xfff4e2, 1.6);
+    key.position.set(3, 5, 6); scene.add(key);
+    var rim = new THREE.DirectionalLight(0x35b98b, 1.0);
+    rim.position.set(-5, -2, 4); scene.add(rim);
 
-    var clay = new THREE.MeshStandardMaterial({ color: 0x5fd3a6, roughness: 0.88, metalness: 0.02 });
-    var clay2 = new THREE.MeshStandardMaterial({ color: 0x35b98b, roughness: 0.9, metalness: 0.02 });
-    var dark = new THREE.MeshStandardMaterial({ color: 0x4a5a55, roughness: 0.95, metalness: 0.02 });
+    var M = {
+      mint: new THREE.MeshPhysicalMaterial({ color: 0x35b98b, roughness: 0.28, metalness: 0.0, clearcoat: 1, clearcoatRoughness: 0.08 }),
+      chrome: new THREE.MeshPhysicalMaterial({ color: 0xdfe7e4, roughness: 0.06, metalness: 1 }),
+      clay: new THREE.MeshPhysicalMaterial({ color: 0x9ad7bf, roughness: 1, metalness: 0 }),
+      ink: new THREE.MeshPhysicalMaterial({ color: 0x121a1c, roughness: 0.15, metalness: 0.1, clearcoat: 1, clearcoatRoughness: 0.05 }),
+      pearl: new THREE.MeshPhysicalMaterial({ color: 0xf3ece0, roughness: 0.35, metalness: 0.0, clearcoat: 0.8, iridescence: 0.6, iridescenceIOR: 1.3 }),
+      glass: narrow
+        ? new THREE.MeshPhysicalMaterial({ color: 0xcdeee2, roughness: 0.35, metalness: 0.05, clearcoat: 1 })
+        : new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.12, metalness: 0, transmission: 0.92, thickness: 0.9, ior: 1.35, transparent: true })
+    };
 
     var group = new THREE.Group();
     scene.add(group);
 
-    /* scattered props, placed in the four corners so the name stays clear */
-    var props = [];
-    function add(mesh, nx, ny, s) {
-      mesh.position.set(nx, ny, 0);
-      mesh.scale.setScalar(s);
-      group.add(mesh);
-      props.push({ m: mesh, y0: ny, ph: props.length * 1.1, sp: 0.25 + props.length * 0.05 });
-      return mesh;
+    function roundedBox(s, r) {
+      var g = new THREE.BoxGeometry(s, s, s, 4, 4, 4);
+      return g;
     }
-    add(new THREE.Mesh(new THREE.TorusKnotGeometry(0.5, 0.17, 90, 14), clay), -4.4, 1.9, 1);
-    add(new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.9, 0.9), dark), 4.5, -1.9, 1);
-    add(new THREE.Mesh(new THREE.SphereGeometry(0.62, 32, 24), clay2), 4.2, 2.1, 1);
-    add(new THREE.Mesh(new THREE.IcosahedronGeometry(0.7, 0), clay), -4.3, -2.0, 1);
-    add(new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.5, 0.28, 40), dark), -2.4, -2.4, 1);
+    var items = [
+      { geo: new THREE.SphereGeometry(1.05, 48, 32), mat: M.mint,    p: [-3.3, 3.5, 0.6] },
+      { geo: new THREE.TorusKnotGeometry(0.75, 0.24, 120, 18), mat: M.chrome, p: [3.7, 1.9, -0.4] },
+      { geo: new THREE.IcosahedronGeometry(0.95, 1), mat: M.clay,    p: [-5.4, -1.9, 1.4] },
+      { geo: roundedBox(1.35), mat: M.ink,                            p: [3.2, -2.0, 1.0] },
+      { geo: new THREE.CapsuleGeometry(0.5, 1.1, 12, 24), mat: M.glass, p: [1.8, 3.4, -1.6] },
+      { geo: new THREE.ConeGeometry(0.8, 1.6, 40), mat: M.pearl,      p: [-1.5, -3.3, -1.2] },
+      { geo: new THREE.TorusGeometry(0.72, 0.26, 24, 64), mat: M.mint, p: [5.1, -0.3, 2.0] },
+      { geo: new THREE.SphereGeometry(0.5, 32, 24), mat: M.chrome,    p: [2.5, 2.7, 1.9] }
+    ];
+    if (narrow) items = items.slice(0, 6);
 
-    /* the real model: a glTF duck, loaded lazily from the inlined GLB */
-    if (GLTF && window.RM_DUCK) {
-      new GLTF.GLTFLoader().load(window.RM_DUCK, function (g) {
-        var m = g.scene;
-        var box = new THREE.Box3().setFromObject(m);
-        var size = new THREE.Vector3(); box.getSize(size);
-        var k = 2.0 / Math.max(size.x, size.y, size.z);
-        m.scale.setScalar(k);
-        m.position.set(0, 0, 0);
-        var wrap = new THREE.Group();
-        wrap.add(m);
-        wrap.traverse(function (o) { if (o.isMesh) { o.material.roughness = 0.75; o.material.metalness = 0.05; } });
-        add(wrap, 2.6, 2.2, 1);
-        wrap.rotation.y = -0.5;
-        render();
-      }, undefined, function () {});
+    /* a soft contact shadow under each prop so they sit on something */
+    function shadowTex() {
+      var c = document.createElement("canvas"); c.width = c.height = 128;
+      var x = c.getContext("2d");
+      var g = x.createRadialGradient(64, 64, 4, 64, 64, 62);
+      g.addColorStop(0, "rgba(0,0,0,0.55)");
+      g.addColorStop(0.55, "rgba(0,0,0,0.22)");
+      g.addColorStop(1, "rgba(0,0,0,0)");
+      x.fillStyle = g; x.fillRect(0, 0, 128, 128);
+      var t = new THREE.CanvasTexture(c);
+      if (THREE.SRGBColorSpace) t.colorSpace = THREE.SRGBColorSpace;
+      return t;
     }
+    var SHADOW = shadowTex();
+    var props = [];
+    items.forEach(function (it, i) {
+      var m = new THREE.Mesh(it.geo, it.mat);
+      m.position.set(it.p[0], it.p[1], it.p[2]);
+      m.rotation.set(i * 0.4, i * 0.7, i * 0.2);
+      group.add(m);
+      var sh = new THREE.Mesh(
+        new THREE.PlaneGeometry(2.4, 2.4),
+        new THREE.MeshBasicMaterial({ map: SHADOW, transparent: true, depthWrite: false, opacity: 0.9 })
+      );
+      sh.rotation.x = -Math.PI / 2;
+      sh.position.set(it.p[0], it.p[1] - 1.15, it.p[2]);
+      group.add(sh);
+      props.push({ m: m, sh: sh, y0: it.p[1], ph: i * 0.9, sp: 0.12 + (i % 4) * 0.05, ax: i % 3 });
+    });
 
     function size() {
       var w = stage.clientWidth || window.innerWidth, h = stage.clientHeight || window.innerHeight;
       renderer.setSize(w, h, false);
-      var half = narrow ? 7.2 : 6.0;
       var aspect = w / h;
-      camera.top = half; camera.bottom = -half;
-      camera.left = -half * aspect; camera.right = half * aspect;
+      camera.aspect = aspect;
+      /* keep the same world width at every width so the composition holds */
+      var halfW = narrow ? 5.2 : 7.4;
+      camera.fov = 2 * Math.atan((halfW / aspect) / 10) * 180 / Math.PI;
       camera.updateProjectionMatrix();
-      /* re-place props for the current framing */
-      for (var i = 0; i < props.length; i++) {
-        var p = props[i], fx = p.fx, fy = p.fy;
-        p.m.position.x = fx * half * aspect * 0.78;
-        p.m.position.y = fy * half * 0.72;
-        p.y0 = p.m.position.y;
-      }
-    }
-    /* store normalised corners */
-    var corners = [[-0.86, 0.62], [0.88, -0.55], [0.8, 0.7], [-0.84, -0.6], [-0.45, -0.82], [0.5, 0.72]];
-    for (var i = 0; i < props.length; i++) { props[i].fx = corners[i % corners.length][0]; props[i].fy = corners[i % corners.length][1]; }
-
-    var clock = 0, sy = 0;
-    function render() {
-      renderer.render(scene, camera);
-    }
-    function frame() {
-      requestAnimationFrame(frame);
-      if (document.hidden) return;
-      clock += 0.008;
-      for (var k = 0; k < props.length; k++) {
-        var o = props[k];
-        o.m.position.y = o.y0 + Math.sin(clock * 0.9 + o.ph) * 0.09;
-        o.m.rotation.y += 0.0016 * (1 + o.sp);
-        o.m.rotation.x = Math.sin(clock * 0.5 + o.ph) * 0.12;
-      }
-      group.rotation.z = sy * 0.00004;
-      render();
+      var k = narrow ? 0.6 : 0.92;
+      group.scale.setScalar(k);
     }
     size();
     window.addEventListener("resize", size);
-    window.addEventListener("scroll", function () { sy = window.scrollY || 0; }, { passive: true });
 
-    if (reduce) { render(); }
-    else { frame(); }
+    var clock = 0, sy = 0, camZ = 10;
+    function frame() {
+      requestAnimationFrame(frame);
+      if (document.hidden) return;
+      clock += 0.006;
+      for (var k = 0; k < props.length; k++) {
+        var o = props[k];
+        var dy = Math.sin(clock * 0.8 + o.ph) * 0.12;
+        o.m.position.y = o.y0 + dy;
+        if (o.sh) { o.sh.position.y = o.y0 - 1.15 + dy * 0.3; o.sh.scale.setScalar(1 - dy * 0.5); }
+        if (o.ax === 0) o.m.rotation.y += 0.004 + o.sp * 0.01;
+        else if (o.ax === 1) { o.m.rotation.x += 0.003; o.m.rotation.y += 0.002; }
+        else o.m.rotation.z += 0.003;
+      }
+      /* scroll dollies the camera through the props */
+      var target = 10 - Math.min(sy / (window.innerHeight || 1), 1.2) * 1.6;
+      camZ += (target - camZ) * 0.06;
+      camera.position.z = camZ;
+      camera.position.y = -sy * 0.0006;
+      renderer.render(scene, camera);
+    }
+    window.addEventListener("scroll", function () { sy = window.scrollY || 0; }, { passive: true });
+    window.__rm = { scene: scene, camera: camera, renderer: renderer, env: envOK, props: props.length };
+    if (reduce) { renderer.render(scene, camera); } else { frame(); }
   }).catch(function () { root.classList.add("no3d"); });
 })();
 
