@@ -223,3 +223,123 @@
     };
   }).catch(function () { /* the CSS poster stays */ });
 })();
+
+/* The tools row: five clay keycaps on a rounded plate, one matte material, the
+   same warm key light as the hero. Renders one still frame on reduced motion and
+   leaves the plate empty if WebGL is unavailable. */
+(function () {
+  "use strict";
+  var canvas = document.getElementById("tools-scene");
+  if (!canvas) return;
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var narrow = window.innerWidth < 760;
+  try {
+    var probe = document.createElement("canvas");
+    if (!(window.WebGLRenderingContext && (probe.getContext("webgl") || probe.getContext("experimental-webgl")))) return;
+  } catch (e) { return; }
+
+  import("https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js").then(function (THREE) {
+    var stage = canvas.parentElement;
+    var renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, narrow ? 1.5 : 2));
+
+    var scene = new THREE.Scene();
+    var camera = new THREE.PerspectiveCamera(36, 2.5, 0.1, 60);
+    camera.position.set(0, 2.05, 5.95);
+    camera.lookAt(0, 0.1, 0);
+
+    function tokens() {
+      var cs = getComputedStyle(document.documentElement);
+      return {
+        clay: (cs.getPropertyValue("--mint") || "#35b98b").trim(),
+        plate: (cs.getPropertyValue("--bg-2") || "#0e1416").trim(),
+        line: (cs.getPropertyValue("--line") || "rgba(255,255,255,.1)").trim()
+      };
+    }
+    var tk = tokens();
+
+    scene.add(new THREE.HemisphereLight(0xf3ece0, 0x0b1113, 1.0));
+    var key = new THREE.DirectionalLight(0xfff4e2, 1.45);
+    key.position.set(2.2, 4.4, 3.2);
+    scene.add(key);
+    var rim = new THREE.PointLight(new THREE.Color(tk.clay), 0.9, 12, 2);
+    rim.position.set(-2.6, 0.8, 2.4);
+    scene.add(rim);
+
+    /* rounded slab: a rounded rect shape, extruded with a bevel */
+    function keycap(w, d, h, r) {
+      var sh = new THREE.Shape();
+      var x = -w / 2, y = -d / 2;
+      sh.moveTo(x + r, y);
+      sh.lineTo(x + w - r, y); sh.absarc(x + w - r, y + r, r, -Math.PI / 2, 0);
+      sh.lineTo(x + w, y + d - r); sh.absarc(x + w - r, y + d - r, r, 0, Math.PI / 2);
+      sh.lineTo(x + r, y + d); sh.absarc(x + r, y + d - r, r, Math.PI / 2, Math.PI);
+      sh.lineTo(x, y + r); sh.absarc(x + r, y + r, r, Math.PI, Math.PI * 1.5);
+      var g = new THREE.ExtrudeGeometry(sh, { depth: h, bevelEnabled: true, bevelThickness: 0.05, bevelSize: 0.05, bevelSegments: 4, curveSegments: 10 });
+      g.rotateX(-Math.PI / 2);
+      return g;
+    }
+
+    var clay = new THREE.MeshStandardMaterial({ color: new THREE.Color(tk.clay), roughness: 0.92, metalness: 0.02 });
+    var plateMat = new THREE.MeshStandardMaterial({ color: new THREE.Color(tk.plate), roughness: 0.96, metalness: 0.0 });
+
+    var plate = new THREE.Mesh(keycap(6.9, 2.35, 0.18, 0.48), plateMat);
+    plate.position.set(0, -0.28, 0);
+    scene.add(plate);
+
+    var caps = [];
+    var N = 5, gap = 1.26;
+    for (var i = 0; i < N; i++) {
+      var cap = new THREE.Mesh(keycap(1.04, 1.04, 0.38, 0.24), clay);
+      cap.position.set((i - (N - 1) / 2) * gap, 0.02, 0);
+      cap.rotation.x = -0.2;
+      scene.add(cap);
+      caps.push(cap);
+    }
+
+    function size() {
+      var w = stage.clientWidth || 600, hh = stage.clientHeight || 240;
+      renderer.setSize(w, hh, false);
+      camera.aspect = w / hh;
+      camera.updateProjectionMatrix();
+    }
+    size();
+    window.addEventListener("resize", size);
+
+    var tx = 0, px = 0;
+    window.addEventListener("pointermove", function (e) {
+      tx = (e.clientX / window.innerWidth - 0.5) * 0.4;
+    }, { passive: true });
+
+    var visible = true;
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }, { threshold: 0 }).observe(stage);
+    }
+
+    var clock = 0;
+    function frame() {
+      requestAnimationFrame(frame);
+      if (!visible || document.hidden) return;
+      clock += 0.008;
+      px += (tx - px) * 0.05;
+      camera.position.x = px;
+      camera.lookAt(0, 0.1, 0);
+      for (var k = 0; k < caps.length; k++) {
+        caps[k].position.y = 0.02 + Math.sin(clock * 1.2 + k * 0.7) * 0.035;
+        caps[k].rotation.y = Math.sin(clock * 0.6 + k * 0.9) * 0.1;
+      }
+      renderer.render(scene, camera);
+    }
+    if (reduce) { renderer.render(scene, camera); } else { frame(); }
+
+    window.__rmTools = {
+      retheme: function () {
+        var t = tokens();
+        clay.color.set(t.clay);
+        plateMat.color.set(t.plate);
+        rim.color.set(t.clay);
+        renderer.render(scene, camera);
+      }
+    };
+  }).catch(function () {});
+})();
