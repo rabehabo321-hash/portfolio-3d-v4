@@ -456,14 +456,14 @@
     renderer.toneMappingExposure = 1.1;
     var scene = new THREE.Scene();
     var camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
-    camera.position.set(0, 0, 6);
+    camera.position.set(0, 0, 7.6);
     try {
       var pmrem = new THREE.PMREMGenerator(renderer);
       var envScene = ROOM ? new ROOM.RoomEnvironment() : new THREE.Scene();
       scene.environment = pmrem.fromScene(envScene, 0.04).texture;
     } catch (e) { console.warn("contact sphere env failed:", e && e.message); }
     var ball = new THREE.Mesh(
-      new THREE.SphereGeometry(1.12, 64, 48),
+      new THREE.SphereGeometry(0.98, 64, 48),
       new THREE.MeshPhysicalMaterial({ color: 0xffffff, metalness: 1, roughness: 0.06, envMapIntensity: 1.3 })
     );
     scene.add(ball);
@@ -483,8 +483,8 @@
     }
     window.addEventListener("pointermove", function (e) {
       var r = host.getBoundingClientRect();
-      tx = ((e.clientX - r.left) / Math.max(1, r.width) - 0.5) * 2.7;
-      ty = -((e.clientY - r.top) / Math.max(1, r.height) - 0.5) * 1.7;
+      tx = ((e.clientX - r.left) / Math.max(1, r.width) - 0.5) * 2.0;
+      ty = -((e.clientY - r.top) / Math.max(1, r.height) - 0.5) * 1.1;
     }, { passive: true });
     (function loop() {
       requestAnimationFrame(loop);
