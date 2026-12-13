@@ -77,7 +77,7 @@
        or the photo. ?robot=0 renders the stage without it. ---- */
     var robot = new THREE.Group();
     var visor = null, chest = null, ring = null;
-    if (!/[?&]robot=0/.test(location.search) && !narrow) {
+    if (!/[?&]robot=0/.test(location.search)) {
       var metal = new THREE.MeshStandardMaterial({ color: 0x46b08c, roughness: 0.9, metalness: 0.02 });
       var darkm = new THREE.MeshStandardMaterial({ color: 0x33403c, roughness: 0.95, metalness: 0.02 });
       var glow = new THREE.MeshBasicMaterial({ color: new THREE.Color(tk.point) });
@@ -123,8 +123,8 @@
       ring.position.y = 0.03;
       robot.add(ring);
 
-      robot.position.set(0.72, -1.87, -0.6);
-      robot.scale.setScalar(0.95);
+      robot.position.set(narrow ? 1.05 : 0.72, -1.87, narrow ? 0.55 : -0.6);
+      robot.scale.setScalar(narrow ? 0.82 : 0.95);
       robot.rotation.y = -0.4;
       scene.add(robot);
     }
@@ -268,6 +268,7 @@
   if (!canvas) return;
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var narrow = window.innerWidth < 760;
+  var tiny = window.innerWidth < 640;
   try {
     var probe = document.createElement("canvas");
     if (!(window.WebGLRenderingContext && (probe.getContext("webgl") || probe.getContext("experimental-webgl")))) return;
@@ -280,8 +281,8 @@
 
     var scene = new THREE.Scene();
     var camera = new THREE.PerspectiveCamera(36, 2.5, 0.1, 60);
-    camera.position.set(0, 3.0, 5.5);
-    camera.lookAt(0, -0.05, 0);
+    if (tiny) { camera.position.set(0, 5.6, 8.2); camera.lookAt(0, -0.3, 0); }
+    else { camera.position.set(0, 3.0, 5.5); camera.lookAt(0, -0.05, 0); }
 
     function tokens() {
       var cs = getComputedStyle(document.documentElement);
@@ -318,7 +319,7 @@
     var clay = new THREE.MeshStandardMaterial({ color: new THREE.Color(tk.clay), roughness: 0.92, metalness: 0.02 });
     var plateMat = new THREE.MeshStandardMaterial({ color: new THREE.Color(tk.plate), roughness: 0.96, metalness: 0.0 });
 
-    var plate = new THREE.Mesh(keycap(6.9, 2.35, 0.18, 0.48), plateMat);
+    var plate = new THREE.Mesh(tiny ? keycap(5.6, 4.2, 0.18, 0.44) : keycap(6.9, 2.35, 0.18, 0.48), plateMat);
     plate.position.set(0, -0.28, 0);
     scene.add(plate);
 
@@ -332,21 +333,23 @@
       { mark: "React", ink: "#0b1113", colour: 0x61dafb },
       { mark: "Excel", ink: "#ffffff", colour: 0x217346 }
     ];
-    /* on phone widths five keycaps are too small to read: show three, larger,
-       so each mark stays legible; the text list below still names all five */
-    var tiny = window.innerWidth < 640;
-    if (tiny) TOOLS = [TOOLS[0], TOOLS[2], TOOLS[3]];
-    var CAPW = tiny ? 1.72 : 1.06;
-    var CAPD = tiny ? 0.5 : 0.34;
-    var FACE = tiny ? 1.5 : 0.92;
+    /* on phone widths all five keycaps stay, in two rows, so every mark is
+       readable without the row overflowing a 360px screen */
+    var CAPW = tiny ? 1.45 : 1.06;
+    var CAPD = tiny ? 0.42 : 0.34;
+    var FACE = tiny ? 1.25 : 0.92;
     var CAPY = 0.02;
     var FACEY = CAPY + CAPD + 0.06;
-    var N = TOOLS.length, gap = tiny ? 2.15 : 1.26;
+    var N = TOOLS.length, gap = tiny ? 1.7 : 1.26;
     for (var i = 0; i < N; i++) {
       var t = TOOLS[i];
       var capMat = new THREE.MeshStandardMaterial({ color: new THREE.Color(t.colour), roughness: 0.9, metalness: 0.02 });
       var cap = new THREE.Mesh(keycap(CAPW, CAPW, CAPD, tiny ? 0.26 : 0.17), capMat);
-      var x = (i - (N - 1) / 2) * gap;
+      var x = (i - (N - 1) / 2) * gap, z = 0;
+      if (tiny) {
+        if (i < 3) { x = (i - 1) * gap; z = -1.0; }
+        else { x = (i - 3 - 0.5) * gap; z = 1.0; }
+      }
 
       var cv = document.createElement("canvas");
       cv.width = cv.height = 256;
@@ -370,10 +373,10 @@
       );
       face.rotation.x = -Math.PI / 2;
       face.renderOrder = 3;
-      face.position.set(x, FACEY, 0);
+      face.position.set(x, FACEY, z);
       scene.add(face);
 
-      cap.position.set(x, CAPY, 0);
+      cap.position.set(x, CAPY, z);
       cap.rotation.x = -0.2;
       face.rotation.z = 0;
       scene.add(cap);
