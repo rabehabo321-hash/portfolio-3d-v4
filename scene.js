@@ -353,7 +353,11 @@
       var ctx = cv.getContext("2d");
       ctx.clearRect(0, 0, 256, 256);
       ctx.fillStyle = t.ink;
-      ctx.font = "700 " + (t.mark.length > 3 ? 62 : 96) + "px 'IBM Plex Mono', ui-monospace, monospace";
+      var FONT = "'IBM Plex Mono', ui-monospace, monospace";
+      var fs = t.mark.length > 3 ? 62 : 96;
+      ctx.font = "700 " + fs + "px " + FONT;
+      var tw = ctx.measureText(t.mark).width;
+      if (tw > 218) { fs = Math.floor(fs * 218 / tw); ctx.font = "700 " + fs + "px " + FONT; }
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       ctx.fillText(t.mark, 128, 134);
