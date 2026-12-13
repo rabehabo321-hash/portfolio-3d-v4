@@ -1,45 +1,50 @@
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap');
 :root {
-    /* brand palette */
-    --charcoal: #1B2124;
-    --mint: #35B98B;
-    --paper: #FBFCFB;
-    --mint-ink: #1F7A5C;
-    --charcoal-raised: #222A2E;
-    --charcoal-deep: #141A1C;
+    /* palette taken from the v5 reference build */
+    --navy: #0b1113;
+    --navy-2: #0e1416;
+    --surface: #141d20;
+    --ink: #eef3f1;
+    --ink-2: #bccbc7;
+    --muted-v5: #93a8a4;
+    --mint: #35b98b;
+    --mint-2: #7ee7bd;
+    --mint-soft: rgba(53, 185, 139, 0.13);
+    --on-accent: #06110d;
 
-    --pitch-black: var(--charcoal);
-    --deep-black: var(--charcoal);
-    --web-black: rgba(251, 252, 251, 0.04);
-    --white: var(--paper);
-    --dark-slate: var(--charcoal-raised);
-    --muted-gray: #A9B4B1;
-    --midnight-blue: var(--charcoal);
-    --dark-navy: var(--charcoal-raised);
-    --steel-blue: var(--charcoal-raised);
+    --pitch-black: var(--navy);
+    --deep-black: var(--navy);
+    --midnight-blue: var(--navy);
+    --dark-slate: var(--surface);
+    --dark-navy: var(--surface);
+    --steel-blue: var(--surface);
+    --web-black: rgba(255, 255, 255, 0.04);
+    --white: var(--ink);
+    --muted-gray: var(--muted-v5);
     --light-blue: var(--mint);
-    --blue-glow: 0 0 28px rgba(53, 185, 139, 0.18);
-    --blue-shadow: 0 16px 40px var(--sh-strong);
     --cyan-accent: var(--mint);
-    --electric-blue: var(--mint);
-    --crimson: var(--mint-ink);
-    --ui-border: rgba(251, 252, 251, 0.12);
+    --electric-blue: var(--mint-2);
+    --crimson: var(--mint-2);
+    --blue-glow: 0 0 28px var(--mint-soft);
+    --blue-shadow: 0 16px 40px var(--sh-strong);
+    --ui-border: rgba(255, 255, 255, 0.10);
 
-    --header-bg: rgba(27, 33, 36, 0.88);
-    --panel-a: rgba(34, 42, 46, 0.82);
-    --panel-b: rgba(27, 33, 36, 0.72);
-    --track: rgba(169, 180, 177, 0.2);
-    --hero-g1: rgba(27, 33, 36, 0.78);
-    --hero-g2: rgba(27, 33, 36, 0.42);
-    --hero-g3: rgba(27, 33, 36, 0.5);
-    --hero-g4: rgba(20, 26, 28, 0.65);
-    --hero-m1: rgba(27, 33, 36, 0.12);
-    --hero-m2: rgba(20, 26, 28, 0.42);
-    --hero-m3: rgba(27, 33, 36, 0.24);
-    --sh-strong: rgba(8, 12, 13, 0.45);
-    --sh-mid: rgba(8, 12, 13, 0.32);
-    --sh-soft: rgba(8, 12, 13, 0.18);
-    --scrim-rgb: 27, 33, 36;
+    --header-bg: rgba(11, 17, 19, 0.88);
+    --panel-a: rgba(20, 29, 32, 0.88);
+    --panel-b: rgba(14, 20, 22, 0.72);
+    --track: rgba(147, 168, 164, 0.2);
+    --hero-g1: rgba(11, 17, 19, 0.78);
+    --hero-g2: rgba(14, 20, 22, 0.42);
+    --hero-g3: rgba(11, 17, 19, 0.5);
+    --hero-g4: rgba(9, 14, 16, 0.65);
+    --hero-m1: rgba(11, 17, 19, 0.12);
+    --hero-m2: rgba(9, 14, 16, 0.42);
+    --hero-m3: rgba(11, 17, 19, 0.24);
+    --sh-strong: rgba(0, 0, 0, 0.45);
+    --sh-mid: rgba(0, 0, 0, 0.32);
+    --sh-soft: rgba(0, 0, 0, 0.18);
+    --scrim-rgb: 11, 17, 19;
+    --charcoal-deep: #0a0f11;
 }
 
 .contact-icons .social-placeholder {
@@ -380,7 +385,7 @@ a:focus-visible,
     border: 1px solid var(--light-blue);
     border-radius: 6px;
     font-size: 16px;
-    color: var(--deep-black);
+    color: var(--on-accent);
     letter-spacing: 1px;
     text-decoration: none;
     font-weight: 600;
@@ -1001,7 +1006,7 @@ body.reveal-ready .row.reveal-on-scroll:hover {
 
 .contact-icons a:hover {
     background: var(--light-blue);
-    color: var(--deep-black);
+    color: var(--on-accent);
     box-shadow: var(--blue-glow);
     border-color: var(--electric-blue);
     transform: translateY(-3px) scale(1.06);
@@ -1070,7 +1075,7 @@ body.reveal-ready .row.reveal-on-scroll:hover {
     border: 1px solid var(--light-blue);
     border-radius: 6px;
     font-size: 18px;
-    color: var(--deep-black);
+    color: var(--on-accent);
     letter-spacing: 1px;
     text-decoration: none;
     font-weight: 600;
@@ -1406,75 +1411,57 @@ body.reveal-ready .reveal-on-scroll.is-visible {
   .v6-toggles #theme-toggle span { display: none; }
 }
 
-/* ---------- the light side of the brand: paper ground, charcoal ink, mint accent ---------- */
+/* ---------- light: v5's warm off-white, same cyan-mint accent ---------- */
 html.light {
-  --pitch-black: #FBFCFB;
-  --midnight-blue: #FBFCFB;
-  --deep-black: #FBFCFB;
-  --web-black: rgba(27, 33, 36, 0.04);
-  --white: #1B2124;
-  --dark-slate: #F1F4F2;
-  --dark-navy: #F1F4F2;
-  --steel-blue: #E7EDEA;
-  --muted-gray: #5A6663;
-  --light-blue: var(--mint);
-  --cyan-accent: var(--mint);
-  --electric-blue: var(--mint-ink);
-  --crimson: var(--mint-ink);
-  --ui-border: rgba(27, 33, 36, 0.14);
-  --blue-glow: 0 0 28px rgba(53, 185, 139, 0.16);
-  --header-bg: rgba(251, 252, 251, 0.88);
-  --panel-a: rgba(27, 33, 36, 0.05);
-  --panel-b: rgba(27, 33, 36, 0.03);
-  --track: rgba(27, 33, 36, 0.12);
-  --hero-g1: rgba(251, 252, 251, 0.96);
-  --hero-g2: rgba(251, 252, 251, 0.05);
-  --hero-g3: rgba(251, 252, 251, 0.08);
-  --hero-g4: rgba(251, 252, 251, 0.12);
-  --hero-m1: rgba(251, 252, 251, 0.10);
-  --hero-m2: rgba(251, 252, 251, 0.30);
-  --hero-m3: rgba(251, 252, 251, 0.18);
-  --sh-strong: rgba(27, 33, 36, 0.12);
-  --sh-mid: rgba(27, 33, 36, 0.09);
-  --sh-soft: rgba(27, 33, 36, 0.06);
-  --scrim-rgb: 251, 252, 251;
-  --charcoal-deep: #E9EEEC;
+  --pitch-black: #f7f3ea;
+  --midnight-blue: #f7f3ea;
+  --deep-black: #f7f3ea;
+  --dark-slate: #fffdf8;
+  --dark-navy: #fffdf8;
+  --steel-blue: rgba(23, 20, 15, 0.06);
+  --web-black: rgba(23, 20, 15, 0.04);
+  --white: #17140f;
+  --muted-gray: #6d6659;
+  --light-blue: #0f7a5a;
+  --cyan-accent: #0f7a5a;
+  --electric-blue: #0b6047;
+  --crimson: #0b6047;
+  --blue-glow: 0 0 28px rgba(15, 122, 90, 0.14);
+  --ui-border: rgba(23, 20, 15, 0.13);
+  --on-accent: #fffdf8;
+  --header-bg: rgba(247, 243, 234, 0.88);
+  --panel-a: #fffdf8;
+  --panel-b: rgba(23, 20, 15, 0.03);
+  --track: rgba(23, 20, 15, 0.10);
+  --hero-g1: rgba(247, 243, 234, 0.96);
+  --hero-g2: rgba(247, 243, 234, 0.05);
+  --hero-g3: rgba(247, 243, 234, 0.08);
+  --hero-g4: rgba(247, 243, 234, 0.12);
+  --hero-m1: rgba(247, 243, 234, 0.10);
+  --hero-m2: rgba(247, 243, 234, 0.30);
+  --hero-m3: rgba(247, 243, 234, 0.18);
+  --sh-strong: rgba(15, 22, 24, 0.12);
+  --sh-mid: rgba(15, 22, 24, 0.09);
+  --sh-soft: rgba(15, 22, 24, 0.06);
+  --scrim-rgb: 247, 243, 234;
+  --charcoal-deep: #efe9dd;
 }
-html.light body { background: var(--paper); color: var(--charcoal); }
+html.light body { background: var(--paper-bg, #f7f3ea); color: var(--white); }
+html.light .home { background-color: #f7f3ea; }
 /* in Arabic the photo sits on the left, so the paper wash must be gentle or the portrait disappears */
-html.light[dir="rtl"] { --hero-g1: rgba(251, 252, 251, 0.30); }
-html.light .home { background-color: var(--paper); }
-/* mint on paper is 2.4:1, so accent text on paper uses the same mint one step darker */
-html.light .navbar a.active,
-html.light .navbar a:hover,
-html.light .home-content h3 span,
-html.light .home-sci a,
-html.light .btn-box:hover,
-html.light .about-text h2 span,
-html.light .sub-title span,
-html.light .services-list > div > i,
-html.light .main-text h2 span,
-html.light .project-tags li,
-html.light .contact-text h2 span,
-html.light .contact-list a:hover,
-html.light .container1:hover .heading1 { color: var(--mint-ink); }
-html.light .btn-box,
-html.light .contact-icons a:hover,
-html.light .contact-form form .send { color: var(--charcoal); }
-html.light .contact-form form .send:hover { color: var(--mint-ink); }
-html.light .project-tags li { border-color: rgba(31, 122, 92, 0.35); }
-
+html.light[dir="rtl"] { --hero-g1: rgba(247, 243, 234, 0.30); }
+html.light .project-tags li { border-color: rgba(15, 122, 90, 0.35); }
 @media (max-width: 700px) {
-  /* on paper the full-bleed hero photo needs the same scrim on the copy side, in both directions */
+  /* on paper the full-bleed hero photo needs a scrim on the copy side, in both directions */
   html.light .home-content::before {
     content: "";
     position: absolute;
     z-index: -1;
     inset: -40px -46px -140px -46px;
-    background: linear-gradient(to right, rgba(251, 252, 251, .97) 0%, rgba(251, 252, 251, .95) 56%, rgba(251, 252, 251, .58) 82%, rgba(251, 252, 251, 0) 100%);
+    background: linear-gradient(to right, rgba(247, 243, 234, .97) 0%, rgba(247, 243, 234, .95) 56%, rgba(247, 243, 234, .58) 82%, rgba(247, 243, 234, 0) 100%);
   }
   html.light[dir="rtl"] .home-content::before {
-    background: linear-gradient(to left, rgba(251, 252, 251, .97) 0%, rgba(251, 252, 251, .95) 56%, rgba(251, 252, 251, .58) 82%, rgba(251, 252, 251, 0) 100%);
+    background: linear-gradient(to left, rgba(247, 243, 234, .97) 0%, rgba(247, 243, 234, .95) 56%, rgba(247, 243, 234, .58) 82%, rgba(247, 243, 234, 0) 100%);
   }
 }
 
@@ -1509,4 +1496,4 @@ html[lang="ar"] body,
 html[lang="ar"] h1, html[lang="ar"] h2, html[lang="ar"] h3,
 html[lang="ar"] p, html[lang="ar"] a, html[lang="ar"] span, html[lang="ar"] li {
   font-family: "IBM Plex Sans Arabic", "IBM Plex Sans", "Segoe UI", Tahoma, sans-serif;
-            }
+}
