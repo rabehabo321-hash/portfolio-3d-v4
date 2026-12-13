@@ -476,7 +476,7 @@
       camera.aspect = r.width / Math.max(1, r.height);
       camera.updateProjectionMatrix();
     }
-    var tx = 0, ty = 0, x = 0, y = 0, visible = false;
+    var tx = 0, ty = 0, x = 0, y = 0, visible = true;
     var RADIUS = 0.72;
     function cardBox() { return host.getBoundingClientRect(); }
     /* the sphere lives in the card's right margin: a fixed fraction of the card
