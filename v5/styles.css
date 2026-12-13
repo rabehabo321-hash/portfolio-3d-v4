@@ -778,7 +778,7 @@ html.intro .hero h1 .wm { animation: wm-in .5s ease 1.7s both; }
 .contact-main { min-width: 0; }
 .contact-list {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: 1.3fr 1fr 1.05fr 1fr;
   gap: .9rem;
   margin: clamp(1.8rem, 4vw, 2.8rem) 0 0;
   padding: 0;
@@ -805,7 +805,7 @@ html.intro .hero h1 .wm { animation: wm-in .5s ease 1.7s both; }
   text-align: center;
 }
 .contact-list .contact-label { min-width: 0; }
-.contact-list .contact-value { font-size: .82rem; line-height: 1.3; overflow-wrap: anywhere; hyphens: none; }
+.contact-list .contact-value { font-size: .82rem; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
 .contact-sphere-slot { position: relative; aspect-ratio: 1 / 1; min-height: 140px; align-self: end; }
 .contact-sphere { position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important;
   pointer-events: none; z-index: 0; opacity: .8; }
