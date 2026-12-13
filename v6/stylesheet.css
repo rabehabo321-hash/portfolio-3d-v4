@@ -1438,6 +1438,7 @@ html.light {
   --sh-mid: rgba(27, 33, 36, 0.09);
   --sh-soft: rgba(27, 33, 36, 0.06);
   --scrim-rgb: 251, 252, 251;
+  --charcoal-deep: #E9EEEC;
 }
 html.light body { background: var(--paper); color: var(--charcoal); }
 html.light .home { background-color: var(--paper); }
@@ -1455,7 +1456,10 @@ html.light .project-tags li,
 html.light .contact-text h2 span,
 html.light .contact-list a:hover,
 html.light .container1:hover .heading1 { color: var(--mint-ink); }
-html.light .btn-box { color: var(--charcoal); }
+html.light .btn-box,
+html.light .contact-icons a:hover,
+html.light .contact-form form .send { color: var(--charcoal); }
+html.light .contact-form form .send:hover { color: var(--mint-ink); }
 html.light .project-tags li { border-color: rgba(31, 122, 92, 0.35); }
 
 @media (max-width: 700px) {
