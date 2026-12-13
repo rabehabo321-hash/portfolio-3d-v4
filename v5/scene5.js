@@ -431,58 +431,6 @@
     parallax();
   })();
 
-/* ---- the written name: per-letter reveal in the brand face, with an ink bloom
-   and a brush cursor. No mask, no font swap, nothing that can fail silently. ---- */
-(function () {
-  "use strict";
-  var h1 = document.querySelector(".hero h1");
-  if (!h1) return;
-  var ink = h1.querySelector(".ink");
-  if (ink) ink.remove();
-  var wms = [].slice.call(h1.querySelectorAll(".wm"));
-  if (!wms.length) return;
-  var letters = [];
-  wms.forEach(function (w) {
-    var txt = w.textContent;
-    w.textContent = "";
-    txt.split(/(\s+)/).forEach(function (part) {
-      if (!part) return;
-      if (/^\s+$/.test(part)) { w.appendChild(document.createTextNode(" ")); return; }
-      var word = document.createElement("span");
-      word.className = "word";
-      for (var i = 0; i < part.length; i++) {
-        var ch = document.createElement("span");
-        ch.className = "ch";
-        ch.textContent = part[i];
-        word.appendChild(ch);
-        letters.push(ch);
-      }
-      w.appendChild(word);
-    });
-  });
-  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (reduce) { h1.classList.add("written"); return; }
-  var STEP = 65, DUR = 420;
-  var cursor = document.createElement("span");
-  cursor.className = "brush-cursor";
-  cursor.setAttribute("aria-hidden", "true");
-  h1.appendChild(cursor);
-  h1.classList.add("writing");
-  letters.forEach(function (l, i) { l.style.animationDelay = (i * STEP) + "ms"; });
-  var t0 = performance.now(), total = letters.length * STEP + DUR;
-  function place(now) {
-    var t = now - t0;
-    var i = Math.min(letters.length - 1, Math.floor(t / STEP));
-    var r = letters[i].getBoundingClientRect(), hr = h1.getBoundingClientRect();
-    cursor.style.transform = "translate(" + (r.left - hr.left + r.width * 0.55) + "px," + (r.top - hr.top) + "px)";
-    cursor.style.height = r.height + "px";
-    if (t < total) requestAnimationFrame(place);
-    else { cursor.classList.add("gone"); setTimeout(function () { cursor.remove(); }, 420); }
-  }
-  requestAnimationFrame(place);
-  setTimeout(function () { h1.classList.add("written"); h1.classList.remove("writing"); }, total + 60);
-})();
-
 /* ---- contact: a chrome sphere that follows the pointer, damped ---- */
 (function () {
   "use strict";
@@ -535,4 +483,56 @@
     ball.rotation.y += 0.004;
     renderer.render(scene, camera);
   })();
+})();
+
+/* ---- the written name: per-letter reveal in the brand face, with an ink bloom
+   and a brush cursor. No mask, no font swap, nothing that can fail silently. ---- */
+(function () {
+  "use strict";
+  var h1 = document.querySelector(".hero h1");
+  if (!h1) return;
+  var ink = h1.querySelector(".ink");
+  if (ink) ink.remove();
+  var wms = [].slice.call(h1.querySelectorAll(".wm"));
+  if (!wms.length) return;
+  var letters = [];
+  wms.forEach(function (w) {
+    var txt = w.textContent;
+    w.textContent = "";
+    txt.split(/(\s+)/).forEach(function (part) {
+      if (!part) return;
+      if (/^\s+$/.test(part)) { w.appendChild(document.createTextNode(" ")); return; }
+      var word = document.createElement("span");
+      word.className = "word";
+      for (var i = 0; i < part.length; i++) {
+        var ch = document.createElement("span");
+        ch.className = "ch";
+        ch.textContent = part[i];
+        word.appendChild(ch);
+        letters.push(ch);
+      }
+      w.appendChild(word);
+    });
+  });
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduce) { h1.classList.add("written"); return; }
+  var STEP = 65, DUR = 420;
+  var cursor = document.createElement("span");
+  cursor.className = "brush-cursor";
+  cursor.setAttribute("aria-hidden", "true");
+  h1.appendChild(cursor);
+  h1.classList.add("writing");
+  letters.forEach(function (l, i) { l.style.animationDelay = (i * STEP) + "ms"; });
+  var t0 = performance.now(), total = letters.length * STEP + DUR;
+  function place(now) {
+    var t = now - t0;
+    var i = Math.min(letters.length - 1, Math.floor(t / STEP));
+    var r = letters[i].getBoundingClientRect(), hr = h1.getBoundingClientRect();
+    cursor.style.transform = "translate(" + (r.left - hr.left + r.width * 0.55) + "px," + (r.top - hr.top) + "px)";
+    cursor.style.height = r.height + "px";
+    if (t < total) requestAnimationFrame(place);
+    else { cursor.classList.add("gone"); setTimeout(function () { cursor.remove(); }, 420); }
+  }
+  requestAnimationFrame(place);
+  setTimeout(function () { h1.classList.add("written"); h1.classList.remove("writing"); }, total + 60);
 })();
