@@ -1401,3 +1401,12 @@ html.light {
 html.light body { background: var(--pitch-black); color: var(--white); }
 html.light .header { background: rgba(255, 255, 255, .86); }
 html.light .home-photo { filter: none; }
+
+/* Arabic reads right to left; the brand mark and the role word stay Latin */
+html[dir="rtl"] .logo { direction: ltr; unicode-bidi: isolate; }
+html[dir="rtl"] .home-content .text { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+html[lang="ar"] body,
+html[lang="ar"] h1, html[lang="ar"] h2, html[lang="ar"] h3,
+html[lang="ar"] p, html[lang="ar"] a, html[lang="ar"] span, html[lang="ar"] li {
+  font-family: "Noto Kufi Arabic", "Segoe UI", Tahoma, "Geeza Pro", sans-serif;
+}
