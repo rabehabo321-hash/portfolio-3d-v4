@@ -90,7 +90,7 @@
       { geo: new THREE.CapsuleGeometry(0.52, 1.15, 12, 24),           mat: M.mint,   p: [1.3, 3.3, -0.9] },
       { geo: new THREE.TorusKnotGeometry(0.72, 0.23, 120, 18),        mat: M.chrome, p: [2.9, 1.7, -1.3] },
       { geo: new THREE.TorusGeometry(0.74, 0.26, 24, 64),             mat: M.mint,   p: [5.6, 0.2, 0.6] },
-      { geo: new THREE.ConeGeometry(0.78, 1.6, 40),                   mat: M.pearl,  p: [4.9, -2.9, 1.0] }
+      { geo: new THREE.ConeGeometry(0.78, 1.6, 40),                   mat: M.pearl,  p: [5.9, -3.3, 1.0] }
     ];
     if (narrow) items = [items[0]]; /* phones: one prop, placed by measurement so it cannot touch text */
 
