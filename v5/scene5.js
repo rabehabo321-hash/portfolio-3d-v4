@@ -479,44 +479,39 @@
     var tx = 0, ty = 0, x = 0, y = 0, visible = false;
     var RADIUS = 0.72;
     function cardBox() { return host.getBoundingClientRect(); }
-    /* the sphere lives in the card's right margin: right of the widest text, inside the card */
-    function marginX() {
-      var r = cardBox();
-      var right = 0;
-      [].forEach.call(host.querySelectorAll("h2, .contact-lede"), function (el) {
-        if (el.classList.contains("contact-sphere")) return;
-        var b = el.getBoundingClientRect();
-        if (b.width > 0) right = Math.max(right, b.right - r.left);
-      });
-      var tanH = Math.tan(camera.fov * Math.PI / 360);
-      var radPx = (RADIUS / (tanH * camera.aspect * camera.position.z)) * (r.height / 2);
-      var lo = right + radPx + 14, hi = r.width - radPx - 10;
-      if (hi - lo < 8) return null;                 /* no room: hide rather than overlap */
-      return { px: (lo + hi) / 2, lo: lo, hi: hi, r: r, radPx: radPx, tanH: tanH };
-    }
-    function place() {
-      var m = marginX();
-      if (!m) { canvas.style.display = "none"; return null; }
+    /* the sphere lives in the card's right margin: a fixed fraction of the card
+       width, nudged by the pointer. Hidden when the card is too narrow to hold it
+       clear of the centred text. */
+    function frameBox() {
+      var r = host.getBoundingClientRect();
+      if (r.width < 820 || r.height < 200) { canvas.style.display = "none"; return null; }
       canvas.style.display = "";
-      return m;
+      return r;
     }
-    visible = true;
+    var tanH = Math.tan(camera.fov * Math.PI / 360);
+    function worldX(px, r) {
+      var ndc = (px / Math.max(1, r.width)) * 2 - 1;
+      return ndc * tanH * camera.aspect * camera.position.z;
+    }
     size();
     window.addEventListener("resize", size);
-    /* layout can settle after this runs: re-measure once the page has painted */
     requestAnimationFrame(size);
     setTimeout(size, 400);
     window.addEventListener("pointermove", function (e) {
-      var m = place();
-      if (!m) return;
-      var px = Math.max(m.lo, Math.min(m.hi, (e.clientX - m.r.left)));
-      var ndc = (px / m.r.width) * 2 - 1;
-      tx = ndc * m.tanH * camera.aspect * camera.position.z;
-      ty = 0.55 - ((e.clientY - m.r.top) / Math.max(1, m.r.height) - 0.35) * 0.9; /* stays in the heading band */
+      var r = frameBox();
+      if (!r) return;
+      var base = r.width * 0.9 + ((e.clientX - r.left) / Math.max(1, r.width) - 0.5) * r.width * 0.05;
+      var px = Math.max(r.width * 0.84, Math.min(r.width * 0.96, base));
+      tx = worldX(px, r);
+      ty = 0.6 - ((e.clientY - r.top) / Math.max(1, r.height) - 0.3) * 0.8;
     }, { passive: true });
-    var m0 = place();
-    if (m0) { var nd0 = (m0.px / m0.r.width) * 2 - 1; tx = x = nd0 * m0.tanH * camera.aspect * camera.position.z; }
-    window.addEventListener("scroll", function () { place(); }, { passive: true });
+    (function initPlace() {
+      var r = frameBox();
+      if (!r) return;
+      tx = x = worldX(r.width * 0.9, r);
+      ty = y = 0.6;
+    })();
+    window.addEventListener("scroll", function () { frameBox(); }, { passive: true });
 
     (function loop() {
       requestAnimationFrame(loop);
