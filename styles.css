@@ -460,7 +460,10 @@ html[lang="ar"] .hero h1 em { font-family: "IBM Plex Sans Arabic", sans-serif; f
 @media (max-width: 760px) {
   .two-col { grid-template-columns: 1fr; gap: 2.6rem; }
   .contact-list li:nth-child(odd), .contact-list li:nth-child(3) { transform: none; }
-  .prop-page { min-height: 55vh; }
+  /* on a phone the near-empty page was a 430px void with the quote drifting out
+     of view; it collapses to a compact quote band instead */
+  .prop-page { min-height: 0; padding-block: 64px; gap: 1.1rem; }
+  .prop-page .prop-dot, .prop-page .prop-line { transform: none; }
 }
 
 /* ---------- project cards, in the reference's card family ----------
@@ -559,3 +562,8 @@ html.intro .hero .portrait { opacity: 0; animation: rm-fade .9s ease .6s forward
 /* ---------- scroll life: the almost-empty page drifts, nothing else moves ---------- */
 .prop-page .prop-dot { transform: translateY(calc(var(--sy, 0) * -0.012px)); }
 .prop-page .prop-line { transform: translateY(calc(var(--sy, 0) * -0.02px)); }
+
+/* ---------- phone layout for the two-row tool plate (last so it wins) ---------- */
+@media (max-width: 640px) {
+  .tools-stage { aspect-ratio: 1 / 1; }
+}
