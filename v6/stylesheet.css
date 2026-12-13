@@ -1441,6 +1441,8 @@ html.light {
   --charcoal-deep: #E9EEEC;
 }
 html.light body { background: var(--paper); color: var(--charcoal); }
+/* in Arabic the photo sits on the left, so the paper wash must be gentle or the portrait disappears */
+html.light[dir="rtl"] { --hero-g1: rgba(251, 252, 251, 0.30); }
 html.light .home { background-color: var(--paper); }
 /* mint on paper is 2.4:1, so accent text on paper uses the same mint one step darker */
 html.light .navbar a.active,
