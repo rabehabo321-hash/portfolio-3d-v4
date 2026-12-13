@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img">
+  <defs>
+    <linearGradient id="backdrop" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#070709"/>
+      <stop offset="1" stop-color="#111318"/>
+    </linearGradient>
+    <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#111c2e"/>
+      <stop offset="1" stop-color="#080a0f"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#backdrop)"/>
+  <circle cx="198" cy="236" r="146" fill="#00d2ff" opacity=".06"/>
+  <circle cx="602" cy="245" r="174" fill="#ff1e43" opacity=".05"/>
+  <rect x="278" y="31" width="244" height="438" rx="39" fill="#111c2e"/>
+  <rect x="289" y="43" width="222" height="414" rx="30" fill="#0f0f14"/>
+  <rect x="355" y="51" width="90" height="16" rx="8" fill="#303642"/>
+  <rect x="305" y="83" width="190" height="126" rx="20" fill="url(#screen)"/>
+  <circle cx="400" cy="142" r="36" fill="#fff" opacity=".14"/>
+  <path d="M380 145l15 15 29-35" fill="none" stroke="#00d2ff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="324" y="101" width="88" height="7" rx="3.5" fill="#fff" opacity=".74"/>
+  <rect x="324" y="117" width="56" height="6" rx="3" fill="#fff" opacity=".44"/>
+  <rect x="305" y="228" width="190" height="14" rx="7" fill="#ffffff"/>
+  <rect x="305" y="252" width="128" height="7" rx="3.5" fill="#687080"/>
+  <rect x="305" y="278" width="190" height="56" rx="13" fill="#111318" stroke="#303642"/>
+  <circle cx="333" cy="306" r="13" fill="#00d2ff"/>
+  <rect x="356" y="295" width="86" height="7" rx="3.5" fill="#ffffff"/>
+  <rect x="356" y="310" width="113" height="6" rx="3" fill="#687080"/>
+  <rect x="305" y="345" width="190" height="56" rx="13" fill="#111318" stroke="#303642"/>
+  <circle cx="333" cy="373" r="13" fill="#ff1e43"/>
+  <rect x="356" y="362" width="77" height="7" rx="3.5" fill="#ffffff"/>
+  <rect x="356" y="377" width="113" height="6" rx="3" fill="#687080"/>
+  <rect x="324" y="417" width="152" height="18" rx="9" fill="#00d2ff"/>
+  <text x="400" y="487" text-anchor="middle" fill="#00d2ff" font-family="Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="2">MOBILE APP CONCEPT PREVIEW</text>
+</svg>
