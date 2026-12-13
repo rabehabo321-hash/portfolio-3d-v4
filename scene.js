@@ -147,6 +147,40 @@
     }));
     scene.add(points);
 
+    /* ---- the prop family: small clay objects that settle in once ---- */
+    var propMat = new THREE.MeshStandardMaterial({ color: 0x46b08c, roughness: 0.93, metalness: 0.02 });
+    var propMat2 = new THREE.MeshStandardMaterial({ color: 0x33403c, roughness: 0.95, metalness: 0.02 });
+    var props = [];
+    function addProp(geo, x, y, z, s) {
+      var mesh = new THREE.Mesh(geo, propMat);
+      mesh.position.set(x, y + 1.6, z);
+      mesh.scale.setScalar(0.001);
+      mesh.userData.target = { x: x, y: y, z: z, s: s };
+      scene.add(mesh);
+      props.push(mesh);
+      return mesh;
+    }
+    addProp(new THREE.TorusGeometry(0.24, 0.085, 16, 40), -3.25, -1.78, -0.7, 1.55);
+    addProp(new THREE.SphereGeometry(0.17, 24, 24), -2.55, -1.9, -0.2, 1.45);
+    var cube = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.3, 0.3), propMat2);
+    cube.position.set(2.45, 2.15, -2.6); cube.scale.setScalar(0.001);
+    cube.userData.target = { x: 2.45, y: 2.15, z: -2.6, s: 1.4 };
+    scene.add(cube); props.push(cube);
+
+    var settle = 0;
+    function settleProps(dt) {
+      if (settle >= 1) return;
+      settle = Math.min(1, settle + dt);
+      var e = 1 - Math.pow(1 - settle, 3);
+      for (var i = 0; i < props.length; i++) {
+        var p = props[i], t = p.userData.target, d = Math.min(1, Math.max(0, (e - i * 0.12) / 0.88));
+        var ee = 1 - Math.pow(1 - d, 3);
+        p.position.y = t.y + (1 - ee) * 1.6;
+        p.scale.setScalar(0.001 + ee * t.s);
+        p.rotation.y = (1 - ee) * 1.2;
+      }
+    }
+
     function size() {
       var w = hero.clientWidth || window.innerWidth;
       var h = hero.clientHeight || 620;
@@ -174,10 +208,11 @@
       requestAnimationFrame(frame);
       if (!visible || document.hidden) return;
       clock += 0.006;
+      settleProps(0.018);
       px += (tx - px) * 0.045;
       py += (ty - py) * 0.045;
       camera.position.x = px * 1.6;
-      camera.position.y = 1.5 + py * 1.1;
+      camera.position.y = 1.5 + py * 1.1 - Math.min(window.scrollY || 0, 700) * 0.0012;
       camera.lookAt(0, -0.2, 0);
 
       wire.rotation.y = clock * 0.45;
@@ -245,8 +280,8 @@
 
     var scene = new THREE.Scene();
     var camera = new THREE.PerspectiveCamera(36, 2.5, 0.1, 60);
-    camera.position.set(0, 2.05, 5.95);
-    camera.lookAt(0, 0.1, 0);
+    camera.position.set(0, 3.0, 5.5);
+    camera.lookAt(0, -0.05, 0);
 
     function tokens() {
       var cs = getComputedStyle(document.documentElement);
@@ -275,7 +310,7 @@
       sh.lineTo(x + w, y + d - r); sh.absarc(x + w - r, y + d - r, r, 0, Math.PI / 2);
       sh.lineTo(x + r, y + d); sh.absarc(x + r, y + d - r, r, Math.PI / 2, Math.PI);
       sh.lineTo(x, y + r); sh.absarc(x + r, y + r, r, Math.PI, Math.PI * 1.5);
-      var g = new THREE.ExtrudeGeometry(sh, { depth: h, bevelEnabled: true, bevelThickness: 0.05, bevelSize: 0.05, bevelSegments: 4, curveSegments: 10 });
+      var g = new THREE.ExtrudeGeometry(sh, { depth: h, bevelEnabled: true, bevelThickness: 0.035, bevelSize: 0.035, bevelSegments: 3, curveSegments: 10 });
       g.rotateX(-Math.PI / 2);
       return g;
     }
@@ -301,7 +336,7 @@
     for (var i = 0; i < N; i++) {
       var t = TOOLS[i];
       var capMat = new THREE.MeshStandardMaterial({ color: new THREE.Color(t.colour), roughness: 0.9, metalness: 0.02 });
-      var cap = new THREE.Mesh(keycap(1.04, 1.04, 0.38, 0.24), capMat);
+      var cap = new THREE.Mesh(keycap(1.06, 1.06, 0.34, 0.17), capMat);
       var x = (i - (N - 1) / 2) * gap;
 
       var cv = document.createElement("canvas");
@@ -322,7 +357,7 @@
       );
       face.rotation.x = -Math.PI / 2;
       face.renderOrder = 3;
-      face.position.set(x, 0.45, 0);
+      face.position.set(x, 0.4, 0);
       scene.add(face);
 
       cap.position.set(x, 0.02, 0);
@@ -357,12 +392,12 @@
       clock += 0.008;
       px += (tx - px) * 0.05;
       camera.position.x = px;
-      camera.lookAt(0, 0.1, 0);
+      camera.lookAt(0, -0.05, 0);
       for (var k = 0; k < caps.length; k++) {
         var o = caps[k], dy = Math.sin(clock * 1.2 + o.phase) * 0.035;
         o.cap.position.y = 0.02 + dy;
         o.cap.rotation.y = Math.sin(clock * 0.6 + k * 0.9) * 0.08;
-        o.face.position.y = 0.45 + dy;
+        o.face.position.y = 0.4 + dy;
       }
       renderer.render(scene, camera);
     }
