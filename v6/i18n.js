@@ -7,19 +7,22 @@
   /* ---------- theme ---------- */
   var themeBtn = document.getElementById("theme-toggle");
   function applyTheme(mode) {
-    if (mode === "light") root.classList.add("light");
-    else root.classList.remove("light");
+    if (mode === "alt") root.classList.add("alt");
+    else root.classList.remove("alt");
     if (themeBtn) {
-      themeBtn.querySelector("i").className = mode === "light" ? "bx bx-sun" : "bx bx-moon";
-      themeBtn.querySelector("span").textContent = mode === "light" ? "Light" : "Dark";
+      themeBtn.querySelector("i").className = "bx bx-palette";
+      var ar = root.getAttribute("lang") === "ar";
+      themeBtn.querySelector("span").textContent = mode === "alt"
+        ? (ar ? "سماوي" : "Cyan")
+        : (ar ? "أزرق" : "Blue");
     }
     try { localStorage.setItem("rm6-theme", mode); } catch (e) {}
   }
   var savedTheme = null;
   try { savedTheme = localStorage.getItem("rm6-theme"); } catch (e) {}
-  applyTheme(savedTheme === "light" ? "light" : "dark");
+  applyTheme(savedTheme === "alt" ? "alt" : "dark");
   if (themeBtn) themeBtn.addEventListener("click", function () {
-    applyTheme(root.classList.contains("light") ? "dark" : "light");
+    applyTheme(root.classList.contains("alt") ? "dark" : "alt");
   });
 
   /* ---------- language ---------- */
@@ -103,6 +106,7 @@
     root.lang = lang === "ar" ? "ar" : "en";
     root.dir = lang === "ar" ? "rtl" : "ltr";
     if (langBtn) langBtn.querySelector("span").textContent = lang === "ar" ? "EN" : "AR";
+    if (themeBtn) applyTheme(root.classList.contains("alt") ? "alt" : "dark");
     try { localStorage.setItem("rm6-lang", lang); } catch (e) {}
   }
   var savedLang = null;
