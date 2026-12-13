@@ -692,3 +692,6 @@ html.intro .hero h1 {
   .wf-step { padding-top: 0; padding-inline-start: 1.9rem; }
   .wf-step::before { top: 4px; }
 }
+
+/* the rotated card adds a few pixels of horizontal travel; clip it, don't scroll */
+html, body { overflow-x: clip; }
