@@ -1378,7 +1378,7 @@ body.reveal-ready .reveal-on-scroll.is-visible {
 .v6-toggles button i { font-size: 15px; }
 @media (max-width: 760px) {
   .v6-toggles { margin-inline-start: auto; }
-  .v6-toggles button span { display: none; }
+  .v6-toggles #theme-toggle span { display: none; }
 }
 
 html.light {
