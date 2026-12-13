@@ -517,3 +517,10 @@ html[lang="ar"] .contact-card h2 { font-family: "IBM Plex Sans Arabic", sans-ser
 @media (max-width: 760px) {
   .contact-list li, .contact-list li:nth-child(2), .contact-list li:nth-child(3), .contact-list li:nth-child(4) { transform: none; }
 }
+
+/* ---------- tools: clay keycaps on a plate ---------- */
+.tools-row { display: grid; gap: 1.2rem; margin: clamp(2.5rem, 5vw, 4rem) auto clamp(3rem, 6vw, 5rem); max-width: 760px; }
+.tools-stage { position: relative; width: 100%; aspect-ratio: 5 / 2; border-radius: 26px; background: radial-gradient(120% 130% at 50% 0%, rgba(53, 185, 139, .12), transparent 60%), var(--bg-2); box-shadow: inset 0 0 0 1px var(--line); overflow: hidden; }
+.tools-stage canvas { display: block; width: 100%; height: 100%; }
+.tools-labels { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem 1.4rem; list-style: none; font-family: "IBM Plex Mono", monospace; font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+[data-theme="light"] .tools-stage { background: radial-gradient(120% 130% at 50% 0%, rgba(15, 122, 90, .1), transparent 60%), #fffdf8; }
