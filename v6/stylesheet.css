@@ -1414,9 +1414,8 @@ html[dir="rtl"] .home-photo {
     content: "";
     position: absolute;
     z-index: -1;
-    inset: -28px -18px -30px -18px;
-    background: linear-gradient(to left, rgba(7, 7, 9, .95) 0%, rgba(7, 7, 9, .92) 58%, rgba(7, 7, 9, .55) 86%, rgba(7, 7, 9, .18) 100%);
-    border-radius: 14px;
+    inset: -40px -46px -140px -46px;
+    background: linear-gradient(to left, rgba(7, 7, 9, .96) 0%, rgba(7, 7, 9, .94) 56%, rgba(7, 7, 9, .58) 82%, rgba(7, 7, 9, 0) 100%);
   }
 }
 html[dir="rtl"] .logo { direction: ltr; unicode-bidi: isolate; }
