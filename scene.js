@@ -318,10 +318,11 @@
 
       var face = new THREE.Mesh(
         new THREE.PlaneGeometry(0.92, 0.92),
-        new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false })
+        new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, depthTest: false, side: THREE.DoubleSide })
       );
       face.rotation.x = -Math.PI / 2;
-      face.position.set(x, 0.425, 0);
+      face.renderOrder = 3;
+      face.position.set(x, 0.45, 0);
       scene.add(face);
 
       cap.position.set(x, 0.02, 0);
@@ -361,7 +362,7 @@
         var o = caps[k], dy = Math.sin(clock * 1.2 + o.phase) * 0.035;
         o.cap.position.y = 0.02 + dy;
         o.cap.rotation.y = Math.sin(clock * 0.6 + k * 0.9) * 0.08;
-        o.face.position.y = 0.425 + dy;
+        o.face.position.y = 0.45 + dy;
       }
       renderer.render(scene, camera);
     }
