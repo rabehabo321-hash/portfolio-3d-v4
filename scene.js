@@ -288,15 +288,48 @@
     scene.add(plate);
 
     var caps = [];
-    var N = 5, gap = 1.26;
+    /* one tile per tool: its own brand colour, its mark printed on the face,
+       the same matte material and warm key light as the rest of the scene */
+    var TOOLS = [
+      { mark: "HTML5", ink: "#ffffff", colour: 0xe34f26 },
+      { mark: "CSS3",  ink: "#ffffff", colour: 0x264de4 },
+      { mark: "JS",    ink: "#1b1b1b", colour: 0xf0db4f },
+      { mark: "React", ink: "#0b1113", colour: 0x61dafb },
+      { mark: "Excel", ink: "#ffffff", colour: 0x217346 }
+    ];
+    var N = TOOLS.length, gap = 1.26;
     for (var i = 0; i < N; i++) {
-      var cap = new THREE.Mesh(keycap(1.04, 1.04, 0.38, 0.24), clay);
-      cap.position.set((i - (N - 1) / 2) * gap, 0.02, 0);
-      cap.rotation.x = -0.2;
-      scene.add(cap);
-      caps.push(cap);
-    }
+      var t = TOOLS[i];
+      var capMat = new THREE.MeshStandardMaterial({ color: new THREE.Color(t.colour), roughness: 0.9, metalness: 0.02 });
+      var cap = new THREE.Mesh(keycap(1.04, 1.04, 0.38, 0.24), capMat);
+      var x = (i - (N - 1) / 2) * gap;
 
+      var cv = document.createElement("canvas");
+      cv.width = cv.height = 256;
+      var ctx = cv.getContext("2d");
+      ctx.clearRect(0, 0, 256, 256);
+      ctx.fillStyle = t.ink;
+      ctx.font = "700 " + (t.mark.length > 3 ? 62 : 96) + "px 'IBM Plex Mono', ui-monospace, monospace";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(t.mark, 128, 134);
+      var tex = new THREE.CanvasTexture(cv);
+      if (THREE.SRGBColorSpace) tex.colorSpace = THREE.SRGBColorSpace;
+
+      var face = new THREE.Mesh(
+        new THREE.PlaneGeometry(0.92, 0.92),
+        new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false })
+      );
+      face.rotation.x = -Math.PI / 2;
+      face.position.set(x, 0.425, 0);
+      scene.add(face);
+
+      cap.position.set(x, 0.02, 0);
+      cap.rotation.x = -0.2;
+      face.rotation.z = 0;
+      scene.add(cap);
+      caps.push({ cap: cap, face: face, phase: i * 0.7 });
+    }
     function size() {
       var w = stage.clientWidth || 600, hh = stage.clientHeight || 240;
       renderer.setSize(w, hh, false);
@@ -325,8 +358,10 @@
       camera.position.x = px;
       camera.lookAt(0, 0.1, 0);
       for (var k = 0; k < caps.length; k++) {
-        caps[k].position.y = 0.02 + Math.sin(clock * 1.2 + k * 0.7) * 0.035;
-        caps[k].rotation.y = Math.sin(clock * 0.6 + k * 0.9) * 0.1;
+        var o = caps[k], dy = Math.sin(clock * 1.2 + o.phase) * 0.035;
+        o.cap.position.y = 0.02 + dy;
+        o.cap.rotation.y = Math.sin(clock * 0.6 + k * 0.9) * 0.08;
+        o.face.position.y = 0.425 + dy;
       }
       renderer.render(scene, camera);
     }
