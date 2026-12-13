@@ -147,8 +147,11 @@ section[id] { scroll-margin-top: 76px; }
     radial-gradient(70% 60% at 78% 18%, var(--mint-soft) 0%, transparent 62%),
     linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%);
 }
-.stage {
-  position: absolute; inset: 0; pointer-events: none;
+.stage { position: absolute; inset: 0; pointer-events: none; }
+/* the grid sits on its own layer: the 3D canvas must never inherit its mask or
+   opacity, or every material in the scene reads as a flat ghost */
+.stage::before {
+  content: ""; position: absolute; inset: 0; z-index: 0;
   background-image:
     linear-gradient(to right, var(--line) 1px, transparent 1px),
     linear-gradient(to bottom, var(--line) 1px, transparent 1px);
@@ -157,6 +160,7 @@ section[id] { scroll-margin-top: 76px; }
   -webkit-mask-image: radial-gradient(70% 70% at 50% 60%, #000 0%, rgba(0, 0, 0, .25) 55%, rgba(0, 0, 0, 0) 85%);
   opacity: .8;
 }
+.scene { position: relative; z-index: 1; }
 .scene { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 
 .hero-inner {
@@ -619,4 +623,72 @@ html.no3d .hero .stage {
   /* the name comes first on a phone; the portrait follows the copy */
   .hero .portrait-wrap { order: 0; width: min(100%, 240px); justify-self: start; }
   .hero { min-height: 0; padding-block: 92px 40px; }
+}
+
+/* ---------- the name is written on with an ink edge ----------
+   A rough-edged mask wipes across the word while a mint edge trails it. The
+   base state is fully visible, so if masks or the animation are unavailable
+   the name simply appears instead of half-rendering. */
+@keyframes rm-brush {
+  0%   { -webkit-mask-position: -105% 0; mask-position: -105% 0; filter: blur(6px); }
+  60%  { filter: blur(2px); }
+  100% { -webkit-mask-position: 0% 0; mask-position: 0% 0; filter: blur(0); }
+}
+html.intro .hero h1 {
+  clip-path: none;
+  -webkit-mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='1200' height='320' preserveAspectRatio='none'><path d='M0 0 H1042 L1094 34 L1058 78 L1106 128 L1064 186 L1100 244 L1070 320 H0 Z' fill='%23000'/></svg>");
+  mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='1200' height='320' preserveAspectRatio='none'><path d='M0 0 H1042 L1094 34 L1058 78 L1106 128 L1064 186 L1100 244 L1070 320 H0 Z' fill='%23000'/></svg>");
+  -webkit-mask-size: 104% 100%;
+  mask-size: 104% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  animation: rm-brush 1.25s cubic-bezier(.3,.65,.3,1) .08s forwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  html.intro .hero h1 { -webkit-mask-image: none; mask-image: none; animation: none; clip-path: none; filter: none; }
+}
+
+/* ---------- the Hello / Let's Connect card, overlapping the section edge ---------- */
+.connect-card {
+  float: right; margin: 0 0 1.6rem 1.6rem;
+  width: 232px; padding: 1.1rem 1.15rem 1rem; border-radius: 20px;
+  background: color-mix(in srgb, var(--bg-2) 88%, transparent);
+  border: 1px solid var(--line-2); backdrop-filter: blur(10px);
+  box-shadow: 0 26px 60px rgba(0, 0, 0, .45);
+  transform: rotate(-2.2deg); z-index: 2;
+}
+.cc-avatar { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; background: var(--mint); color: #06231b; font-family: "IBM Plex Mono", monospace; font-weight: 700; font-size: .82rem; letter-spacing: .04em; }
+.cc-line { margin-top: .8rem; font-family: "Fraunces", Georgia, serif; font-size: 1.02rem; line-height: 1.25; }
+.cc-links { display: flex; gap: .5rem; margin-top: .9rem; list-style: none; padding: 0; }
+.cc-links a { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--line-2); color: var(--text-2); transition: color .2s var(--ease), border-color .2s var(--ease); }
+.cc-links a:hover { color: var(--mint); border-color: var(--mint); }
+.cc-links svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- the four-step workflow row ---------- */
+.workflow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(1rem, 2.5vw, 2rem); list-style: none; padding: 0; margin: 0 0 clamp(2.6rem, 6vw, 4rem); position: relative; }
+.workflow::before { content: ""; position: absolute; top: 15px; left: 6%; right: 6%; height: 1px; background: linear-gradient(90deg, transparent, var(--line-2) 12%, var(--line-2) 88%, transparent); }
+.wf-step { position: relative; padding-top: 2.6rem; }
+.wf-step::before { content: ""; position: absolute; top: 9px; left: 0; width: 13px; height: 13px; border-radius: 50%; background: var(--bg); border: 1px solid var(--mint); box-shadow: 0 0 0 5px color-mix(in srgb, var(--mint) 12%, transparent); }
+.wf-n { font-family: "IBM Plex Mono", monospace; font-size: .7rem; letter-spacing: .22em; color: var(--mint); }
+.wf-step h3 { margin: .35rem 0 .4rem; font-size: 1.05rem; }
+.wf-step p { font-size: .86rem; line-height: 1.5; color: var(--muted); }
+
+/* ---------- projects as phone mockups ---------- */
+.projects .card-visual {
+  max-width: 250px; margin-inline: auto; aspect-ratio: 9 / 19; border-radius: 32px;
+  padding: 7px; background: #0a1012; overflow: hidden; position: relative;
+  box-shadow: 0 26px 60px rgba(0, 0, 0, .55), inset 0 0 0 1px rgba(255, 255, 255, .14);
+}
+.projects .card-visual::after {
+  content: ""; position: absolute; top: 9px; left: 50%; transform: translateX(-50%);
+  width: 58px; height: 12px; border-radius: 99px; background: #0a1012; z-index: 2;
+}
+.projects .cv-shot { border-radius: 26px; height: 100%; object-fit: cover; object-position: top center; }
+
+@media (max-width: 760px) {
+  .connect-card { position: static; width: 100%; transform: none; margin-bottom: 2rem; }
+  .workflow { grid-template-columns: 1fr; gap: 1.4rem; }
+  .workflow::before { display: none; }
+  .wf-step { padding-top: 0; padding-inline-start: 1.9rem; }
+  .wf-step::before { top: 4px; }
 }
