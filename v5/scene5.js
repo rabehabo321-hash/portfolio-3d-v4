@@ -133,24 +133,33 @@
     function phonePlace() {
       if (!narrow || !props.length) return;
       var o = props[0];
-      var st = document.querySelector(".hero .status");
-      var fig = document.querySelector(".portrait-wrap");
       var stageTop = stage.getBoundingClientRect().top;
       var h = stage.clientHeight || window.innerHeight;
-      var top = st ? st.getBoundingClientRect().bottom - stageTop : h * 0.64;
-      var bot = fig ? fig.getBoundingClientRect().top - stageTop : h * 0.88;
-      var band = bot - top;
-      var show = band > 96;
-      o.m.visible = show;
+      var R = function (sel) { var e = document.querySelector(sel); if (!e) return null; var r = e.getBoundingClientRect(); return { top: r.top - stageTop, bottom: r.bottom - stageTop, left: r.left, right: r.right }; };
+      var st = R(".hero .status"), fig = R(".portrait-wrap"), h1 = R(".hero h1"), nav = R("header") || R(".site-header") || R("nav");
+      var base = 1.05 * group.scale.x;              /* sphere radius in world units at this width */
+      function pxRadius(scale) {
+        var tan = Math.tan(camera.fov * Math.PI / 360);
+        return (base * scale) / (tan * camera.aspect * 10) * (h / 2);
+      }
+      /* 1. the band between the availability line and the portrait, full size */
+      var b1t = st ? st.bottom : 0, b1b = fig ? fig.top : 0, sc = 1, band = b1b - b1t;
+      if (!(band > pxRadius(1) * 2 + 18)) {
+        /* 2. the band above the wordmark, prop scaled down so it fits */
+        var b2t = nav ? nav.bottom + 6 : 70, b2b = h1 ? h1.top - 6 : 190;
+        if (b2b - b2t > pxRadius(0.55) * 2 + 10) { b1t = b2t; b1b = b2b; sc = 0.55; }
+        else { o.m.visible = false; if (o.sh) o.sh.visible = false; return; }   /* 3. no room: hide it */
+      }
+      o.m.visible = true;
+      o.m.scale.setScalar(sc);
       if (o.sh) o.sh.visible = false;
-      if (!show) return;
-      var targetY = top + band * 0.5;
+      var targetY = b1t + (b1b - b1t) * 0.5;
       var v = new THREE.Vector3(0, 1 - 2 * (targetY / h), 0.5).unproject(camera);
       var k = group.scale.x;
       o.m.position.set(v.x / k, (v.y - group.position.y) / k, v.z / k);
       o.y0 = o.m.position.y;
       o.ph = 0; o.sp = 0.06; o.ax = 0;
-      window.__rmBand = { top: Math.round(top), bottom: Math.round(bot), y: Math.round(targetY) };
+      window.__rmBand = { top: Math.round(b1t), bottom: Math.round(b1b), y: Math.round(targetY), scale: sc };
     }
 
     function size() {
