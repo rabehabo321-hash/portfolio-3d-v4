@@ -470,6 +470,12 @@
     window.__rmBall = { ball: ball, camera: camera, renderer: renderer, host: host };
     var l1 = new THREE.DirectionalLight(0xffffff, 1.7); l1.position.set(3, 4, 6); scene.add(l1);
     var l2 = new THREE.DirectionalLight(0x35b98b, 1.1); l2.position.set(-4, -2, 3); scene.add(l2);
+    function size() {
+      var r = host.getBoundingClientRect();
+      renderer.setSize(r.width, r.height, false);
+      camera.aspect = r.width / Math.max(1, r.height);
+      camera.updateProjectionMatrix();
+    }
     var tx = 0, ty = 0, x = 0, y = 0, visible = false;
     var RADIUS = 0.72;
     function cardBox() { return host.getBoundingClientRect(); }
