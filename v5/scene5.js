@@ -85,10 +85,10 @@
     }
     var items = [
       { geo: new THREE.SphereGeometry(1.05, 48, 32), mat: M.mint,    p: [-6.9, 3.1, 0.6] },
-      { geo: new THREE.TorusKnotGeometry(0.75, 0.24, 120, 18), mat: M.chrome, p: [3.7, 1.9, -0.4] },
+      { geo: new THREE.TorusKnotGeometry(0.75, 0.24, 120, 18), mat: M.chrome, p: [3.7, 1.9, -0.4], pn: [4.1, -9.6, -0.4] },
       { geo: new THREE.IcosahedronGeometry(0.95, 1), mat: M.clay,    p: [-6.1, -3.7, 1.4] },
       { geo: roundedBox(1.35), mat: M.ink,                            p: [3.0, -1.2, -1.4] },
-      { geo: new THREE.CapsuleGeometry(0.5, 1.1, 12, 24), mat: M.mint,  p: [1.6, 3.6, -1.6] },
+      { geo: new THREE.CapsuleGeometry(0.5, 1.1, 12, 24), mat: M.mint,  p: [1.6, 3.6, -1.6], pn: [0.2, -9.4, -1.6] },
       { geo: new THREE.ConeGeometry(0.8, 1.6, 40), mat: M.pearl,      p: [-3.2, -5.0, -1.2] },
       { geo: new THREE.TorusGeometry(0.72, 0.26, 24, 64), mat: M.mint, p: [5.1, -0.3, 2.0] },
       { geo: new THREE.SphereGeometry(0.5, 32, 24), mat: M.chrome,    p: [2.5, 2.7, 1.9] }
@@ -113,7 +113,8 @@
     items.forEach(function (it, i) {
       if (narrow && it.p[1] < -1) return; /* on phones the low props would land on the buttons */
       var m = new THREE.Mesh(it.geo, it.mat);
-      m.position.set(it.p[0], it.p[1], it.p[2]);
+      var pp = (narrow && it.pn) ? it.pn : it.p;
+      m.position.set(pp[0], pp[1], pp[2]);
       m.rotation.set(i * 0.4, i * 0.7, i * 0.2);
       group.add(m);
       var sh = new THREE.Mesh(
@@ -121,9 +122,9 @@
         new THREE.MeshBasicMaterial({ map: SHADOW, transparent: true, depthWrite: false, opacity: 0.9 })
       );
       sh.rotation.x = -Math.PI / 2;
-      sh.position.set(it.p[0], it.p[1] - 1.15, it.p[2]);
+      sh.position.set(pp[0], pp[1] - 1.15, pp[2]);
       group.add(sh);
-      props.push({ m: m, sh: sh, y0: it.p[1], ph: i * 0.9, sp: 0.12 + (i % 4) * 0.05, ax: i % 3 });
+      props.push({ m: m, sh: sh, y0: pp[1], ph: i * 0.9, sp: 0.12 + (i % 4) * 0.05, ax: i % 3 });
     });
 
     function size() {
@@ -137,7 +138,7 @@
       camera.updateProjectionMatrix();
       var k = narrow ? 0.5 : 0.92;
       group.scale.setScalar(k);
-      group.position.y = narrow ? 6.4 : 0; /* lift the phone props above the copy column */
+      group.position.y = narrow ? 6.8 : 0; /* lift the phone props above the copy column */
     }
     size();
     window.addEventListener("resize", size);
