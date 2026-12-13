@@ -1,50 +1,51 @@
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap');
 :root {
-    /* palette taken from the v5 reference build */
-    --navy: #0b1113;
-    --navy-2: #0e1416;
-    --surface: #141d20;
-    --ink: #eef3f1;
-    --ink-2: #bccbc7;
-    --muted-v5: #93a8a4;
-    --mint: #35b98b;
-    --mint-2: #7ee7bd;
-    --mint-soft: rgba(53, 185, 139, 0.13);
-    --on-accent: #06110d;
-
-    --pitch-black: var(--navy);
-    --deep-black: var(--navy);
-    --midnight-blue: var(--navy);
-    --dark-slate: var(--surface);
-    --dark-navy: var(--surface);
-    --steel-blue: var(--surface);
+    /* palette taken from his own live site, https://rabehabo321-hash.github.io/portflio/ */
+    --pitch-black: #070709;
+    --deep-black: #000000;
+    --midnight-blue: #070709;
+    --dark-slate: #0f0f14;
+    --dark-navy: #0f0f14;
+    --steel-blue: #171a22;
+    --white: #FFFFFF;
+    --muted-gray: #a0a5b5;
+    --light-blue: #00d2ff;
+    --cyan-accent: #00d2ff;
+    --electric-blue: #2b82ff;
+    --crimson: #ff1e43;
+    --blue-glow: 0 0 28px rgba(0, 210, 255, 0.16);
+    --blue-shadow: 0 16px 40px rgba(0, 0, 0, 0.42);
+    --ui-border: rgba(255, 255, 255, 0.1);
+    --on-accent: #070709;
     --web-black: rgba(255, 255, 255, 0.04);
-    --white: var(--ink);
-    --muted-gray: var(--muted-v5);
-    --light-blue: var(--mint);
-    --cyan-accent: var(--mint);
-    --electric-blue: var(--mint-2);
-    --crimson: var(--mint-2);
-    --blue-glow: 0 0 28px var(--mint-soft);
-    --blue-shadow: 0 16px 40px var(--sh-strong);
-    --ui-border: rgba(255, 255, 255, 0.10);
 
-    --header-bg: rgba(11, 17, 19, 0.88);
-    --panel-a: rgba(20, 29, 32, 0.88);
-    --panel-b: rgba(14, 20, 22, 0.72);
-    --track: rgba(147, 168, 164, 0.2);
-    --hero-g1: rgba(11, 17, 19, 0.78);
-    --hero-g2: rgba(14, 20, 22, 0.42);
-    --hero-g3: rgba(11, 17, 19, 0.5);
-    --hero-g4: rgba(9, 14, 16, 0.65);
-    --hero-m1: rgba(11, 17, 19, 0.12);
-    --hero-m2: rgba(9, 14, 16, 0.42);
-    --hero-m3: rgba(11, 17, 19, 0.24);
-    --sh-strong: rgba(0, 0, 0, 0.45);
-    --sh-mid: rgba(0, 0, 0, 0.32);
+    --header-bg: rgba(7, 7, 9, 0.88);
+    --panel-a: rgba(15, 15, 20, 0.82);
+    --panel-b: rgba(7, 7, 9, 0.72);
+    --track: rgba(160, 165, 181, 0.2);
+    --hero-g1: rgba(0, 0, 0, 0.78);
+    --hero-g2: rgba(17, 19, 24, 0.42);
+    --hero-g3: rgba(7, 7, 9, 0.5);
+    --hero-g4: rgba(5, 5, 7, 0.65);
+    --hero-m1: rgba(17, 19, 24, 0.12);
+    --hero-m2: rgba(5, 5, 7, 0.42);
+    --hero-m3: rgba(7, 7, 9, 0.24);
+    --sh-strong: rgba(0, 0, 0, 0.42);
+    --sh-mid: rgba(0, 0, 0, 0.3);
     --sh-soft: rgba(0, 0, 0, 0.18);
-    --scrim-rgb: 11, 17, 19;
-    --charcoal-deep: #0a0f11;
+    --scrim-rgb: 7, 7, 9;
+    --charcoal-deep: #10131a;
+
+    /* aliases kept so the rest of the sheet needs no edits */
+    --navy: var(--pitch-black);
+    --navy-2: var(--dark-slate);
+    --surface: var(--dark-slate);
+    --ink: var(--white);
+    --ink-2: var(--muted-gray);
+    --muted-v5: var(--muted-gray);
+    --mint: var(--cyan-accent);
+    --mint-2: var(--electric-blue);
+    --mint-soft: rgba(0, 210, 255, 0.13);
 }
 
 .contact-icons .social-placeholder {
@@ -1413,44 +1414,46 @@ body.reveal-ready .reveal-on-scroll.is-visible {
 
 /* ---------- light: v5's warm off-white, same cyan-mint accent ---------- */
 html.light {
-  --pitch-black: #f7f3ea;
-  --midnight-blue: #f7f3ea;
-  --deep-black: #f7f3ea;
-  --dark-slate: #fffdf8;
-  --dark-navy: #fffdf8;
-  --steel-blue: rgba(23, 20, 15, 0.06);
-  --web-black: rgba(23, 20, 15, 0.04);
-  --white: #17140f;
-  --muted-gray: #6d6659;
-  --light-blue: #0f7a5a;
-  --cyan-accent: #0f7a5a;
-  --electric-blue: #0b6047;
-  --crimson: #0b6047;
-  --blue-glow: 0 0 28px rgba(15, 122, 90, 0.14);
-  --ui-border: rgba(23, 20, 15, 0.13);
-  --on-accent: #fffdf8;
-  --header-bg: rgba(247, 243, 234, 0.88);
-  --panel-a: #fffdf8;
-  --panel-b: rgba(23, 20, 15, 0.03);
-  --track: rgba(23, 20, 15, 0.10);
-  --hero-g1: rgba(247, 243, 234, 0.96);
-  --hero-g2: rgba(247, 243, 234, 0.05);
-  --hero-g3: rgba(247, 243, 234, 0.08);
-  --hero-g4: rgba(247, 243, 234, 0.12);
-  --hero-m1: rgba(247, 243, 234, 0.10);
-  --hero-m2: rgba(247, 243, 234, 0.30);
-  --hero-m3: rgba(247, 243, 234, 0.18);
-  --sh-strong: rgba(15, 22, 24, 0.12);
-  --sh-mid: rgba(15, 22, 24, 0.09);
-  --sh-soft: rgba(15, 22, 24, 0.06);
-  --scrim-rgb: 247, 243, 234;
-  --charcoal-deep: #efe9dd;
+  /* light mode built from the same tokens; the cyan is darkened only where text needs 4.5:1 */
+  --pitch-black: #FFFFFF;
+  --midnight-blue: #FFFFFF;
+  --deep-black: #FFFFFF;
+  --dark-slate: #f4f6f8;
+  --dark-navy: #f4f6f8;
+  --steel-blue: #e9edf1;
+  --web-black: rgba(15, 15, 20, 0.04);
+  --white: #0f0f14;
+  --muted-gray: #5a616e;
+  --light-blue: #00768f;
+  --cyan-accent: #00768f;
+  --electric-blue: #1863c4;
+  --crimson: #c01234;
+  --blue-glow: 0 0 28px rgba(0, 118, 143, 0.14);
+  --ui-border: rgba(15, 15, 20, 0.12);
+  --on-accent: #FFFFFF;
+  --header-bg: rgba(255, 255, 255, 0.9);
+  --panel-a: #FFFFFF;
+  --panel-b: rgba(15, 15, 20, 0.03);
+  --track: rgba(15, 15, 20, 0.10);
+  --hero-g1: rgba(255, 255, 255, 0.96);
+  --hero-g2: rgba(244, 246, 248, 0.05);
+  --hero-g3: rgba(255, 255, 255, 0.08);
+  --hero-g4: rgba(255, 255, 255, 0.12);
+  --hero-m1: rgba(255, 255, 255, 0.10);
+  --hero-m2: rgba(255, 255, 255, 0.30);
+  --hero-m3: rgba(255, 255, 255, 0.18);
+  --sh-strong: rgba(15, 22, 26, 0.12);
+  --sh-mid: rgba(15, 22, 26, 0.09);
+  --sh-soft: rgba(15, 22, 26, 0.06);
+  --scrim-rgb: 255, 255, 255;
+  --charcoal-deep: #eef2f5;
 }
-html.light body { background: var(--paper-bg, #f7f3ea); color: var(--white); }
-html.light .home { background-color: #f7f3ea; }
+html.light body { background: var(--paper-bg, #ffffff); color: var(--white); }
+html.light .home { background-color: #ffffff; }
 /* in Arabic the photo sits on the left, so the paper wash must be gentle or the portrait disappears */
-html.light[dir="rtl"] { --hero-g1: rgba(247, 243, 234, 0.30); }
-html.light .project-tags li { border-color: rgba(15, 122, 90, 0.35); }
+html.light[dir="rtl"] { --hero-g1: rgba(255, 255, 255, 0.30); }
+html.light .project-tags li { border-color: rgba(0, 118, 143, 0.35); }
+html.light .contact-icons .social-placeholder.social-link--github { border-color: rgba(15, 15, 20, 0.35); }
 @media (max-width: 700px) {
   /* on paper the full-bleed hero photo needs a scrim on the copy side, in both directions */
   html.light .home-content::before {
@@ -1458,10 +1461,10 @@ html.light .project-tags li { border-color: rgba(15, 122, 90, 0.35); }
     position: absolute;
     z-index: -1;
     inset: -40px -46px -140px -46px;
-    background: linear-gradient(to right, rgba(247, 243, 234, .97) 0%, rgba(247, 243, 234, .95) 56%, rgba(247, 243, 234, .58) 82%, rgba(247, 243, 234, 0) 100%);
+    background: linear-gradient(to right, rgba(255, 255, 255, .97) 0%, rgba(255, 255, 255, .95) 56%, rgba(255, 255, 255, .58) 82%, rgba(255, 255, 255, 0) 100%);
   }
   html.light[dir="rtl"] .home-content::before {
-    background: linear-gradient(to left, rgba(247, 243, 234, .97) 0%, rgba(247, 243, 234, .95) 56%, rgba(247, 243, 234, .58) 82%, rgba(247, 243, 234, 0) 100%);
+    background: linear-gradient(to left, rgba(255, 255, 255, .97) 0%, rgba(255, 255, 255, .95) 56%, rgba(255, 255, 255, .58) 82%, rgba(255, 255, 255, 0) 100%);
   }
 }
 
@@ -1496,4 +1499,4 @@ html[lang="ar"] body,
 html[lang="ar"] h1, html[lang="ar"] h2, html[lang="ar"] h3,
 html[lang="ar"] p, html[lang="ar"] a, html[lang="ar"] span, html[lang="ar"] li {
   font-family: "IBM Plex Sans Arabic", "IBM Plex Sans", "Segoe UI", Tahoma, sans-serif;
-        }
+    }
