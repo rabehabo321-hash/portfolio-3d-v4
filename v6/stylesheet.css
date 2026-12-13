@@ -796,7 +796,7 @@ body.reveal-ready .container1.reveal-on-scroll:hover {
     font-size: 60px;
     text-align: center;
     margin-bottom: 38px;
-    color: #FFFFFF;
+    color: var(--white);
 }
 
 .main-text h2 span {
@@ -1496,4 +1496,4 @@ html[lang="ar"] body,
 html[lang="ar"] h1, html[lang="ar"] h2, html[lang="ar"] h3,
 html[lang="ar"] p, html[lang="ar"] a, html[lang="ar"] span, html[lang="ar"] li {
   font-family: "IBM Plex Sans Arabic", "IBM Plex Sans", "Segoe UI", Tahoma, sans-serif;
-}
+        }
