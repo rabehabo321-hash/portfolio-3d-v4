@@ -445,13 +445,20 @@
   wms.forEach(function (w) {
     var txt = w.textContent;
     w.textContent = "";
-    for (var i = 0; i < txt.length; i++) {
-      var ch = document.createElement("span");
-      ch.className = "ch";
-      ch.textContent = txt[i] === " " ? "\u00A0" : txt[i];
-      w.appendChild(ch);
-      letters.push(ch);
-    }
+    txt.split(/(\s+)/).forEach(function (part) {
+      if (!part) return;
+      if (/^\s+$/.test(part)) { w.appendChild(document.createTextNode(" ")); return; }
+      var word = document.createElement("span");
+      word.className = "word";
+      for (var i = 0; i < part.length; i++) {
+        var ch = document.createElement("span");
+        ch.className = "ch";
+        ch.textContent = part[i];
+        word.appendChild(ch);
+        letters.push(ch);
+      }
+      w.appendChild(word);
+    });
   });
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (reduce) { h1.classList.add("written"); return; }
@@ -489,13 +496,13 @@
   var renderer, scene, camera, ball, env;
   try {
     renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true });
-  } catch (e) { canvas.remove(); return; }
+  } catch (e) { console.warn("contact sphere renderer failed:", e && e.message); canvas.remove(); return; }
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   scene = new THREE.Scene();
   camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
   camera.position.set(0, 0, 6);
   var pmrem = new THREE.PMREMGenerator(renderer);
-  try { env = pmrem.fromScene(new RoomEnvironment(), 0.04).texture; scene.environment = env; } catch (e) {}
+  try { env = pmrem.fromScene(new RoomEnvironment(), 0.04).texture; scene.environment = env; } catch (e) { console.warn("contact sphere env failed:", e && e.message); }
   ball = new THREE.Mesh(
     new THREE.SphereGeometry(1.15, 64, 48),
     new THREE.MeshPhysicalMaterial({ color: 0xffffff, metalness: 1, roughness: 0.06, envMapIntensity: 1.25 })
