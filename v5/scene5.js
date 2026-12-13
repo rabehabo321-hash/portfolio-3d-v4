@@ -438,51 +438,63 @@
   if (!host) return;
   if (!window.matchMedia("(pointer: fine)").matches) return;
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  var canvas = document.createElement("canvas");
-  canvas.className = "contact-sphere";
-  host.appendChild(canvas);
-  var renderer, scene, camera, ball, env;
-  try {
-    renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true });
-  } catch (e) { console.warn("contact sphere renderer failed:", e && e.message); canvas.remove(); return; }
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-  scene = new THREE.Scene();
-  camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
-  camera.position.set(0, 0, 6);
-  var pmrem = new THREE.PMREMGenerator(renderer);
-  try { env = pmrem.fromScene(new RoomEnvironment(), 0.04).texture; scene.environment = env; } catch (e) { console.warn("contact sphere env failed:", e && e.message); }
-  ball = new THREE.Mesh(
-    new THREE.SphereGeometry(1.15, 64, 48),
-    new THREE.MeshPhysicalMaterial({ color: 0xffffff, metalness: 1, roughness: 0.06, envMapIntensity: 1.25 })
-  );
-  scene.add(ball);
-  var light = new THREE.DirectionalLight(0xffffff, 1.6); light.position.set(3, 4, 6); scene.add(light);
-  var key = new THREE.DirectionalLight(0x35b98b, 1.1); key.position.set(-4, -2, 3); scene.add(key);
-  var tx = 0, ty = 0, x = 0, y = 0, visible = false;
-  function size() {
-    var r = host.getBoundingClientRect();
-    renderer.setSize(r.width, r.height, false);
-    camera.aspect = r.width / Math.max(1, r.height);
-    camera.updateProjectionMatrix();
-  }
-  size();
-  window.addEventListener("resize", size);
-  if ("IntersectionObserver" in window) {
-    new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }, { threshold: 0 }).observe(host);
-  }
-  window.addEventListener("pointermove", function (e) {
-    var r = host.getBoundingClientRect();
-    tx = ((e.clientX - r.left) / Math.max(1, r.width) - 0.5) * 2.6;
-    ty = -((e.clientY - r.top) / Math.max(1, r.height) - 0.5) * 1.6;
-  }, { passive: true });
-  (function loop() {
-    requestAnimationFrame(loop);
-    if (!visible || document.hidden) return;
-    x += (tx - x) * 0.07; y += (ty - y) * 0.07;
-    ball.position.set(x, y, 0);
-    ball.rotation.y += 0.004;
-    renderer.render(scene, camera);
-  })();
+  Promise.all([
+    import("three"),
+    import("three/addons/environments/RoomEnvironment.js").catch(function () { return null; })
+  ]).then(function (mods) {
+    var THREE = mods[0], ROOM = mods[1];
+    var canvas = document.createElement("canvas");
+    canvas.className = "contact-sphere";
+    host.appendChild(canvas);
+    var renderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true });
+    } catch (e) { console.warn("contact sphere renderer failed:", e && e.message); canvas.remove(); return; }
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+    if (THREE.SRGBColorSpace) renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.1;
+    var scene = new THREE.Scene();
+    var camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
+    camera.position.set(0, 0, 6);
+    try {
+      var pmrem = new THREE.PMREMGenerator(renderer);
+      var envScene = ROOM ? new ROOM.RoomEnvironment() : new THREE.Scene();
+      scene.environment = pmrem.fromScene(envScene, 0.04).texture;
+    } catch (e) { console.warn("contact sphere env failed:", e && e.message); }
+    var ball = new THREE.Mesh(
+      new THREE.SphereGeometry(1.12, 64, 48),
+      new THREE.MeshPhysicalMaterial({ color: 0xffffff, metalness: 1, roughness: 0.06, envMapIntensity: 1.3 })
+    );
+    scene.add(ball);
+    var l1 = new THREE.DirectionalLight(0xffffff, 1.7); l1.position.set(3, 4, 6); scene.add(l1);
+    var l2 = new THREE.DirectionalLight(0x35b98b, 1.1); l2.position.set(-4, -2, 3); scene.add(l2);
+    var tx = 0, ty = 0, x = 0, y = 0, visible = false;
+    function size() {
+      var r = host.getBoundingClientRect();
+      renderer.setSize(r.width, r.height, false);
+      camera.aspect = r.width / Math.max(1, r.height);
+      camera.updateProjectionMatrix();
+    }
+    size();
+    window.addEventListener("resize", size);
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }, { threshold: 0 }).observe(host);
+    }
+    window.addEventListener("pointermove", function (e) {
+      var r = host.getBoundingClientRect();
+      tx = ((e.clientX - r.left) / Math.max(1, r.width) - 0.5) * 2.7;
+      ty = -((e.clientY - r.top) / Math.max(1, r.height) - 0.5) * 1.7;
+    }, { passive: true });
+    (function loop() {
+      requestAnimationFrame(loop);
+      if (!visible || document.hidden) return;
+      x += (tx - x) * 0.07; y += (ty - y) * 0.07;
+      ball.position.set(x, y, 0);
+      ball.rotation.y += 0.004;
+      renderer.render(scene, camera);
+    })();
+  }).catch(function (e) { console.warn("contact sphere failed:", e && e.message); });
 })();
 
 /* ---- the written name: per-letter reveal in the brand face, with an ink bloom
