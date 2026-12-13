@@ -93,7 +93,7 @@
       { geo: new THREE.TorusGeometry(0.72, 0.26, 24, 64), mat: M.mint, p: [5.1, -0.3, 2.0] },
       { geo: new THREE.SphereGeometry(0.5, 32, 24), mat: M.chrome,    p: [2.5, 2.7, 1.9] }
     ];
-    if (narrow) items = items.slice(0, 6);
+    if (narrow) items = [items[0]]; /* phones get one prop, placed in a laid-out band below the copy */
 
     /* a soft contact shadow under each prop so they sit on something */
     function shadowTex() {
@@ -127,6 +127,32 @@
       props.push({ m: m, sh: sh, y0: pp[1], ph: i * 0.9, sp: 0.12 + (i % 4) * 0.05, ax: i % 3 });
     });
 
+    /* On phones the only prop is placed by measurement, not by hand: it goes in the
+       empty band between the availability line and the portrait, and is hidden if
+       that band cannot hold it. */
+    function phonePlace() {
+      if (!narrow || !props.length) return;
+      var o = props[0];
+      var st = document.querySelector(".hero .status");
+      var fig = document.querySelector(".portrait-wrap");
+      var stageTop = stage.getBoundingClientRect().top;
+      var h = stage.clientHeight || window.innerHeight;
+      var top = st ? st.getBoundingClientRect().bottom - stageTop : h * 0.64;
+      var bot = fig ? fig.getBoundingClientRect().top - stageTop : h * 0.88;
+      var band = bot - top;
+      var show = band > 96;
+      o.m.visible = show;
+      if (o.sh) o.sh.visible = false;
+      if (!show) return;
+      var targetY = top + band * 0.5;
+      var v = new THREE.Vector3(0, 1 - 2 * (targetY / h), 0.5).unproject(camera);
+      var k = group.scale.x;
+      o.m.position.set(v.x / k, (v.y - group.position.y) / k, v.z / k);
+      o.y0 = o.m.position.y;
+      o.ph = 0; o.sp = 0.06; o.ax = 0;
+      window.__rmBand = { top: Math.round(top), bottom: Math.round(bot), y: Math.round(targetY) };
+    }
+
     function size() {
       var w = stage.clientWidth || window.innerWidth, h = stage.clientHeight || window.innerHeight;
       renderer.setSize(w, h, false);
@@ -138,7 +164,8 @@
       camera.updateProjectionMatrix();
       var k = narrow ? 0.5 : 0.92;
       group.scale.setScalar(k);
-      group.position.y = narrow ? 6.8 : 0; /* lift the phone props above the copy column */
+      group.position.y = 0;
+      if (narrow) phonePlace();
     }
     size();
     window.addEventListener("resize", size);
