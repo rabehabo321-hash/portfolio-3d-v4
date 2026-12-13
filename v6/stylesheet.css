@@ -1381,26 +1381,37 @@ body.reveal-ready .reveal-on-scroll.is-visible {
   .v6-toggles #theme-toggle span { display: none; }
 }
 
-html.light {
-  --pitch-black: #f2f4f7;
-  --deep-black: #ffffff;
-  --web-black: #ffffff;
-  --white: #0b0d12;
-  --dark-slate: #e9ecf1;
-  --muted-gray: #5b6472;
-  --midnight-blue: #f2f4f7;
-  --dark-navy: #e9ecf1;
-  --steel-blue: #dfe4ec;
-  --light-blue: #0090b3;
-  --cyan-accent: #0090b3;
-  --electric-blue: #1f66d0;
-  --blue-glow: 0 0 28px rgba(0, 144, 179, .14);
-  --blue-shadow: 0 16px 40px rgba(16, 24, 40, .12);
-  --ui-border: rgba(11, 13, 18, .12);
+/* ---------- the second colour scheme: same palette, the other accents ---------- */
+html.alt {
+  --pitch-black: #171a22;
+  --midnight-blue: #171a22;
+  --dark-slate: #0f0f14;
+  --dark-navy: #0f0f14;
+  --steel-blue: #0f0f14;
+  --light-blue: #2b82ff;
+  --cyan-accent: #2b82ff;
+  --electric-blue: #00d2ff;
+  --blue-glow: 0 0 28px rgba(43, 130, 255, .18);
+  --ui-border: rgba(255, 255, 255, .12);
 }
-html.light body { background: var(--pitch-black); color: var(--white); }
-html.light .header { background: rgba(255, 255, 255, .86); }
-html.light .home-photo { filter: none; }
+html.alt body { background: var(--pitch-black); }
+html.alt .header { background: rgba(23, 26, 34, .88); }
+
+/* Arabic mirrors the hero photo to the other side so the copy never sits on the face */
+html[dir="rtl"] .home-photo {
+  inset: 108px 54% 0 0;
+  background-position: center, center, left center;
+  -webkit-mask-image: linear-gradient(to left, transparent 0%, #000 26%);
+  mask-image: linear-gradient(to left, transparent 0%, #000 26%);
+}
+@media (max-width: 700px) {
+  html[dir="rtl"] .home-photo {
+    inset: clamp(170px, 24vh, 220px) 0 0;
+    background-position: center, 30% center;
+    -webkit-mask-image: linear-gradient(to left, transparent 34%, #000 66%);
+    mask-image: linear-gradient(to left, transparent 34%, #000 66%);
+  }
+}
 
 /* Arabic reads right to left; the brand mark and the role word stay Latin */
 html[dir="rtl"] .logo { direction: ltr; unicode-bidi: isolate; }
@@ -1409,4 +1420,4 @@ html[lang="ar"] body,
 html[lang="ar"] h1, html[lang="ar"] h2, html[lang="ar"] h3,
 html[lang="ar"] p, html[lang="ar"] a, html[lang="ar"] span, html[lang="ar"] li {
   font-family: "Noto Kufi Arabic", "Segoe UI", Tahoma, "Geeza Pro", sans-serif;
-}
+            }
