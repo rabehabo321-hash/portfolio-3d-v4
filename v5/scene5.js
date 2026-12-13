@@ -197,10 +197,10 @@
         else o.m.rotation.z += 0.003;
       }
       /* scroll dollies the camera through the props */
-      var target = 10 - Math.min(sy / (window.innerHeight || 1), 1.2) * 1.6;
+      var target = 10 - Math.min(sy / (window.innerHeight || 1), 2.4) * 1.35;
       camZ += (target - camZ) * 0.06;
       camera.position.z = camZ;
-      camera.position.y = -sy * 0.0006;
+      camera.position.y = -sy * 0.0009;
       renderer.render(scene, camera);
     }
     window.addEventListener("scroll", function () { sy = window.scrollY || 0; }, { passive: true });
@@ -435,7 +435,8 @@
 (function () {
   "use strict";
   var host = document.querySelector(".contact-card") || document.querySelector("#contact");
-  if (!host) return;
+  var slot = document.querySelector(".contact-sphere-slot") || host;
+  if (!host || !slot) return;
   if (!window.matchMedia("(pointer: fine)").matches) return;
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   Promise.all([
@@ -445,7 +446,7 @@
     var THREE = mods[0], ROOM = mods[1];
     var canvas = document.createElement("canvas");
     canvas.className = "contact-sphere";
-    host.appendChild(canvas);
+    slot.appendChild(canvas);
     var renderer;
     try {
       renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true });
@@ -471,28 +472,25 @@
     var l1 = new THREE.DirectionalLight(0xffffff, 1.7); l1.position.set(3, 4, 6); scene.add(l1);
     var l2 = new THREE.DirectionalLight(0x35b98b, 1.1); l2.position.set(-4, -2, 3); scene.add(l2);
     function size() {
-      var r = host.getBoundingClientRect();
-      renderer.setSize(r.width, r.height, false);
-      camera.aspect = r.width / Math.max(1, r.height);
+      var r = slot.getBoundingClientRect();
+      renderer.setSize(Math.max(1, r.width), Math.max(1, r.height), false);
+      camera.aspect = Math.max(1, r.width) / Math.max(1, r.height);
       camera.updateProjectionMatrix();
     }
     var tx = 0, ty = 0, x = 0, y = 0, visible = true;
     var RADIUS = 0.72;
     function cardBox() { return host.getBoundingClientRect(); }
-    /* the sphere lives in the card's right margin: a fixed fraction of the card
-       width, nudged by the pointer. Hidden when the card is too narrow to hold it
-       clear of the centred text. */
+    /* the sphere sits in its own grid column beside the pills; the pointer nudges it
+       inside that column and never past it. */
     function frameBox() {
-      var r = host.getBoundingClientRect();
-      if (r.width < 820 || r.height < 200) { canvas.style.display = "none"; return null; }
+      var r = slot.getBoundingClientRect();
+      if (getComputedStyle(slot).display === "none" || r.width < 80 || r.height < 80) { canvas.style.display = "none"; return null; }
       canvas.style.display = "";
       return r;
     }
     var tanH = Math.tan(camera.fov * Math.PI / 360);
-    function worldX(px, r) {
-      var ndc = (px / Math.max(1, r.width)) * 2 - 1;
-      return ndc * tanH * camera.aspect * camera.position.z;
-    }
+    function worldX(px, r) { return ((px / Math.max(1, r.width)) * 2 - 1) * tanH * camera.aspect * camera.position.z; }
+    function worldY(py, r) { return -((py / Math.max(1, r.height)) * 2 - 1) * tanH * camera.position.z; }
     size();
     window.addEventListener("resize", size);
     requestAnimationFrame(size);
@@ -500,16 +498,16 @@
     window.addEventListener("pointermove", function (e) {
       var r = frameBox();
       if (!r) return;
-      var base = r.width * 0.9 + ((e.clientX - r.left) / Math.max(1, r.width) - 0.5) * r.width * 0.05;
-      var px = Math.max(r.width * 0.84, Math.min(r.width * 0.96, base));
+      var card = host.getBoundingClientRect();
+      var px = Math.max(r.width * 0.16, Math.min(r.width * 0.84, (e.clientX - r.left)));
+      var py = Math.max(r.height * 0.16, Math.min(r.height * 0.84, (e.clientY - card.top) - (r.top - card.top)));
       tx = worldX(px, r);
-      ty = 0.6 - ((e.clientY - r.top) / Math.max(1, r.height) - 0.3) * 0.8;
+      ty = worldY(py, r);
     }, { passive: true });
     (function initPlace() {
       var r = frameBox();
       if (!r) return;
-      tx = x = worldX(r.width * 0.9, r);
-      ty = y = 0.6;
+      tx = x = 0; ty = y = 0;
     })();
     window.addEventListener("scroll", function () { frameBox(); }, { passive: true });
 
@@ -576,4 +574,87 @@
   }
   requestAnimationFrame(place);
   setTimeout(function () { h1.classList.add("written"); h1.classList.remove("writing"); }, total + 60);
+})();
+
+/* ---- interaction layer: magnetic CTAs, card tilt, portrait parallax, prop lean,
+   counters that draw in on entry. All of it off on touch and reduced motion. ---- */
+(function () {
+  "use strict";
+  if (!window.matchMedia("(pointer: fine)").matches) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  /* magnetic hero buttons */
+  [].forEach.call(document.querySelectorAll(".hero-actions a"), function (el) {
+    var tx = 0, ty = 0, x = 0, y = 0, running = false;
+    function tick() {
+      x += (tx - x) * 0.18; y += (ty - y) * 0.18;
+      el.style.transform = "translate3d(" + x.toFixed(2) + "px," + y.toFixed(2) + "px,0)";
+      if (Math.abs(tx - x) > 0.1 || Math.abs(ty - y) > 0.1) requestAnimationFrame(tick);
+      else { el.style.transform = ""; running = false; }
+    }
+    el.addEventListener("pointermove", function (e) {
+      var r = el.getBoundingClientRect();
+      tx = (e.clientX - (r.left + r.width / 2)) * 0.22;
+      ty = (e.clientY - (r.top + r.height / 2)) * 0.28;
+      if (!running) { running = true; requestAnimationFrame(tick); }
+    });
+    el.addEventListener("pointerleave", function () {
+      tx = 0; ty = 0;
+      if (!running) { running = true; requestAnimationFrame(tick); }
+    });
+  });
+
+  /* cards and pills: a degree or two of tilt that follows the pointer */
+  [].forEach.call(document.querySelectorAll(".card, .project, .contact-list li"), function (el) {
+    el.addEventListener("pointermove", function (e) {
+      var r = el.getBoundingClientRect();
+      var nx = (e.clientX - (r.left + r.width / 2)) / r.width;
+      var ny = (e.clientY - (r.top + r.height / 2)) / r.height;
+      el.style.transform = "perspective(800px) rotateY(" + (nx * 2.4).toFixed(2) + "deg) rotateX(" + (-ny * 2.2).toFixed(2) + "deg) translateY(-3px)";
+    });
+    el.addEventListener("pointerleave", function () { el.style.transform = ""; });
+  });
+
+  /* the portrait leans against the pointer, and the props lean away from it */
+  var shot = document.querySelector(".portrait-wrap img");
+  var group = null, lean = 0, leanTarget = 0, leanRun = false;
+  function leanTick() {
+    lean += (leanTarget - lean) * 0.06;
+    if (group) group.rotation.y = lean;
+    if (Math.abs(leanTarget - lean) > 0.0004) requestAnimationFrame(leanTick); else leanRun = false;
+  }
+  window.addEventListener("pointermove", function (e) {
+    var nx = (e.clientX / window.innerWidth - 0.5);
+    var ny = (e.clientY / window.innerHeight - 0.5);
+    if (shot) shot.style.transform = "translate3d(" + (nx * 10).toFixed(1) + "px," + (ny * 7).toFixed(1) + "px,0) scale(1.02)";
+    if (!group && window.__rm) group = window.__rm.scene.children.find(function (c) { return c.isGroup; });
+    leanTarget = nx * 0.16;
+    if (group && !leanRun) { leanRun = true; requestAnimationFrame(leanTick); }
+  }, { passive: true });
+
+  /* numbers count in when their block enters */
+  var counters = [].slice.call(document.querySelectorAll(".wf-n, .project-index"));
+  function countUp(el) {
+    var raw = el.textContent.trim();
+    var n = parseInt(raw, 10);
+    if (!isFinite(n)) return;
+    var pad = raw.length, t0 = performance.now(), dur = 720;
+    function step(now) {
+      var k = Math.min(1, (now - t0) / dur);
+      var eased = 1 - Math.pow(1 - k, 3);
+      el.textContent = String(Math.round(n * eased)).padStart(pad, "0");
+      if (k < 1) requestAnimationFrame(step); else el.textContent = raw;
+    }
+    requestAnimationFrame(step);
+  }
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        io.unobserve(en.target);
+        countUp(en.target);
+      });
+    }, { threshold: 0.6 });
+    counters.forEach(function (el) { io.observe(el); });
+  }
 })();
