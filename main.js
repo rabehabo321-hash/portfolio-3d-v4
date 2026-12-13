@@ -13,8 +13,8 @@
     ar: "ربيع محمود — مطوّر واجهات في طنطا، مصر"
   };
   var ROLES = {
-    en: ["Front-end Developer", "Web Developer", "Learning data analysis", "Arabic \u21c4 English review"],
-    ar: ["مطوّر واجهات", "مطوّر ويب", "أدرس تحليل البيانات", "مراجعة عربية \u21c4 إنجليزية"]
+    en: ["Front-end Developer", "Web Developer", "Learning data analysis", "Building small sites"],
+    ar: ["مطوّر واجهات", "مطوّر ويب", "أتعلم تحليل البيانات", "بناء مواقع صغيرة"]
   };
   var LABELS = {
     en: { lang: "Switch to Arabic", theme: "Switch to light theme", themeDark: "Switch to dark theme", nav: "Sections" },
