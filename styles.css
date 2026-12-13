@@ -524,3 +524,7 @@ html[lang="ar"] .contact-card h2 { font-family: "IBM Plex Sans Arabic", sans-ser
 .tools-stage canvas { display: block; width: 100%; height: 100%; }
 .tools-labels { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem 1.4rem; list-style: none; font-family: "IBM Plex Mono", monospace; font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
 [data-theme="light"] .tools-stage { background: radial-gradient(120% 130% at 50% 0%, rgba(15, 122, 90, .1), transparent 60%), #fffdf8; }
+
+/* real screenshots in the project cards */
+.card-visual { background: var(--bg-2); }
+.cv-shot { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; }
