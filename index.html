@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" dir="ltr" data-theme="light">
+<html lang="en" dir="ltr" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -15,7 +15,7 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Rabea Mahmoud — Front-end Developer">
 <meta name="twitter:description" content="Small, fast websites built by hand with HTML, CSS and JavaScript.">
-<meta name="theme-color" content="#f7f3ea">
+<meta name="theme-color" content="#0b1113">
 <link rel="icon" href="./favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -26,7 +26,7 @@
   (function () {
     try {
       var saved = localStorage.getItem("rm-theme");
-      var theme = saved || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      var theme = (saved === "light" || saved === "dark") ? saved : "dark"; /* charcoal first: his colours */
       document.documentElement.setAttribute("data-theme", theme);
     } catch (e) {}
   })();
