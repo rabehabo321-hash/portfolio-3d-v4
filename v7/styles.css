@@ -2635,3 +2635,62 @@ html[dir="rtl"] .o-foot-in { text-align: right; }
 /* anchors land below the fixed header instead of under it */
 main [id] { scroll-margin-top: 104px; }
 @media (max-width: 720px) { main [id] { scroll-margin-top: 92px; } }
+
+/* ================= design upgrades ================= */
+
+/* D. body copy: one size and rhythm */
+main p, .orig p, .orig .how-steps p { font-size: 17px; line-height: 1.65; }
+.hero h1, .main-text h2, .contact-text h2, .orig .sub-title, .orig .heading1,
+.about h2, .about-title { letter-spacing: -0.012em; }
+
+/* D. the availability line becomes a pill in the site accent */
+.status {
+  font-family: var(--font); font-size: .8125rem; letter-spacing: .01em;
+  color: var(--text); background: var(--mint-soft);
+  border: 1px solid color-mix(in srgb, var(--mint) 42%, transparent);
+  border-radius: 999px; padding: 7px 15px 7px 12px;
+}
+html[lang="ar"] .status { font-family: var(--font-ar); letter-spacing: 0; font-size: .875rem; }
+[data-theme="light"] .status { color: #14342a; }
+
+/* A. proof strip under the hero buttons */
+.hero-proof {
+  margin: 18px 0 0; font-size: .75rem; letter-spacing: .14em;
+  text-transform: uppercase; color: var(--muted);
+}
+html[lang="ar"] .hero-proof { letter-spacing: 0; text-transform: none; font-size: .8125rem; }
+
+/* C. numbered section labels and one vertical rhythm */
+.sec-label {
+  display: flex; align-items: center; gap: 10px; margin: 0 0 14px;
+  font-size: .6875rem; letter-spacing: .18em; text-transform: uppercase;
+  color: var(--muted); font-variant-numeric: tabular-nums;
+}
+.sec-label > span:first-child { color: var(--mint); }
+.about .sec-label { justify-content: center; }
+html[dir="rtl"] .about .sec-label { justify-content: center; }
+.orig .about, .orig .services, .orig .skills-container, .orig #project,
+.orig .contact, .orig .how { padding-block: clamp(64px, 7vw, 96px); }
+
+/* B. project cards: browser chrome, 16:10, bigger cards */
+.portfolio-content { gap: 44px; }
+.project-preview {
+  position: relative; border: 1px solid var(--line); border-radius: 16px;
+  overflow: hidden; background: var(--bg-2);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, .12);
+}
+.project-preview::before {
+  content: ""; display: block; height: 34px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .10), rgba(255, 255, 255, .02));
+  border-bottom: 1px solid var(--line);
+}
+.project-preview::after {
+  content: ""; position: absolute; top: 13px; inset-inline-start: 14px;
+  width: 8px; height: 8px; border-radius: 50%; background: #ff5f57;
+  box-shadow: 14px 0 0 #febc2e, 28px 0 0 #28c840;
+}
+.project-preview img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top center; }
+
+@media (max-width: 720px) {
+  main p, .orig p, .orig .how-steps p, .hero .lede { font-size: 17px; line-height: 1.65; }
+}
