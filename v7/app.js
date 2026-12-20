@@ -932,10 +932,15 @@
       w.appendChild(word);
       arWords.push(word);
     });
-    h1.classList.add("writing");
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { h1.classList.add("written"); return; }
-    arWords.forEach(function (w, i) { w.style.animationDelay = (i * 240) + "ms"; });
-    setTimeout(function () { h1.classList.add("written"); h1.classList.remove("writing"); }, arWords.length * 240 + 760);
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      h1.classList.remove("name-drop");
+      h1.classList.add("written", "name-done");
+      return;
+    }
+    setTimeout(function () {
+      h1.classList.remove("name-drop");
+      h1.classList.add("written", "name-done");
+    }, 1400);
     return;
   }
   var letters = [];
@@ -958,27 +963,17 @@
     });
   });
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (reduce) { h1.classList.add("written"); return; }
-  var STEP = 65, DUR = 420;
-  var cursor = document.createElement("span");
-  cursor.className = "brush-cursor";
-  cursor.setAttribute("aria-hidden", "true");
-  h1.appendChild(cursor);
-  h1.classList.add("writing");
-  letters.forEach(function (l, i) { l.style.animationDelay = (i * STEP) + "ms"; });
-  var t0 = performance.now(), total = letters.length * STEP + DUR;
-  function place(now) {
-    var t = Math.max(0, (now || 0) - t0);
-    var i = Math.max(0, Math.min(letters.length - 1, Math.floor(t / STEP)));
-    if (!letters[i]) { cursor.remove(); return; }
-    var r = letters[i].getBoundingClientRect(), hr = h1.getBoundingClientRect();
-    cursor.style.transform = "translate(" + (r.left - hr.left + r.width * 0.55) + "px," + (r.top - hr.top) + "px)";
-    cursor.style.height = r.height + "px";
-    if (t < total) requestAnimationFrame(place);
-    else { cursor.classList.add("gone"); setTimeout(function () { cursor.remove(); }, 420); }
+  if (reduce) {
+    h1.classList.remove("name-drop");
+    h1.classList.add("written", "name-done");
+    return;
   }
-  requestAnimationFrame(place);
-  setTimeout(function () { h1.classList.add("written"); h1.classList.remove("writing"); }, total + 60);
+  /* the name drops into place from behind its own top edge, one pass, two lines
+     staggered; the class comes off at the end so nothing stays clipped */
+  setTimeout(function () {
+    h1.classList.remove("name-drop");
+    h1.classList.add("written", "name-done");
+  }, 1400);
 })();
 
 /* ---- interaction layer: magnetic CTAs, card tilt, portrait parallax, prop lean,
