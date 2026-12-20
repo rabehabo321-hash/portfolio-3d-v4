@@ -1089,7 +1089,7 @@
       h.appendChild(box);
       h.classList.remove("reveal-on-scroll");
       h.classList.remove("is-visible");
-      masked.push(h);
+      masked.push(box);
     }
     var mIO = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
