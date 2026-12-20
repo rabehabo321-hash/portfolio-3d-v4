@@ -1541,7 +1541,7 @@ html .orig{
 }
 
 .orig .progress-line.html span{ width: 90%; }
-.orig .progress-line.css span{ width: 60%; }
+.orig .progress-line.css span{ width: 88%; }
 .orig .progress-line.javascript span{ width: 85%; }
 .orig .progress-line.cpp span{ width: 80%; }
 .orig .progress-line.react span{ width: 75%; }
