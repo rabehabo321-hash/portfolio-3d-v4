@@ -2349,9 +2349,10 @@ html[lang="ar"] .services-list > div .s-meta {
   flex-wrap: wrap;
   gap: 10px 26px;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
   max-width: 1320px;
   margin: 0 auto;
+  text-align: center;
 }
 .o-foot-brand { color: var(--white); }
 
@@ -2580,10 +2581,6 @@ html[dir="rtl"] .o-foot-in { text-align: right; }
 .wa-fab.is-hidden { opacity: 0; pointer-events: none; transform: translateY(14px); }
 
 /* the count sits quietly at the end of the footer line */
-.o-foot-meta { display: inline-flex; align-items: center; gap: 14px; flex-wrap: wrap; }
-.o-foot-count { color: var(--muted-gray); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.o-foot-count[hidden] { display: none !important; }
-[data-theme="light"] .o-foot-count { color: #6d6659; }
 
 @media (max-width: 720px) {
   .wa-fab { inset-inline-end: 14px; bottom: 14px; width: 50px; height: 50px; }
