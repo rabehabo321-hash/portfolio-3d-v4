@@ -2542,7 +2542,17 @@ html[dir="rtl"] .o-foot-in { text-align: right; }
 .orig .how-steps li {
   padding: 26px 24px 24px; border-radius: 16px;
   border: 1px solid var(--ui-border); background: rgba(15, 15, 20, .86);
+  transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
 }
+@media (hover: hover) and (pointer: fine) {
+  .orig .how-steps li:hover {
+    transform: translateY(-4px);
+    border-color: rgba(53, 185, 139, .46);
+    box-shadow: 0 16px 30px rgba(53, 185, 139, .10);
+  }
+  .orig .how-steps li:hover .how-n { color: var(--mint-2); }
+}
+.orig .how-n { transition: color .2s ease; }
 .orig .how-n {
   display: block; font-family: var(--mono); font-size: 12px;
   letter-spacing: .22em; color: var(--mint); margin-bottom: 12px;
