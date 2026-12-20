@@ -1243,3 +1243,114 @@
   }, { passive: true });
   hero.addEventListener("mouseleave", function () { nudge(0); });
 })();
+
+/* ---------- a small flock drifting across the hero, with a quiet chirp ---------- */
+(function () {
+  "use strict";
+  var hero = document.querySelector(".hero");
+  if (!hero) return;
+
+  /* bird chirp: "Bird chirp 2" by Gravity Sound, CC BY 4.0, via Wikimedia Commons */
+  var CHIRP = "data:audio/mpeg;base64," + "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";
+
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var KEY = "rm-v7-sound";
+  var toggle = document.getElementById("sound-toggle");
+  var on = true;
+  try { if (localStorage.getItem(KEY) === "off") on = false; } catch (e) {}
+
+  function paint() {
+    if (!toggle) return;
+    toggle.setAttribute("aria-pressed", on ? "true" : "false");
+    toggle.setAttribute("aria-label", on ? "Sound on" : "Sound off");
+  }
+  paint();
+
+  var audio = null, unlocked = false;
+  function ensureAudio() {
+    if (!audio) {
+      audio = new Audio(CHIRP);
+      audio.preload = "auto";
+      audio.volume = 0.24;
+    }
+    return audio;
+  }
+  function unlock() {
+    if (unlocked) return;
+    unlocked = true;
+    var a = ensureAudio();
+    var v = a.volume;
+    a.volume = 0;
+    var p = a.play();
+    if (p && p.then) p.then(function () { a.pause(); a.currentTime = 0; a.volume = v; }).catch(function () {});
+  }
+  ["pointerdown", "keydown", "touchstart", "wheel"].forEach(function (ev) {
+    window.addEventListener(ev, unlock, { once: true, passive: true });
+  });
+
+  function chirp(vol) {
+    if (!on || !unlocked) return;
+    var a = ensureAudio();
+    try {
+      a.pause();
+      a.currentTime = 0;
+      a.volume = vol || 0.22;
+      var p = a.play();
+      if (p && p.catch) p.catch(function () {});
+    } catch (e) {}
+  }
+
+  if (toggle) {
+    toggle.addEventListener("click", function () {
+      on = !on;
+      paint();
+      try { localStorage.setItem(KEY, on ? "on" : "off"); } catch (e) {}
+      if (on) { unlock(); chirp(0.2); } else if (audio) { audio.pause(); }
+    });
+  }
+
+  if (reduce) return;
+
+  var flock = document.createElement("div");
+  flock.className = "bird-flock";
+  flock.setAttribute("aria-hidden", "true");
+  hero.appendChild(flock);
+
+  var BIRD = '<svg viewBox="0 0 24 12"><path d="M1.5 8.6C5 4.2 7 4.2 11 8.6c4-4.4 6-4.4 9.5 0"/></svg>';
+
+  function spawn() {
+    var w = hero.clientWidth, h = hero.clientHeight;
+    if (!w || !h) return;
+    var dir = Math.random() < 0.5 ? 1 : -1;
+    var count = 3 + Math.floor(Math.random() * 3);
+    for (var i = 0; i < count; i++) {
+      var b = document.createElement("span");
+      b.className = "flock-bird";
+      b.innerHTML = BIRD;
+      var scale = 0.65 + Math.random() * 0.55;
+      var top = h * (0.1 + Math.random() * 0.34);
+      var dur = 11000 + Math.random() * 5000;
+      var delay = i * (240 + Math.random() * 420);
+      var startX = dir === 1 ? -60 : w + 60;
+      var endX = dir === 1 ? w + 60 : -60;
+      var mid = startX + (endX - startX) * 0.5;
+      var rise = 14 + Math.random() * 16;
+      b.style.opacity = String(0.32 + Math.random() * 0.34);
+      flock.appendChild(b);
+      var anim = b.animate([
+        { transform: "translate3d(" + startX + "px," + top + "px,0) scale(" + scale + ")" },
+        { transform: "translate3d(" + mid + "px," + (top - rise) + "px,0) scale(" + scale + ")" },
+        { transform: "translate3d(" + endX + "px," + (top + 6) + "px,0) scale(" + scale + ")" }
+      ], { duration: dur, delay: delay, easing: "linear", fill: "both" });
+      anim.onfinish = (function (node) { return function () { node.remove(); }; })(b);
+      if (i === 1) {
+        setTimeout(function () { chirp(0.2); }, delay + dur * 0.42);
+      }
+    }
+  }
+
+  function schedule() {
+    setTimeout(function () { spawn(); schedule(); }, 14000 + Math.random() * 12000);
+  }
+  setTimeout(function () { spawn(); schedule(); }, 3200 + Math.random() * 1800);
+})();
