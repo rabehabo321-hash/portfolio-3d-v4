@@ -108,6 +108,15 @@
     var list = ROLES[lang] || ROLES.en;
     if (roleTimer) { clearTimeout(roleTimer); roleTimer = null; }
     if (reduce) { roleEl.textContent = list[0]; return; }
+    if (list.length === 1) {
+      var full = list[0], typed = 0;
+      (function typeOnce() {
+        typed++;
+        roleEl.textContent = full.slice(0, typed);
+        if (typed < full.length) roleTimer = setTimeout(typeOnce, 58);
+      })();
+      return;
+    }
     var idx = 0, pos = 0, deleting = false;
     (function tick() {
       var word = list[idx];
@@ -908,7 +917,6 @@
       word.textContent = txt;
       word.setAttribute("aria-hidden", "true");
       if (wi < wms.length - 1) {
-        word.style.marginInlineEnd = "0.3em";
         w.insertAdjacentText("afterend", "\u00A0");
       }
       w.appendChild(word);
