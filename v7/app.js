@@ -907,7 +907,10 @@
       word.className = "word word--ar";
       word.textContent = txt;
       word.setAttribute("aria-hidden", "true");
-      if (wi < wms.length - 1) word.style.marginInlineEnd = "0.26em";
+      if (wi < wms.length - 1) {
+        word.style.marginInlineEnd = "0.3em";
+        w.insertAdjacentText("afterend", "\u00A0");
+      }
       w.appendChild(word);
       arWords.push(word);
     });
