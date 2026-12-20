@@ -1147,3 +1147,61 @@
     });
   }
 })();
+
+/* ---------- the skill rings: the number and the arc fill together, once ---------- */
+(function () {
+  "use strict";
+  var wrap = document.querySelector("#skills .radial-bars");
+  if (!wrap) return;
+  var bars = [].slice.call(wrap.querySelectorAll(".radial-bar"));
+  if (!bars.length) return;
+
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var CIRC = 502;      /* matches the stroke-dasharray on .path-N */
+  var DUR = 1400;      /* inside the 1.2-1.6s the brief asks for */
+  var started = false;
+
+  var list = bars.map(function (bar) {
+    var pct = bar.querySelector(".percentage");
+    var path = bar.querySelector(".path");
+    var raw = pct.getAttribute("data-target");
+    if (raw === null) {
+      raw = String(parseInt(pct.textContent, 10) || 0);
+      pct.setAttribute("data-target", raw);
+    }
+    return { pct: pct, path: path, value: parseInt(raw, 10) || 0 };
+  });
+
+  function setValue(item, v) {
+    item.pct.textContent = v + "%";
+    if (item.path) item.path.style.strokeDashoffset = String(CIRC * (1 - v / 100));
+  }
+  function finish() { list.forEach(function (item) { setValue(item, item.value); }); }
+
+  if (reduce) { finish(); return; }
+
+  list.forEach(function (item) { setValue(item, 0); });
+
+  function run() {
+    if (started) return;
+    started = true;
+    var t0 = performance.now();
+    function frame(now) {
+      var k = Math.min(1, (now - t0) / DUR);
+      var e = 1 - Math.pow(1 - k, 3);
+      list.forEach(function (item) { setValue(item, Math.round(item.value * e)); });
+      if (k < 1) requestAnimationFrame(frame); else finish();
+    }
+    requestAnimationFrame(frame);
+  }
+
+  if (!("IntersectionObserver" in window)) { finish(); return; }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (!en.isIntersecting) return;
+      io.unobserve(en.target);
+      run();
+    });
+  }, { threshold: 0.45 });
+  io.observe(wrap);
+})();
