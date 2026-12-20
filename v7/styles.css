@@ -2669,7 +2669,7 @@ html[lang="ar"] .hero-proof { letter-spacing: 0; text-transform: none; font-size
 .sec-label > span:first-child { color: var(--mint); }
 .about .sec-label { justify-content: center; }
 html[dir="rtl"] .about .sec-label { justify-content: center; }
-.orig .about, .orig .services, .orig .skills-container, .orig #project,
+#about.section, .orig .about, .orig .services, .orig .skills-container, .orig #project,
 .orig .contact, .orig .how { padding-block: clamp(64px, 7vw, 96px); }
 
 /* B. project cards: browser chrome, 16:10, bigger cards */
