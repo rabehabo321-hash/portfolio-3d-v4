@@ -299,21 +299,6 @@
 
     for (var j = 0; j < targets.length; j++) io.observe(targets[j]);
 
-    /* the bars fill once the skills block is on screen */
-    var skills = document.getElementById("skills");
-    if (skills) {
-      var skillsIO = new IntersectionObserver(function (entries, observer) {
-        entries.forEach(function (entry) {
-          if (!entry.isIntersecting) return;
-          entry.target.classList.add("skills-visible");
-          observer.unobserve(entry.target);
-        });
-      }, { threshold: 0.18 });
-      skillsIO.observe(skills);
-    }
-  } else {
-    var skillsBlock = document.getElementById("skills");
-    if (skillsBlock) skillsBlock.classList.add("skills-visible");
   }
 
   /* ---------- attribute translations ---------- */
@@ -1148,7 +1133,7 @@
   }
 })();
 
-/* ---------- the skills block: every number and ring fills whenever it comes into view ---------- */
+/* ---------- the skills block: numbers, rings and bars fill together, every visit ---------- */
 (function () {
   "use strict";
   var skills = document.getElementById("skills");
@@ -1159,29 +1144,34 @@
   var SHOW_AT = 0.3;   /* don't start while the block is only just peeking in */
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  function collect(root, sel, labelSel, pathSel) {
+  function collect(root, sel, labelSel, pathSel, fillSel) {
     return [].map.call(root.querySelectorAll(sel), function (el) {
       var label = el.querySelector(labelSel);
-      var path = pathSel ? el.querySelector(pathSel) : null;
       if (!label) return null;
       var raw = label.getAttribute("data-target");
       if (raw === null) {
         raw = String(parseInt(label.textContent, 10) || 0);
         label.setAttribute("data-target", raw);
       }
-      return { label: label, path: path, value: parseInt(raw, 10) || 0 };
+      return {
+        label: label,
+        path: pathSel ? el.querySelector(pathSel) : null,
+        fill: fillSel ? el.querySelector(fillSel) : null,
+        value: parseInt(raw, 10) || 0
+      };
     }).filter(Boolean);
   }
 
   var groups = [];
   var rings = skills.querySelector(".radial-bars");
-  if (rings) groups.push({ root: rings, items: collect(rings, ".radial-bar", ".percentage", ".path") });
+  if (rings) groups.push({ root: rings, items: collect(rings, ".radial-bar", ".percentage", ".path", null) });
   var bars = skills.querySelector(".Technical-bars");
-  if (bars) groups.push({ root: bars, items: collect(bars, ".bar", ".pct", null) });
+  if (bars) groups.push({ root: bars, items: collect(bars, ".bar", ".pct", null, ".progress-line span") });
 
   function setValue(item, v) {
     item.label.textContent = v + "%";
     if (item.path) item.path.style.strokeDashoffset = String(CIRC * (1 - v / 100));
+    if (item.fill) item.fill.style.transform = "scaleX(" + (v / 100) + ")";
   }
   function finish(group) { group.items.forEach(function (item) { setValue(item, item.value); }); }
   function zero(group) { group.items.forEach(function (item) { setValue(item, 0); }); }
