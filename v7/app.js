@@ -9,12 +9,12 @@
   var THEME_KEY = "rm-theme";
 
   var TITLES = {
-    en: "Rabea Mahmoud — Full Stack Developer (in progress) in Tanta, Egypt",
-    ar: "ربيع محمود — مطوّر ويب متكامل (قيد التعلّم) في طنطا، مصر"
+    en: "Rabea Mahmoud — Full Stack Developer in Tanta, Egypt",
+    ar: "ربيع محمود — مطوّر Full Stack في طنطا، مصر"
   };
   var ROLES = {
-    en: ["Web Developer", "Front-end Developer", "Data Analyst", "Site Builder"],
-    ar: ["مطوّر ويب", "مطوّر واجهات", "محلّل بيانات", "أبني مواقع صغيرة"]
+    en: ["Full Stack Developer"],
+    ar: ["مطوّر Full Stack"]
   };
   var LABELS = {
     en: { lang: "Switch to Arabic", theme: "Switch to light theme", themeDark: "Switch to dark theme", nav: "Sections", menu: "Menu", menuClose: "Close menu" },
