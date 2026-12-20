@@ -1148,7 +1148,7 @@
   }
 })();
 
-/* ---------- the skills block: every number and every ring fills once, together ---------- */
+/* ---------- the skills block: every number and ring fills whenever it comes into view ---------- */
 (function () {
   "use strict";
   var skills = document.getElementById("skills");
@@ -1156,6 +1156,7 @@
 
   var CIRC = 502;      /* matches the stroke-dasharray on .path-N */
   var DUR = 1400;      /* inside the 1.2-1.6s the brief asks for */
+  var SHOW_AT = 0.3;   /* don't start while the block is only just peeking in */
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   function collect(root, sel, labelSel, pathSel) {
@@ -1183,30 +1184,38 @@
     if (item.path) item.path.style.strokeDashoffset = String(CIRC * (1 - v / 100));
   }
   function finish(group) { group.items.forEach(function (item) { setValue(item, item.value); }); }
+  function zero(group) { group.items.forEach(function (item) { setValue(item, 0); }); }
 
   if (reduce) { groups.forEach(finish); return; }
-  groups.forEach(function (g) { g.items.forEach(function (item) { setValue(item, 0); }); });
+  groups.forEach(zero);
 
   function run(group) {
-    if (group.started) return;
-    group.started = true;
+    if (group.raf) cancelAnimationFrame(group.raf);
     var t0 = performance.now();
     function frame(now) {
       var k = Math.min(1, (now - t0) / DUR);
       var e = 1 - Math.pow(1 - k, 3);
       group.items.forEach(function (item) { setValue(item, Math.round(item.value * e)); });
-      if (k < 1) requestAnimationFrame(frame); else finish(group);
+      if (k < 1) group.raf = requestAnimationFrame(frame); else { group.raf = 0; finish(group); }
     }
-    requestAnimationFrame(frame);
+    group.raf = requestAnimationFrame(frame);
   }
 
   if (!("IntersectionObserver" in window)) { groups.forEach(finish); return; }
   var io = new IntersectionObserver(function (entries) {
     entries.forEach(function (en) {
-      if (!en.isIntersecting) return;
-      io.unobserve(en.target);
-      for (var i = 0; i < groups.length; i++) if (groups[i].root === en.target) run(groups[i]);
+      var group = null;
+      for (var i = 0; i < groups.length; i++) if (groups[i].root === en.target) group = groups[i];
+      if (!group) return;
+      if (en.intersectionRatio >= SHOW_AT) {
+        if (!group.on) { group.on = true; run(group); }
+      } else if (en.intersectionRatio === 0 && group.on) {
+        /* gone from view: put it back to zero quietly, ready for the next visit */
+        group.on = false;
+        if (group.raf) { cancelAnimationFrame(group.raf); group.raf = 0; }
+        zero(group);
+      }
     });
-  }, { threshold: 0.45 });
+  }, { threshold: [0, SHOW_AT] });
   groups.forEach(function (g) { io.observe(g.root); });
 })();
