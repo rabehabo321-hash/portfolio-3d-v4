@@ -60,6 +60,7 @@
 
     try { localStorage.setItem(LANG_KEY, lang); } catch (e) {}
     startRoles();
+    if (window.__rmStage && window.__rmStage.relayout) window.__rmStage.relayout();
   }
 
   /* ---------- theme ---------- */
@@ -191,6 +192,32 @@
       } else copyFallback();
     });
   }
+
+  /* ---------- the floating WhatsApp button steps aside for the footer ---------- */
+  var fab = document.querySelector(".wa-fab");
+  var foot = document.querySelector(".o-foot");
+  if (fab && foot && "IntersectionObserver" in window) {
+    new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { fab.classList.toggle("is-hidden", e.isIntersecting); });
+    }, { threshold: 0.12 }).observe(foot);
+  }
+
+  /* ---------- visitor count: one hit per session, then read ---------- */
+  (function () {
+    var box = document.getElementById("visit-count");
+    var num = document.getElementById("visit-n");
+    if (!box || !num || !window.fetch) return;
+    var seen = false;
+    try { seen = sessionStorage.getItem("rm-counted") === "1"; } catch (e) {}
+    var url = "https://abacus.jasoncameron.dev/" + (seen ? "get" : "hit") + "/rabea-mahmoud/portfolio-v7";
+    fetch(url, { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (d) {
+      var v = d && typeof d.value === "number" ? d.value : null;
+      if (v === null) return;
+      try { sessionStorage.setItem("rm-counted", "1"); } catch (e) {}
+      num.textContent = v.toLocaleString(document.documentElement.getAttribute("lang") === "ar" ? "ar-EG" : "en-US");
+      box.hidden = false;
+    }).catch(function () { /* a broken counter is worse than none: stay hidden */ });
+  })();
 
   applyLang(lang);
   applyTheme(root.getAttribute("data-theme") || "dark", false);
@@ -451,7 +478,7 @@
       sh.rotation.x = -Math.PI / 2;
       sh.position.set(pp[0], pp[1] - 1.15, pp[2]);
       group.add(sh);
-      props.push({ m: m, sh: sh, y0: pp[1], ph: i * 0.9, sp: 0.12 + (i % 4) * 0.05, ax: i % 3 });
+      props.push({ m: m, sh: sh, y0: pp[1], ph: i * 0.9, sp: 0.12 + (i % 4) * 0.05, ax: i % 3, base: [pp[0], pp[1], pp[2]] });
     });
 
     /* On phones the only prop is placed by measurement, not by hand: it goes in the
@@ -526,7 +553,7 @@
     function rtlPlace() {
       if (!rtl || !props.length) return;
       var stageRect = stage.getBoundingClientRect();
-      var els = [".hero h1", ".hero .role", ".hero .lede"].map(function (s) { return document.querySelector(s); }).filter(Boolean);
+      var els = [".hero .eyebrow", ".hero-year", ".hero h1", ".hero .role", ".hero .lede", ".hero-actions", ".hero .social", ".hero .status"].map(function (s) { return document.querySelector(s); }).filter(Boolean);
       if (!els.length) return;
       var boxes = els.map(function (el) {
         var r = el.getBoundingClientRect();
@@ -571,6 +598,27 @@
       window.__rmRtl = { textLeft: Math.round(ng.l), moved: moved };
     }
 
+    /* rebuild every prop from its base position: mirrors for Arabic, falls back
+       to the measured phone placement, then keeps the text column clear */
+    function layoutProps() {
+      rtl = document.documentElement.getAttribute("dir") === "rtl";
+      for (var i = 0; i < props.length; i++) {
+        var o = props[i], b = o.base;
+        o.m.visible = true;
+        o.m.scale.setScalar(1);
+        if (o.m.material && o.m.material.transparent) {
+          o.m.material.transparent = false;
+          o.m.material.opacity = 1;
+          o.m.material.depthWrite = true;
+        }
+        o.m.position.set((rtl && !narrow) ? -b[0] : b[0], b[1], b[2]);
+        o.y0 = b[1];
+        if (o.sh) { o.sh.visible = true; o.sh.position.set(o.m.position.x, b[1] - 1.15, b[2]); }
+      }
+      if (narrow) phonePlace();
+      else if (rtl) rtlPlace();
+    }
+
     function size() {
       var w = stage.clientWidth || window.innerWidth, h = stage.clientHeight || window.innerHeight;
       renderer.setSize(w, h, false);
@@ -583,8 +631,7 @@
       var k = narrow ? 0.5 : 0.92;
       group.scale.setScalar(k);
       group.position.y = 0;
-      if (narrow) phonePlace();
-      else if (rtl) rtlPlace();
+      layoutProps();
     }
     size();
     window.addEventListener("resize", size);
@@ -612,6 +659,7 @@
     }
     window.addEventListener("scroll", function () { sy = window.scrollY || 0; }, { passive: true });
     window.__rm = { scene: scene, camera: camera, renderer: renderer, env: envOK, props: props.length };
+    window.__rmStage = { relayout: layoutProps, retheme: tintForTheme };
     if (reduce) { renderer.render(scene, camera); } else { frame(); }
 
 
