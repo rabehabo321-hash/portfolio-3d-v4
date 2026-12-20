@@ -2631,3 +2631,7 @@ html[dir="rtl"] .o-foot-in { text-align: right; }
 /* one accent for every section heading: the site cyan in dark, mint in light */
 .orig .sub-title span { color: #00d2ff; }
 [data-theme="light"] .orig .sub-title span { color: var(--mint); }
+
+/* anchors land below the fixed header instead of under it */
+main [id] { scroll-margin-top: 104px; }
+@media (max-width: 720px) { main [id] { scroll-margin-top: 92px; } }
