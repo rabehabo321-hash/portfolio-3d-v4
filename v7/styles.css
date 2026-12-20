@@ -2800,3 +2800,65 @@ html[lang="ar"] .nav-cta { font-family: var(--font-ar); font-size: 14px; }
 @media (max-width: 720px) {
   .hero .portrait-wrap { width: min(100%, 286px); }
 }
+
+/* =========================================================================
+   the little bird hanging over the name
+   ========================================================================= */
+.hero-copy { position: relative; }
+.hero-bird {
+  --bird-top: 58px;
+  position: absolute;
+  top: var(--bird-top);
+  right: 14px;
+  width: 46px;
+  height: 62px;
+  transform: translateY(-100%) rotate(var(--bird-tilt, 0deg));
+  transform-origin: 50% 0;
+  pointer-events: none;
+  z-index: 3;
+}
+.hero-bird-swing {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 0;
+  animation: birdSwing 7s ease-in-out infinite;
+}
+.bird-thread {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 1px;
+  height: 38px;
+  margin-left: -0.5px;
+  background: linear-gradient(to bottom, rgba(53, 185, 139, 0), rgba(53, 185, 139, .55));
+}
+.bird-body {
+  position: absolute;
+  top: 34px;
+  left: 50%;
+  width: 26px;
+  height: 22px;
+  overflow: visible;
+  transform: translateX(-50%);
+}
+.bird-plumage { fill: var(--mint); }
+.bird-tail { fill: var(--mint); opacity: .82; }
+.bird-beak { fill: var(--mint-2); }
+.bird-eye { fill: var(--mint-ink); }
+.bird-feet { fill: none; stroke: var(--mint-2); stroke-width: 1.3; stroke-linecap: round; }
+
+@keyframes birdSwing {
+  0%, 100% { transform: rotate(-5deg); }
+  50% { transform: rotate(5deg); }
+}
+
+@media (max-width: 640px) {
+  .hero-bird { --bird-top: 46px; right: 2px; width: 40px; height: 52px; }
+  .bird-thread { height: 31px; }
+  .bird-body { top: 28px; width: 22px; height: 19px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-bird-swing { animation: none; }
+  .hero-bird { transform: translateY(-100%); }
+}
