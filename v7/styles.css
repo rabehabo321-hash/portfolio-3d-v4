@@ -2804,7 +2804,7 @@ html[lang="ar"] .nav-cta { font-family: var(--font-ar); font-size: 14px; }
     font-size: 15px;
   }
 }
-/* a project card opens its own page */
+/* a project card opens the live project in a new tab */
 .preview-link { display: block; }
 
 /* his portrait, a step bigger in the hero and in About */
