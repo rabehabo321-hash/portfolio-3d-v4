@@ -1209,3 +1209,37 @@
   }, { threshold: [0, SHOW_AT] });
   groups.forEach(function (g) { io.observe(g.root); });
 })();
+
+/* ---------- the bird over the name leans a little towards the pointer ---------- */
+(function () {
+  "use strict";
+  var bird = document.querySelector(".hero-bird");
+  var hero = document.querySelector(".hero");
+  if (!bird || !hero) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+
+  var target = 0, current = 0, running = false, raf = 0;
+
+  function frame() {
+    current += (target - current) * 0.08;
+    if (Math.abs(target - current) < 0.02) { current = target; }
+    bird.style.setProperty("--bird-tilt", current.toFixed(2) + "deg");
+    if (Math.abs(target - current) > 0.01) {
+      raf = requestAnimationFrame(frame);
+    } else {
+      running = false;
+    }
+  }
+  function nudge(delta) {
+    target = Math.max(-7, Math.min(7, delta));
+    if (!running) { running = true; raf = requestAnimationFrame(frame); }
+  }
+
+  hero.addEventListener("mousemove", function (e) {
+    var r = bird.getBoundingClientRect();
+    var cx = r.left + r.width / 2;
+    nudge(((e.clientX - cx) / Math.max(160, window.innerWidth * 0.18)) * 7);
+  }, { passive: true });
+  hero.addEventListener("mouseleave", function () { nudge(0); });
+})();
