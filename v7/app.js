@@ -1148,60 +1148,65 @@
   }
 })();
 
-/* ---------- the skill rings: the number and the arc fill together, once ---------- */
+/* ---------- the skills block: every number and every ring fills once, together ---------- */
 (function () {
   "use strict";
-  var wrap = document.querySelector("#skills .radial-bars");
-  if (!wrap) return;
-  var bars = [].slice.call(wrap.querySelectorAll(".radial-bar"));
-  if (!bars.length) return;
+  var skills = document.getElementById("skills");
+  if (!skills) return;
 
-  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var CIRC = 502;      /* matches the stroke-dasharray on .path-N */
   var DUR = 1400;      /* inside the 1.2-1.6s the brief asks for */
-  var started = false;
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  var list = bars.map(function (bar) {
-    var pct = bar.querySelector(".percentage");
-    var path = bar.querySelector(".path");
-    var raw = pct.getAttribute("data-target");
-    if (raw === null) {
-      raw = String(parseInt(pct.textContent, 10) || 0);
-      pct.setAttribute("data-target", raw);
-    }
-    return { pct: pct, path: path, value: parseInt(raw, 10) || 0 };
-  });
+  function collect(root, sel, labelSel, pathSel) {
+    return [].map.call(root.querySelectorAll(sel), function (el) {
+      var label = el.querySelector(labelSel);
+      var path = pathSel ? el.querySelector(pathSel) : null;
+      if (!label) return null;
+      var raw = label.getAttribute("data-target");
+      if (raw === null) {
+        raw = String(parseInt(label.textContent, 10) || 0);
+        label.setAttribute("data-target", raw);
+      }
+      return { label: label, path: path, value: parseInt(raw, 10) || 0 };
+    }).filter(Boolean);
+  }
+
+  var groups = [];
+  var rings = skills.querySelector(".radial-bars");
+  if (rings) groups.push({ root: rings, items: collect(rings, ".radial-bar", ".percentage", ".path") });
+  var bars = skills.querySelector(".Technical-bars");
+  if (bars) groups.push({ root: bars, items: collect(bars, ".bar", ".pct", null) });
 
   function setValue(item, v) {
-    item.pct.textContent = v + "%";
+    item.label.textContent = v + "%";
     if (item.path) item.path.style.strokeDashoffset = String(CIRC * (1 - v / 100));
   }
-  function finish() { list.forEach(function (item) { setValue(item, item.value); }); }
+  function finish(group) { group.items.forEach(function (item) { setValue(item, item.value); }); }
 
-  if (reduce) { finish(); return; }
+  if (reduce) { groups.forEach(finish); return; }
+  groups.forEach(function (g) { g.items.forEach(function (item) { setValue(item, 0); }); });
 
-  list.forEach(function (item) { setValue(item, 0); });
-
-  function run() {
-    if (started) return;
-    started = true;
+  function run(group) {
+    if (group.started) return;
+    group.started = true;
     var t0 = performance.now();
     function frame(now) {
       var k = Math.min(1, (now - t0) / DUR);
       var e = 1 - Math.pow(1 - k, 3);
-      list.forEach(function (item) { setValue(item, Math.round(item.value * e)); });
-      if (k < 1) requestAnimationFrame(frame); else finish();
+      group.items.forEach(function (item) { setValue(item, Math.round(item.value * e)); });
+      if (k < 1) requestAnimationFrame(frame); else finish(group);
     }
     requestAnimationFrame(frame);
   }
 
-  if (!("IntersectionObserver" in window)) { finish(); return; }
+  if (!("IntersectionObserver" in window)) { groups.forEach(finish); return; }
   var io = new IntersectionObserver(function (entries) {
     entries.forEach(function (en) {
       if (!en.isIntersecting) return;
       io.unobserve(en.target);
-      run();
+      for (var i = 0; i < groups.length; i++) if (groups[i].root === en.target) run(groups[i]);
     });
   }, { threshold: 0.45 });
-  io.observe(wrap);
+  groups.forEach(function (g) { io.observe(g.root); });
 })();
