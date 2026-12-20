@@ -2694,3 +2694,11 @@ html[dir="rtl"] .about .sec-label { justify-content: center; }
 @media (max-width: 720px) {
   main p, .orig p, .orig .how-steps p, .hero .lede { font-size: 17px; line-height: 1.65; }
 }
+
+/* section labels: a full row above the heading, aligned with it */
+.section-head .sec-label, .main-text .sec-label { flex: 1 0 100%; }
+#about .sec-label, #project .sec-label { justify-content: center; }
+.orig .sub-title + .sec-label { justify-content: center; }
+.contact-text .sec-label { justify-content: flex-start; }
+html[dir="rtl"] .contact-text .sec-label { justify-content: flex-start; }
+.sec-label { margin-bottom: 6px; }
