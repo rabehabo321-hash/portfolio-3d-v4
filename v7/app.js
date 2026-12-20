@@ -1063,3 +1063,109 @@
     counters.forEach(function (el) { io.observe(el); });
   }
 })();
+
+/* v7 motion pass: Lenis smooth scroll, the mask reveal on the section headings,
+   and the pointer tilt on the project cards. All of it is gated on
+   prefers-reduced-motion, and the tilt only runs on pointer devices. */
+(function () {
+  "use strict";
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+  /* ---------- 1. mask reveal, one clean slide per heading, never replayed ---------- */
+  if (!reduce && "IntersectionObserver" in window) {
+    var heads = [].slice.call(document.querySelectorAll(".orig h2"));
+    var masked = [];
+    for (var i = 0; i < heads.length; i++) {
+      var h = heads[i];
+      if (!h.textContent.replace(/\s+/g, "")) continue;
+      if (h.querySelector(".mask-line")) continue;
+      var box = document.createElement("span");
+      box.className = "mask-h";
+      var line = document.createElement("span");
+      line.className = "mask-line";
+      while (h.firstChild) line.appendChild(h.firstChild);
+      box.appendChild(line);
+      h.appendChild(box);
+      h.classList.remove("reveal-on-scroll");
+      h.classList.remove("is-visible");
+      masked.push(h);
+    }
+    var mIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        en.target.classList.add("is-in");
+        mIO.unobserve(en.target);
+      });
+    }, { threshold: 0.25, rootMargin: "0px 0px -6% 0px" });
+    masked.forEach(function (el) { mIO.observe(el); });
+  }
+
+  /* ---------- 2. Lenis: weight on wheel and touch, anchors still land right ---------- */
+  var lenis = null;
+  if (!reduce && typeof window.Lenis === "function") {
+    try {
+      lenis = new window.Lenis({
+        duration: 1.05,
+        easing: function (t) { return Math.min(1, 1.001 - Math.pow(2, -10 * t)); },
+        smoothWheel: true,
+        syncTouch: false,
+        wheelMultiplier: 0.9,
+        touchMultiplier: 1.6
+      });
+      var tick = function (time) { lenis.raf(time); requestAnimationFrame(tick); };
+      requestAnimationFrame(tick);
+    } catch (e) { lenis = null; }
+  }
+
+  function headerOffset() { return window.innerWidth <= 720 ? 92 : 104; }
+
+  document.addEventListener("click", function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if (!a) return;
+    var hash = a.getAttribute("href");
+    if (!hash || hash.length < 2) return;
+    var target = document.querySelector(hash);
+    if (!target) return;
+    if (!lenis) return;                    /* native smooth scroll + scroll-margin handles it */
+    e.preventDefault();
+    lenis.scrollTo(target, { offset: -headerOffset(), duration: 1.2 });
+    if (history.replaceState) history.replaceState(null, "", hash);
+    var nav = document.querySelector(".site-nav");
+    if (nav && nav.classList.contains("is-open")) nav.classList.remove("is-open");
+  });
+
+  /* ---------- 3. project card tilt ---------- */
+  if (fine && !reduce) {
+    var cards = [].slice.call(document.querySelectorAll(".project-card"));
+    cards.forEach(function (card) {
+      var tx = 0, ty = 0, cx = 0, cy = 0, running = false;
+      function frame() {
+        cx += (tx - cx) * 0.16;
+        cy += (ty - cy) * 0.16;
+        if (Math.abs(tx - cx) < 0.02 && Math.abs(ty - cy) < 0.02) {
+          cx = tx; cy = ty;
+          card.style.transform = (tx === 0 && ty === 0) ? "" :
+            "perspective(1100px) rotateX(" + cx.toFixed(2) + "deg) rotateY(" + cy.toFixed(2) + "deg)";
+          running = false;
+          return;
+        }
+        card.style.transform = "perspective(1100px) rotateX(" + cx.toFixed(2) + "deg) rotateY(" + cy.toFixed(2) + "deg)";
+        requestAnimationFrame(frame);
+      }
+      card.addEventListener("pointermove", function (e) {
+        if (e.pointerType && e.pointerType !== "mouse" && e.pointerType !== "pen") return;
+        var r = card.getBoundingClientRect();
+        var px = (e.clientX - r.left) / r.width - 0.5;
+        var py = (e.clientY - r.top) / r.height - 0.5;
+        ty = Math.max(-4.5, Math.min(4.5, px * 6));
+        tx = Math.max(-3.5, Math.min(3.5, -py * 5));
+        if (!running) { running = true; requestAnimationFrame(frame); }
+      }, { passive: true });
+      card.addEventListener("pointerleave", function () {
+        tx = 0; ty = 0;
+        if (!running) { running = true; requestAnimationFrame(frame); }
+      });
+    });
+  }
+})();
