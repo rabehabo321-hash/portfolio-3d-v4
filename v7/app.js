@@ -9,8 +9,8 @@
   var THEME_KEY = "rm-theme";
 
   var TITLES = {
-    en: "Rabea Mahmoud — Full Stack Developer in Tanta, Egypt",
-    ar: "ربيع محمود — مطوّر Full Stack في طنطا، مصر"
+    en: "Rabea Mahmoud — Full Stack Developer",
+    ar: "ربيع محمود — مطوّر Full Stack"
   };
   var ROLES = {
     en: ["Full Stack Developer", "Front-End Developer", "Back-End Developer"],
