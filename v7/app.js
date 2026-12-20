@@ -1074,7 +1074,7 @@
 
   /* ---------- 1. mask reveal, one clean slide per heading, never replayed ---------- */
   if (!reduce && "IntersectionObserver" in window) {
-    var heads = [].slice.call(document.querySelectorAll(".orig h2"));
+    var heads = [].slice.call(document.querySelectorAll(".orig h2, #about h2"));
     var masked = [];
     for (var i = 0; i < heads.length; i++) {
       var h = heads[i];
