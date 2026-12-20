@@ -2807,9 +2807,12 @@ html[lang="ar"] .nav-cta { font-family: var(--font-ar); font-size: 14px; }
 /* a project card opens its own page */
 .preview-link { display: block; }
 
-/* the project screenshots take more of the card */
-.orig .portfolio-content { max-width: 1440px; padding-inline: 3%; }
-.orig .project-preview img { aspect-ratio: 4 / 3; }
-@media (max-width: 700px) {
-  .orig .project-preview img { aspect-ratio: 4 / 3; }
+/* his portrait, a step bigger in the hero and in About */
+.hero .hero-inner { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.62fr); }
+.hero .portrait-wrap { width: min(100%, 392px); }
+@media (max-width: 900px) {
+  .hero .portrait-wrap { width: min(100%, 360px); }
+}
+@media (max-width: 720px) {
+  .hero .portrait-wrap { width: min(100%, 286px); }
 }
