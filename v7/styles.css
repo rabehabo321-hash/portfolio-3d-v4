@@ -2806,3 +2806,10 @@ html[lang="ar"] .nav-cta { font-family: var(--font-ar); font-size: 14px; }
 }
 /* a project card opens its own page */
 .preview-link { display: block; }
+
+/* the project screenshots take more of the card */
+.orig .portfolio-content { max-width: 1440px; padding-inline: 3%; }
+.orig .project-preview img { aspect-ratio: 4 / 3; }
+@media (max-width: 700px) {
+  .orig .project-preview img { aspect-ratio: 4 / 3; }
+}
