@@ -2597,6 +2597,10 @@ html[dir="rtl"] .o-foot-in { text-align: right; }
   .orig .how { padding: 54px 7% 50px; }
 }
 
+/* the email link in "reach me" takes the brand green in the dark theme */
+html:not([data-theme="light"]) .facts a { color: var(--mint); }
+html:not([data-theme="light"]) .facts a:hover { color: var(--mint-2); }
+
 /* CV download button (About) */
 .about-cta { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 .btn-cv { border: 1px solid var(--line-2); color: var(--ink); background: transparent; display: inline-flex; align-items: center; gap: 8px; }
