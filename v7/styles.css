@@ -1504,10 +1504,6 @@ html .orig{
     transition: filter 0.25s ease;
 }
 
-.orig .skills-container.skills-visible .Technical-bars .bar .progress-line span{
-    animation: fillBar 1s cubic-bezier(1, 0, 0, 1) forwards;
-}
-
 .orig .Technical-bars .bar:hover .progress-line span{
     filter: drop-shadow(0 0 5px rgba(255, 30, 67, 0.42));
 }
@@ -1927,10 +1923,6 @@ html .orig{
 @keyframes slideBottom {
     0% { transform: translateY(-100px); opacity: 0; }
     100% { transform: translateY(0px); opacity: 1; }
-}
-
-@keyframes fillBar {
-    to { transform: scaleX(1); }
 }
 
 @keyframes ambientDrift {
