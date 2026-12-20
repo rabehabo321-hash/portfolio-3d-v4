@@ -261,9 +261,10 @@ h2 { font-size: clamp(1.7rem, 3.2vw, 2.4rem); }
 
 /* ---------------- about ---------------- */
 .about-grid { display: block; }
-.about-copy { max-width: 62ch; margin-inline: auto; text-align: center; }
+.about-copy { max-width: 62ch; margin-inline: auto; text-align: start; }
+.about-title { text-align: center; }
 .about-title { font-size: clamp(1.15rem, 1.8vw, 1.375rem); }
-.about-copy p { margin-block-start: 16px; max-width: 60ch; margin-inline: auto; color: var(--text-2); }
+.about-copy p { margin-block-start: 16px; max-width: 60ch; margin-inline: auto; color: var(--text-2); font-weight: 500; line-height: 1.7; }
 .about-copy .btn { margin-block-start: 26px; }
 
 
