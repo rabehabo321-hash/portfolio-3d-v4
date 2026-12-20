@@ -2789,3 +2789,7 @@ html.lenis, html.lenis body { height: auto; }
   .marquee-track { animation: none !important; transform: none !important; }
   .project-card, .project-card .project-preview img { transition: none !important; }
 }
+
+/* the eyebrow above the name reads as a line, not a caption: bigger, same tracking */
+.eyebrow { font-size: clamp(1.125rem, 1.9vw, 1.625rem); }
+html[lang="ar"] .eyebrow { font-size: clamp(1.1875rem, 2vw, 1.75rem); }
