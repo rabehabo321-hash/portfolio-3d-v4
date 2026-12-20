@@ -940,7 +940,7 @@
     setTimeout(function () {
       h1.classList.remove("name-drop");
       h1.classList.add("written", "name-done");
-    }, 1400);
+    }, 2100);
     return;
   }
   var letters = [];
@@ -973,7 +973,7 @@
   setTimeout(function () {
     h1.classList.remove("name-drop");
     h1.classList.add("written", "name-done");
-  }, 1400);
+  }, 2100);
 })();
 
 /* ---- interaction layer: magnetic CTAs, card tilt, portrait parallax, prop lean,
