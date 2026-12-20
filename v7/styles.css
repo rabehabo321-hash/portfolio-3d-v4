@@ -2808,7 +2808,9 @@ html[lang="ar"] .nav-cta { font-family: var(--font-ar); font-size: 14px; }
 .preview-link { display: block; }
 
 /* his portrait, a step bigger in the hero and in About */
-.hero .hero-inner { grid-template-columns: minmax(0, 1fr) minmax(0, 0.66fr); }
+@media (min-width: 901px) {
+  .hero .hero-inner { grid-template-columns: minmax(0, 1fr) minmax(0, 0.66fr); }
+}
 .hero .portrait-wrap { width: min(100%, 392px); }
 @media (max-width: 900px) {
   .hero .portrait-wrap { width: min(100%, 360px); }
