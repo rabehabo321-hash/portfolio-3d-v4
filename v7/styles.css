@@ -302,28 +302,9 @@ html[lang="ar"] .skills-title { font-family: var(--font-ar); letter-spacing: 0; 
 .style-list b { color: var(--text); font-weight: 500; }
 
 /* ---------------- portfolio ---------------- */
-.project { padding-block: 34px; border-top: 1px solid var(--line); }
-.project:first-child { border-top: 0; padding-block-start: 0; }
-.project:last-child { padding-block-end: 0; }
-.project-top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 28px; }
-.project-index { font-family: var(--mono); font-size: .75rem; color: var(--mint); font-weight: 400; }
 h3 { display: flex; align-items: baseline; gap: 14px; font-size: clamp(1.15rem, 1.7vw, 1.375rem); }
 h3 a { text-decoration: none; }
 h3 a:hover { color: var(--mint); }
-.project-links { display: flex; gap: 4px; }
-.project-links a {
-  display: inline-flex; align-items: center; gap: 5px; min-height: 40px; padding-inline: 4px;
-  font-size: .9375rem; font-weight: 500; color: var(--mint); text-decoration: none;
-}
-.project-links a:hover { color: var(--mint-2); text-decoration: underline; text-underline-offset: 3px; }
-.project-what { margin-block: 10px 0; max-width: 62ch; color: var(--text-2); font-size: 1rem; }
-.project-did { margin-block: 12px 0; max-width: 62ch; color: var(--text-2); font-size: .9375rem; }
-.project-did .label {
-  display: block;
-  font-family: var(--mono); font-size: .6875rem; letter-spacing: .08em; text-transform: uppercase;
-  color: var(--mint); margin-block-end: 3px;
-}
-html[lang="ar"] .project-did .label { font-family: var(--font-ar); letter-spacing: 0; font-size: .8125rem; }
 .tags { display: flex; flex-wrap: wrap; gap: 7px; margin-block: 16px 0; padding: 0; list-style: none; }
 .tags li {
   font-family: var(--mono); font-size: .6875rem; letter-spacing: .04em; color: var(--text-2);
@@ -383,8 +364,6 @@ html[lang="ar"] .footer-inner { font-family: var(--font-ar); letter-spacing: 0; 
   .section-note { max-width: 46ch; }
 }
 @media (max-width: 860px) {
-  .project-top { flex-direction: column; align-items: flex-start; gap: 6px; }
-  .project-links { margin-inline-start: -4px; }
 }
 @media (max-width: 720px) {
   .site-nav { display: none; }
@@ -724,9 +703,6 @@ html.intro .hero h1 .wm { animation: wm-in .5s ease 1.7s both; }
 .section-head .h2-lead, .contact-card h2 .h2-lead { color: var(--text); font-style: normal; }
 .section-head::before { content: ""; display: block; width: 42px; height: 2px; border-radius: 2px;
   background: var(--mint); margin: 0 auto 1.1rem; opacity: .9; }
-
-/* ---------- project cards show the work, not a paragraph about it ---------- */
-.project .project-did { display: none; }
 
 /* ---------- 3D in the sections: tilt + parallax hooks ---------- */
 .connect-card { transform-style: preserve-3d; will-change: transform; }
