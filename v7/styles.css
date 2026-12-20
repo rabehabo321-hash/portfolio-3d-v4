@@ -1551,13 +1551,13 @@ html .orig{
 
 .orig .radial-bars .radial-bar .progress-bar{
     stroke-width: 10;
-    stroke: rgba(160, 168, 181, 0.2);
+    stroke: rgba(255, 255, 255, 0.10);
     fill: transparent;
 }
 
 .orig .path{
     stroke-width: 10;
-    stroke: var(--crimson);
+    stroke: var(--mint);
     fill: transparent;
     stroke-linecap: round;
 }
