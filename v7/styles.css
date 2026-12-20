@@ -2708,7 +2708,7 @@ html[dir="rtl"] .contact-text .sec-label { justify-content: flex-start; }
 .role-word { white-space: nowrap; }
 
 /* =========================================================================
-   motion pass: mask reveal on the section headings, marquee band,
+   motion pass: mask reveal on the section headings,
    pointer tilt on the project cards, Lenis smooth scroll.
    Every one of these is switched off when the reader asks for less motion.
    ========================================================================= */
@@ -2726,47 +2726,6 @@ html[dir="rtl"] .contact-text .sec-label { justify-content: flex-start; }
   transition: transform 1s cubic-bezier(.16, 1, .3, 1);
 }
 .mask-h.is-in > .mask-line { transform: translate3d(0, 0, 0); }
-
-/* 2. the marquee band that sits before the portfolio */
-.marquee {
-  position: relative;
-  width: 100%;
-  max-width: 100%;
-  overflow: hidden;
-  border-block: 1px solid color-mix(in srgb, var(--mint) 26%, transparent);
-  background: color-mix(in srgb, var(--mint) 7%, transparent);
-  padding: 15px 0;
-  user-select: none;
-}
-.marquee-track {
-  display: flex;
-  width: max-content;
-  animation: rm-marquee 34s linear infinite;
-}
-.marquee:hover .marquee-track,
-.marquee:focus-within .marquee-track { animation-play-state: paused; }
-.marquee-half { display: flex; flex: none; }
-.marquee-item {
-  display: inline-block;
-  padding-inline-end: 42px;
-  white-space: nowrap;
-  font-family: "IBM Plex Mono", ui-monospace, monospace;
-  font-size: 13px;
-  letter-spacing: .22em;
-  text-transform: uppercase;
-  color: var(--mint);
-}
-html[lang="ar"] .marquee-item {
-  font-family: var(--font-ar);
-  letter-spacing: 0;
-  text-transform: none;
-  font-size: 15px;
-}
-@keyframes rm-marquee {
-  from { transform: translate3d(0, 0, 0); }
-  to   { transform: translate3d(-50%, 0, 0); }
-}
-html[dir="rtl"] .marquee-track { animation-direction: reverse; }
 
 /* 3. project cards: a few degrees of tilt under the pointer, on pointer devices only */
 @media (hover: hover) and (pointer: fine) {
@@ -2786,7 +2745,6 @@ html.lenis, html.lenis body { height: auto; }
 
 @media (prefers-reduced-motion: reduce) {
   .mask-h > .mask-line { transform: none !important; transition: none !important; }
-  .marquee-track { animation: none !important; transform: none !important; }
   .project-card, .project-card .project-preview img { transition: none !important; }
 }
 
