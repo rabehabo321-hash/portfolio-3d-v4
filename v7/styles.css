@@ -2785,3 +2785,22 @@ html .hero h1.name-done .wm {
     transform: none !important;
   }
 }
+
+/* ---------- "order your site" button in the bar ---------- */
+.nav-cta {
+  display: inline-flex; align-items: center; height: 34px; padding: 0 15px;
+  border-radius: 999px; background: var(--mint); border: 1px solid var(--mint);
+  color: #fff; font-size: 13px; font-weight: 600; text-decoration: none; white-space: nowrap;
+}
+.nav-cta:hover { color: #fff; filter: brightness(1.07); }
+html[lang="ar"] .nav-cta { font-family: var(--font-ar); font-size: 14px; }
+.nav-cta--mobile { display: none; }
+@media (max-width: 720px) {
+  .controls .nav-cta { display: none; }
+  .nav-cta--mobile {
+    display: inline-flex; justify-content: center; margin: 8px 0 2px; height: 42px;
+    font-size: 15px;
+  }
+}
+/* a project card opens its own page */
+.preview-link { display: block; }
