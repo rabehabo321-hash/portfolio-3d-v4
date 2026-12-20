@@ -2527,6 +2527,7 @@ html[dir="rtl"] .o-foot-in { text-align: right; }
 }
 .ca:hover { transform: translateY(-2px); border-color: var(--mint); }
 .ca:focus-visible { outline: 2px solid var(--mint); outline-offset: 3px; transform: translateY(-2px); }
+.ca--cv > i { color: var(--mint); }
 .ca > i { font-size: 26px; color: var(--mint); flex: none; }
 .ca--wa > i { color: #25D366; }
 .ca-txt { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
@@ -2619,3 +2620,10 @@ html[dir="rtl"] .o-foot-in { text-align: right; }
   .o-foot { padding-bottom: 78px; }
   .orig .how { padding: 54px 7% 50px; }
 }
+
+/* CV download button (About) */
+.about-cta { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.btn-cv { border: 1px solid var(--line-2); color: var(--ink); background: transparent; display: inline-flex; align-items: center; gap: 8px; }
+.btn-cv::after { content: "↓"; font-size: 15px; line-height: 1; }
+.btn-cv:hover { border-color: var(--mint); color: var(--mint); }
+[data-theme="light"] .btn-cv { border-color: rgba(11, 15, 20, .22); }
