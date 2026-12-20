@@ -2702,3 +2702,7 @@ html[dir="rtl"] .about .sec-label { justify-content: center; }
 .contact-text .sec-label { justify-content: flex-start; }
 html[dir="rtl"] .contact-text .sec-label { justify-content: flex-start; }
 .sec-label { margin-bottom: 6px; }
+
+/* the typed role line: one box wide enough for the longest phrase */
+.role-wrap { display: inline-block; white-space: nowrap; }
+.role-word { white-space: nowrap; }
