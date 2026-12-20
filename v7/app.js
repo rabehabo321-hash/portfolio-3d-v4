@@ -221,23 +221,6 @@
     }, { threshold: 0.12 }).observe(foot);
   }
 
-  /* ---------- visitor count: one hit per session, then read ---------- */
-  (function () {
-    var box = document.getElementById("visit-count");
-    var num = document.getElementById("visit-n");
-    if (!box || !num || !window.fetch) return;
-    var seen = false;
-    try { seen = sessionStorage.getItem("rm-counted") === "1"; } catch (e) {}
-    var url = "https://abacus.jasoncameron.dev/" + (seen ? "get" : "hit") + "/rabea-mahmoud/portfolio-v7";
-    fetch(url, { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (d) {
-      var v = d && typeof d.value === "number" ? d.value : null;
-      if (v === null) return;
-      try { sessionStorage.setItem("rm-counted", "1"); } catch (e) {}
-      num.textContent = v.toLocaleString(document.documentElement.getAttribute("lang") === "ar" ? "ar-EG" : "en-US");
-      box.hidden = false;
-    }).catch(function () { /* a broken counter is worse than none: stay hidden */ });
-  })();
-
   applyLang(lang);
   applyTheme(root.getAttribute("data-theme") || "dark", false);
 })();
