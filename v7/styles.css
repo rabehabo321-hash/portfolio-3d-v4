@@ -2627,3 +2627,7 @@ html[dir="rtl"] .o-foot-in { text-align: right; }
 .btn-cv::after { content: "↓"; font-size: 15px; line-height: 1; }
 .btn-cv:hover { border-color: var(--mint); color: var(--mint); }
 [data-theme="light"] .btn-cv { border-color: rgba(11, 15, 20, .22); }
+
+/* one accent for every section heading: the site cyan in dark, mint in light */
+.orig .sub-title span { color: #00d2ff; }
+[data-theme="light"] .orig .sub-title span { color: var(--mint); }
