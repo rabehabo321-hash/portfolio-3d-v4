@@ -13,8 +13,8 @@
     ar: "ربيع محمود — مطوّر Full Stack في طنطا، مصر"
   };
   var ROLES = {
-    en: ["Full Stack Developer"],
-    ar: ["مطوّر Full Stack"]
+    en: ["Full Stack Developer", "Front-End Developer", "Back-End Developer"],
+    ar: ["مطوّر Full Stack", "مطوّر Front-End", "مطوّر Back-End"]
   };
   var LABELS = {
     en: { lang: "Switch to Arabic", theme: "Switch to light theme", themeDark: "Switch to dark theme", nav: "Sections", menu: "Menu", menuClose: "Close menu" },
@@ -103,27 +103,37 @@
 
   /* ---------- typed role line ---------- */
   var roleTimer = null;
+  var roleWrap = document.querySelector(".role-wrap");
+  function sizeRole() {
+    if (!roleEl || !roleWrap) return;
+    var list = ROLES[lang] || ROLES.en;
+    var cs = getComputedStyle(roleEl);
+    var probe = document.createElement("span");
+    probe.style.cssText = "position:absolute;visibility:hidden;white-space:pre;font-family:" + cs.fontFamily + ";font-size:" + cs.fontSize + ";font-weight:" + cs.fontWeight + ";letter-spacing:" + cs.letterSpacing;
+    document.body.appendChild(probe);
+    var widest = 0;
+    for (var i = 0; i < list.length; i++) {
+      probe.textContent = list[i];
+      widest = Math.max(widest, probe.getBoundingClientRect().width);
+    }
+    probe.remove();
+    roleWrap.style.minWidth = Math.ceil(widest) + "px";
+  }
+  if (window.addEventListener) { window.addEventListener("resize", function () { sizeRole(); }); }
+
   function startRoles() {
     if (!roleEl) return;
     var list = ROLES[lang] || ROLES.en;
+    sizeRole();
     if (roleTimer) { clearTimeout(roleTimer); roleTimer = null; }
     if (reduce) { roleEl.textContent = list[0]; return; }
-    if (list.length === 1) {
-      var full = list[0], typed = 0;
-      (function typeOnce() {
-        typed++;
-        roleEl.textContent = full.slice(0, typed);
-        if (typed < full.length) roleTimer = setTimeout(typeOnce, 58);
-      })();
-      return;
-    }
     var idx = 0, pos = 0, deleting = false;
     (function tick() {
       var word = list[idx];
       pos += deleting ? -1 : 1;
       roleEl.textContent = word.slice(0, pos);
       var delay = deleting ? 32 : 58;
-      if (!deleting && pos >= word.length) { deleting = true; delay = 1800; }
+      if (!deleting && pos >= word.length) { deleting = true; delay = 1600; }
       else if (deleting && pos <= 0) { deleting = false; idx = (idx + 1) % list.length; pos = 1; roleEl.textContent = list[idx].slice(0, 1); delay = 58; }
       roleTimer = setTimeout(tick, delay);
     })();
