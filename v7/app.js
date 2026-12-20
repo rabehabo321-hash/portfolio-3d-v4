@@ -9,8 +9,8 @@
   var THEME_KEY = "rm-theme";
 
   var TITLES = {
-    en: "Rabea Mahmoud — Front-end Developer in Tanta, Egypt",
-    ar: "ربيع محمود — مطوّر واجهات في طنطا، مصر"
+    en: "Rabea Mahmoud — Full Stack Developer (in progress) in Tanta, Egypt",
+    ar: "ربيع محمود — مطوّر ويب متكامل (قيد التعلّم) في طنطا، مصر"
   };
   var ROLES = {
     en: ["Web Developer", "Front-end Developer", "Data Analyst", "Site Builder"],
