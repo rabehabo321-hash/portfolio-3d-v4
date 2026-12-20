@@ -1171,7 +1171,7 @@
   function setValue(item, v) {
     item.label.textContent = v + "%";
     if (item.path) item.path.style.strokeDashoffset = String(CIRC * (1 - v / 100));
-    if (item.fill) item.fill.style.transform = "scaleX(" + (v / 100) + ")";
+    if (item.fill) item.fill.style.transform = "scaleX(" + (item.value ? v / item.value : 1) + ")";
   }
   function finish(group) { group.items.forEach(function (item) { setValue(item, item.value); }); }
   function zero(group) { group.items.forEach(function (item) { setValue(item, 0); }); }
