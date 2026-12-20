@@ -260,16 +260,12 @@ h2 { font-size: clamp(1.7rem, 3.2vw, 2.4rem); }
 .section-note { max-width: 34ch; font-size: .9375rem; line-height: 1.6; color: var(--muted); }
 
 /* ---------------- about ---------------- */
-.about-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, .9fr); gap: clamp(32px, 4vw, 64px); align-items: start; }
+.about-grid { display: block; }
+.about-copy { max-width: 62ch; margin-inline: auto; text-align: center; }
 .about-title { font-size: clamp(1.15rem, 1.8vw, 1.375rem); }
-.about-copy p { margin-block-start: 16px; max-width: 60ch; color: var(--text-2); }
+.about-copy p { margin-block-start: 16px; max-width: 60ch; margin-inline: auto; color: var(--text-2); }
 .about-copy .btn { margin-block-start: 26px; }
 
-.facts { border-top: 1px solid var(--line-2); }
-.facts > div { display: grid; grid-template-columns: 108px minmax(0, 1fr); gap: 16px; padding-block: 14px; border-bottom: 1px solid var(--line); }
-.facts dt { font-family: var(--mono); font-size: .6875rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding-block-start: 5px; }
-html[lang="ar"] .facts dt { font-family: var(--font-ar); letter-spacing: 0; font-size: .8125rem; }
-.facts dd { font-size: .9375rem; color: var(--text); }
 
 /* ---------------- services ---------------- */
 .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
@@ -370,7 +366,6 @@ html[lang="ar"] .footer-inner { font-family: var(--font-ar); letter-spacing: 0; 
   .head-inner { height: 60px; }
   .controls { margin-inline-start: auto; }
   .section-note { max-width: none; }
-  .facts > div { grid-template-columns: 92px minmax(0, 1fr); }
   .footer-inner { justify-content: flex-start; }
 }
 @media (max-width: 520px) {
@@ -2597,12 +2592,19 @@ html[dir="rtl"] .o-foot-in { text-align: right; }
   .orig .how { padding: 54px 7% 50px; }
 }
 
-/* the email link in "reach me" takes the brand green in the dark theme */
-html:not([data-theme="light"]) .facts a { color: var(--mint); }
-html:not([data-theme="light"]) .facts a:hover { color: var(--mint-2); }
-
 /* CV download button (About) */
 .about-cta { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.about-cta { justify-content: center; }
+.about-facts {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+  gap: 8px 12px; margin-block: 26px 0;
+  font-family: var(--mono); font-size: .8125rem; letter-spacing: .02em;
+  color: var(--text-2);
+}
+.about-facts .af { white-space: nowrap; }
+.about-facts .af-n { color: var(--mint); font-weight: 600; }
+.about-facts .af-sep { color: var(--muted); opacity: .55; }
+html[lang="ar"] .about-facts { font-family: var(--font-ar); letter-spacing: 0; font-size: .875rem; }
 .btn-cv { border: 1px solid var(--line-2); color: var(--ink); background: transparent; display: inline-flex; align-items: center; gap: 8px; }
 .btn-cv::after { content: "↓"; font-size: 15px; line-height: 1; }
 .btn-cv:hover { border-color: var(--mint); color: var(--mint); }
