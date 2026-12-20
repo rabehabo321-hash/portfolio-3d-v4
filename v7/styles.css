@@ -2559,7 +2559,6 @@ html[dir="rtl"] .o-foot-in { text-align: right; }
   letter-spacing: 0;
 }
 .orig .how-steps p { font-size: 14px; line-height: 1.65; color: var(--muted-gray); margin: 0; }
-.orig .how-note { margin: 26px 0 0; font-size: 14px; color: var(--mint); }
 
 [data-theme="light"] .orig .how { background: #f7f3ea; }
 [data-theme="light"] .orig .how-steps li { background: #fffdf8; border-color: rgba(23, 20, 15, .12); }
