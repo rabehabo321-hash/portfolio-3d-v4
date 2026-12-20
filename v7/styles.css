@@ -2795,10 +2795,10 @@ html .hero h1.name-done .wm {
 }
 .nav-cta:hover { color: #fff; filter: brightness(1.07); }
 html[lang="ar"] .nav-cta { font-family: var(--font-ar); font-size: 14px; }
-.nav-cta--mobile { display: none; }
+.site-nav .nav-cta--mobile { display: none; }
 @media (max-width: 720px) {
   .controls .nav-cta { display: none; }
-  .nav-cta--mobile {
+  .site-nav .nav-cta--mobile {
     display: inline-flex; justify-content: center; margin: 8px 0 2px; height: 42px;
     font-size: 15px;
   }
