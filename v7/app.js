@@ -900,13 +900,14 @@
   if (document.documentElement.getAttribute("lang") === "ar") {
     /* Arabic letters join: animate whole words, never per character */
     var arWords = [];
-    wms.forEach(function (w) {
+    wms.forEach(function (w, wi) {
       var txt = w.textContent.trim();
       w.textContent = "";
       var word = document.createElement("span");
       word.className = "word word--ar";
       word.textContent = txt;
       word.setAttribute("aria-hidden", "true");
+      if (wi < wms.length - 1) word.style.marginInlineEnd = "0.26em";
       w.appendChild(word);
       arWords.push(word);
     });
