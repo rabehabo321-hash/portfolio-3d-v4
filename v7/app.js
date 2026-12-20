@@ -1183,7 +1183,7 @@
     if (group.raf) cancelAnimationFrame(group.raf);
     var t0 = performance.now();
     function frame(now) {
-      var k = Math.min(1, (now - t0) / DUR);
+      var k = Math.min(1, Math.max(0, (now - t0) / DUR));
       var e = 1 - Math.pow(1 - k, 3);
       group.items.forEach(function (item) { setValue(item, Math.round(item.value * e)); });
       if (k < 1) group.raf = requestAnimationFrame(frame); else { group.raf = 0; finish(group); }
