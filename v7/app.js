@@ -1033,7 +1033,7 @@
   }, { passive: true });
 
   /* numbers count in when their block enters */
-  var counters = [].slice.call(document.querySelectorAll(".wf-n, .project-index"));
+  var counters = [].slice.call(document.querySelectorAll(".wf-n"));
   function countUp(el) {
     var raw = el.textContent.trim();
     var n = parseInt(raw, 10);
