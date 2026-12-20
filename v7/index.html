@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500;1,9..144,600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
 <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
-<link rel="stylesheet" href="./styles.css?v=16">
+<link rel="stylesheet" href="./styles.css?v=17">
 <script type="importmap">
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}
 </script>
@@ -86,6 +86,19 @@
     <div class="wrap hero-inner">
       <div class="hero-copy">
         <p class="eyebrow"><span class="dot" aria-hidden="true"></span><span data-en="Hello, I'm" data-ar="أهلًا، أنا">Hello, I'm</span></p>
+        <div class="hero-bird" aria-hidden="true">
+          <div class="hero-bird-swing">
+            <span class="bird-thread"></span>
+            <svg class="bird-body" viewBox="0 0 40 34" focusable="false">
+              <path class="bird-tail" d="M9.6 12.4 2.4 7.2l1.9 7.6z"/>
+              <ellipse class="bird-plumage" cx="20" cy="15.4" rx="10.8" ry="8.4"/>
+              <circle class="bird-plumage" cx="20" cy="26" r="6.2"/>
+              <path class="bird-beak" d="M20 31.4l3.2 4.2-3.2 1.5z"/>
+              <circle class="bird-eye" cx="17.7" cy="25.3" r="1.15"/>
+              <path class="bird-feet" d="M17.4 7.2 20 4l2.6 3.2"/>
+            </svg>
+          </div>
+        </div>
         <h1 class="name-drop"><span class="wm" data-en="Rabea " data-ar="ربيع ">Rabea </span><em class="wm" data-en="Mahmoud" data-ar="محمود">Mahmoud</em><span class="ink" aria-hidden="true"><span>Rabea</span><span>Mahmoud</span></span></h1>
         <p class="role"><span data-en="And I'm a" data-ar="وأنا">And I'm a</span> <span class="role-wrap"><span id="role" class="role-word" data-en="Full Stack Developer" data-ar="مطوّر Full Stack">Full Stack Developer</span><span class="caret" aria-hidden="true"></span></span></p>
         <p class="lede" data-en="Full stack developer with two years of experience building modern, responsive websites and interfaces." data-ar="مطوّر Full Stack لديّ خبرتي سنتين في بناء مواقع وواجهات حديثة تعمل على كل الشاشات.">Full stack developer with two years of experience building modern, responsive websites and interfaces.</p>
@@ -389,6 +402,6 @@
   <i class='bx bxl-whatsapp' aria-hidden="true"></i>
 </a>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" defer></script>
-<script src="./app.js?v=16" defer></script>
+<script src="./app.js?v=17" defer></script>
 </body>
 </html>
