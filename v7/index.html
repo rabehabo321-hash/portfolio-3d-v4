@@ -5,17 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark light">
 <title>Rabea Mahmoud — Front-end Developer in Tanta, Egypt</title>
-<meta name="description" content="Rabea Mahmoud is a front-end developer in Tanta, Egypt. He builds small, fast websites with HTML, CSS and JavaScript, and works on data analysis.">
+<meta name="description" content="Rabea Mahmoud is a front-end developer in Tanta, Egypt. He builds modern, responsive websites and interfaces, and also works on data analysis.">
 <link rel="canonical" href="https://rabehabo321-hash.github.io/portfolio-3d-v4/v7/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Rabea Mahmoud">
 <meta property="og:url" content="https://rabehabo321-hash.github.io/portfolio-3d-v4/v7/">
 <meta property="og:title" content="Rabea Mahmoud — Front-end Developer">
-<meta property="og:description" content="Small, fast websites built by hand with HTML, CSS and JavaScript. Live projects, code included.">
-<meta name="twitter:card" content="summary">
+<meta property="og:description" content="Front-end developer in Tanta, Egypt. Modern, responsive websites and interfaces, built by hand with HTML, CSS, JavaScript and three.js.">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Rabea Mahmoud — Front-end Developer">
-<meta name="twitter:description" content="Small, fast websites built by hand with HTML, CSS and JavaScript.">
-<meta name="theme-color" content="#0b1113">
+<meta name="twitter:description" content="Front-end developer in Tanta, Egypt. Modern, responsive websites and interfaces, built by hand.">
+<meta property="og:image" content="https://rabehabo321-hash.github.io/portfolio-3d-v4/v7/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Rabea Mahmoud, front-end developer in Tanta, Egypt">
+<meta name="twitter:image" content="https://rabehabo321-hash.github.io/portfolio-3d-v4/v7/og.jpg">
+<meta name="theme-color" id="theme-colour" content="#0b1113">
 <link rel="icon" href="./favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -47,7 +52,7 @@
       <span class="brand-name" data-en="Rabea Mahmoud" data-ar="ربيع محمود">Rabea Mahmoud</span>
     </a>
 
-    <nav class="site-nav" aria-label="Sections">
+    <nav class="site-nav" id="site-nav" aria-label="Sections">
       <a href="#home" class="is-active" data-en="Home" data-ar="الرئيسية">Home</a>
       <a href="#about" data-en="About" data-ar="عني">About</a>
       <a href="#services" data-en="Services" data-ar="الخدمات">Services</a>
@@ -57,6 +62,10 @@
     </nav>
 
     <div class="controls">
+      <button class="ctl nav-toggle" id="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav">
+        <svg class="icon-menu" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <svg class="icon-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
       <button class="ctl" id="theme-toggle" type="button" aria-label="Switch to light theme" aria-pressed="false">
         <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 3v2.4M12 18.6V21M3 12h2.4M18.6 12H21M5.6 5.6l1.7 1.7M16.7 16.7l1.7 1.7M18.4 5.6l-1.7 1.7M7.3 16.7l-1.7 1.7"/></svg>
         <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
@@ -75,10 +84,10 @@
     <div class="wrap hero-inner">
       <div class="hero-copy">
         <p class="eyebrow"><span class="dot" aria-hidden="true"></span><span data-en="Hello, I'm" data-ar="أهلًا، أنا">Hello, I'm</span></p>
-        <p class="hero-year" aria-hidden="true">2026</p>
+        <p class="hero-year" aria-hidden="true" data-en="Portfolio · 2026" data-ar="بورتفوليو ٢٠٢٦">Portfolio · 2026</p>
         <h1><span class="wm" data-en="Rabea " data-ar="ربيع ">Rabea </span><em class="wm" data-en="Mahmoud" data-ar="محمود">Mahmoud</em><span class="ink" aria-hidden="true"><span>Rabea</span><span>Mahmoud</span></span></h1>
-        <p class="role"><span data-en="And I'm a" data-ar="وأنا">And I'm a</span> <span id="role" class="role-word" data-en="Front-end Developer" data-ar="مطوّر واجهات">Front-end Developer</span><span class="caret" aria-hidden="true"></span></p>
-        <p class="lede" data-en="I'm a Web Developer with two years of experience in creating modern website designs, Frontend Development, and user-friendly interfaces. I work on data analysis alongside front-end development, from Tanta, Egypt." data-ar="أنا مطوّر ويب لديّ خبرة سنتين في تصميم مواقع حديثة، وتطوير الواجهات الأمامية، وواجهات سهلة الاستخدام. وأعمل على تحليل البيانات إلى جانب تطوير الواجهات، من طنطا في مصر.">I'm a Web Developer with two years of experience in creating modern website designs, Frontend Development, and user-friendly interfaces. I work on data analysis alongside front-end development, from Tanta, Egypt.</p>
+        <p class="role"><span data-en="And I'm a" data-ar="وأنا">And I'm a</span> <span id="role" class="role-word" data-en="Web Developer" data-ar="مطوّر ويب">Web Developer</span><span class="caret" aria-hidden="true"></span></p>
+        <p class="lede" data-en="Front-end developer with two years of experience building modern, responsive websites and interfaces. I also work on data analysis." data-ar="مطوّر واجهات لديّ خبرة سنتين في بناء مواقع وواجهات حديثة تعمل على كل الشاشات. وأعمل أيضًا على تحليل البيانات، من طنطا، مصر.">Front-end developer with two years of experience building modern, responsive websites and interfaces. I also work on data analysis.</p>
         <div class="hero-actions">
           <a class="btn btn-solid" href="#portfolio" data-en="See my work" data-ar="شاهد أعمالي">See my work</a>
           <a class="btn btn-line" href="#contact" data-en="Get in touch" data-ar="تواصل معي">Get in touch</a>
@@ -109,16 +118,16 @@
       </div>
       <div class="about-grid">
         <div class="about-copy reveal">
-          <h3 class="about-title" data-en="Full Stack Developer!" data-ar="مطوّر فول ستاك!">Full Stack Developer!</h3>
+          <h3 class="about-title" data-en="Front-end Developer" data-ar="مطوّر واجهات">Front-end Developer</h3>
           <p data-en="Web developer with two years of experience, working from Tanta, Egypt." data-ar="مطوّر مواقع لديّ خبرة سنتين، أعمل من طنطا، مصر.">Web developer with two years of experience, working from Tanta, Egypt.</p>
-          <p data-en="Front-end builds and data analysis, in interfaces that stay easy to use." data-ar="واجهات أمامية وتحليل بيانات، في واجهات تبقى سهلة الاستخدام.">Front-end builds and data analysis, in interfaces that stay easy to use.</p>
-          <p data-en="I learn by building, and every site below started as a question of my own." data-ar="أتعلّم وأنا أبني، وكل موقع أدناه بدأ من سؤال في عملي.">I learn by building, and every site below started as a question of my own.</p>
+          <p data-en="Front-end builds and data analysis, in interfaces that stay easy to use." data-ar="أبني الواجهات الأمامية وأعمل على تحليل البيانات، وأحرص أن يبقى الاستخدام سهلًا.">Front-end builds and data analysis, in interfaces that stay easy to use.</p>
+          <p data-en="I learn by building, and every site below started as a question of my own." data-ar="أتعلّم وأنا أبني، وكل موقع أدناه بدأ من سؤال خاص بي.">I learn by building, and every site below started as a question of my own.</p>
           <a class="btn btn-line" href="#portfolio" data-en="See the projects" data-ar="شاهد المشاريع">See the projects</a>
         </div>
         <dl class="facts reveal">
           <div><dt data-en="Based in" data-ar="المكان">Based in</dt><dd data-en="Tanta, Egypt" data-ar="طنطا، مصر">Tanta, Egypt</dd></div>
           <div><dt data-en="Focus" data-ar="التركيز">Focus</dt><dd data-en="Front-end development and data analysis" data-ar="تطوير الواجهات وتحليل البيانات">Front-end development and data analysis</dd></div>
-          <div><dt data-en="Learning now" data-ar="أتعلم الآن">Learning now</dt><dd data-en="JavaScript · Excel → SQL · English" data-ar="JavaScript · Excel → SQL · الإنجليزية">JavaScript · Excel → SQL · English</dd></div>
+          <div><dt data-en="Learning now" data-ar="أتعلم الآن">Learning now</dt><dd data-en="JavaScript · SQL · English" data-ar="JavaScript · SQL · الإنجليزية">JavaScript · SQL · English</dd></div>
           <div><dt data-en="Work" data-ar="العمل">Work</dt><dd data-en="Site builds, including my own tools" data-ar="بناء مواقع، ومنها أدوات خاصة بي">Site builds, including my own tools</dd></div>
           <div><dt data-en="Languages" data-ar="اللغات">Languages</dt><dd data-en="Arabic (native) · English (B1, working towards B2)" data-ar="العربية (أم) · الإنجليزية (B1، في طريقها إلى B2)">Arabic (native) · English (B1, working towards B2)</dd></div>
                   <div><dt data-en="Reach me" data-ar="تواصل معي">Reach me</dt><dd><a href="mailto:rabehabo321@gmail.com">rabehabo321@gmail.com</a> · <a href="https://wa.me/201002912381" target="_blank" rel="noopener">WhatsApp</a> · <a href="https://github.com/rabehabo321-hash" target="_blank" rel="noopener">GitHub</a></dd></div>
@@ -133,25 +142,25 @@
   <!-- ================= SERVICES ================= -->
   <section class="services" id="services">
     <div class="container">
-      <h1 class="sub-title"><span class="st-w" data-en="My" data-ar=""></span> <span data-en="Services" data-ar="خدماتي">Services</span></h1>
+      <h2 class="sub-title"><span class="st-w" data-en="My" data-ar=""></span> <span data-en="Services" data-ar="خدماتي">Services</span></h2>
       <div class="services-list">
         <div class="reveal-o">
           <i class='bx bx-code-alt' aria-hidden="true"></i>
-          <h2 data-en="Front-end development" data-ar="تطوير الواجهات">Front-end development</h2>
+          <h3 data-en="Front-end development" data-ar="تطوير الواجهات">Front-end development</h3>
           <p data-en="A page built from a design or a rough idea: layout, typography, responsive rules, and the small interactions that make it feel finished." data-ar="صفحة تُبنى من تصميم أو من فكرة أولية: التخطيط، والخطوط، وقواعد العرض على الشاشات، والتفاعلات الصغيرة التي تجعلها مكتملة.">A page built from a design or a rough idea: layout, typography, responsive rules, and the small interactions that make it feel finished.</p>
-          <p class="s-meta" data-en="Typical build: one to five pages" data-ar="حجم العمل المعتاد: من صفحة إلى خمس">Typical build: one to five pages</p>
+          <p class="s-meta" data-en="Typical build: one to five pages" data-ar="حجم العمل المعتاد: من صفحة إلى خمس صفحات">Typical build: one to five pages</p>
           <a href="#contact" class="read" data-en="Learn more" data-ar="اعرف أكثر">Learn more</a>
         </div>
         <div class="reveal-o">
           <i class='bx bx-code-curly' aria-hidden="true"></i>
-          <h2 data-en="Small site builds" data-ar="بناء مواقع صغيرة">Small site builds</h2>
+          <h3 data-en="Small site builds" data-ar="بناء مواقع صغيرة">Small site builds</h3>
           <p data-en="A portfolio, a one-page site for a business, or a landing page that has to exist and work on a phone. Delivered live on GitHub Pages, code included." data-ar="بورتفوليو، أو موقع صفحة واحدة لنشاط تجاري، أو صفحة هبوط لا بد أن تعمل على الهاتف. تُسلَّم منشورة على GitHub Pages، ومعها الكود.">A portfolio, a one-page site for a business, or a landing page that has to exist and work on a phone. Delivered live on GitHub Pages, code included.</p>
           <p class="s-meta" data-en="Delivered live, code included" data-ar="تسليم منشور، والكود معه">Delivered live, code included</p>
           <a href="#contact" class="read" data-en="Learn more" data-ar="اعرف أكثر">Learn more</a>
         </div>
         <div class="reveal-o">
           <i class='bx bx-layout' aria-hidden="true"></i>
-          <h2 data-en="Tools I build for myself" data-ar="أدوات أبنيها لنفسي">Tools I build for myself</h2>
+          <h3 data-en="Tools I build for myself" data-ar="أدوات أبنيها لنفسي">Tools I build for myself</h3>
           <p data-en="When something in my own day is clumsy, I build the page for it: a tracker that keeps what I have covered in each subject, and the portfolio you are reading now." data-ar="حين يكون شيء في يومي غير مرتب، أبني له صفحة: متابعة لما أنجزته في كل مادة، والبورتفوليو الذي تقرأه الآن.">When something in my own day is clumsy, I build the page for it: a tracker that keeps what I have covered in each subject, and the portfolio you are reading now.</p>
           <p class="s-meta" data-en="Built for my own use first" data-ar="بُنيت لاستخدامي أولًا">Built for my own use first</p>
           <a href="#contact" class="read" data-en="Learn more" data-ar="اعرف أكثر">Learn more</a>
@@ -161,41 +170,41 @@
   </section>
 
   <!-- ================= SKILLS ================= -->
-  <h1 class="sub-title sub-title--band"><span class="st-w" data-en="My" data-ar=""></span> <span data-en="Skills" data-ar="مهاراتي">Skills</span></h1>
+  <h2 class="sub-title sub-title--band"><span class="st-w" data-en="My" data-ar=""></span> <span data-en="Skills" data-ar="مهاراتي">Skills</span></h2>
   <section class="skills-container" id="skills">
     <div class="container1">
-      <h1 class="heading1" data-en="Technical Skills" data-ar="مهارات تقنية">Technical Skills</h1>
+      <h3 class="heading1" data-en="Technical Skills" data-ar="مهارات تقنية">Technical Skills</h3>
       <div class="Technical-bars">
         <div class="bar">
           <i class='bx bxl-html5 tech-icon tech-icon--html' aria-hidden="true"></i>
-          <div class="info"><span data-en="HTML" data-ar="HTML">HTML</span></div>
+          <div class="info"><span data-en="HTML" data-ar="HTML">HTML</span><span class="pct">90%</span></div>
           <div class="progress-line html"><span></span></div>
         </div>
         <div class="bar">
           <i class='bx bxl-css3 tech-icon tech-icon--css' aria-hidden="true"></i>
-          <div class="info"><span data-en="CSS" data-ar="CSS">CSS</span></div>
+          <div class="info"><span data-en="CSS" data-ar="CSS">CSS</span><span class="pct">60%</span></div>
           <div class="progress-line css"><span></span></div>
         </div>
         <div class="bar">
           <i class='bx bxl-javascript tech-icon tech-icon--javascript' aria-hidden="true"></i>
-          <div class="info"><span data-en="JavaScript" data-ar="JavaScript">JavaScript</span></div>
+          <div class="info"><span data-en="JavaScript" data-ar="JavaScript">JavaScript</span><span class="pct">85%</span></div>
           <div class="progress-line javascript"><span></span></div>
         </div>
         <div class="bar">
           <i class='bx bx-code-alt tech-icon tech-icon--cpp' aria-hidden="true"></i>
-          <div class="info"><span data-en="C++" data-ar="C++">C++</span></div>
+          <div class="info"><span dir="ltr" data-en="C++" data-ar="C++">C++</span><span class="pct">80%</span></div>
           <div class="progress-line cpp"><span></span></div>
         </div>
         <div class="bar">
           <i class='bx bxl-react tech-icon tech-icon--react' aria-hidden="true"></i>
-          <div class="info"><span data-en="React" data-ar="React">React</span></div>
+          <div class="info"><span data-en="React" data-ar="React">React</span><span class="pct">75%</span></div>
           <div class="progress-line react"><span></span></div>
         </div>
       </div>
     </div>
 
     <div class="container1">
-      <h1 class="heading1" data-en="Professional Skills" data-ar="مهارات شخصية">Professional Skills</h1>
+      <h3 class="heading1" data-en="Professional Skills" data-ar="مهارات مهنية">Professional Skills</h3>
       <div class="radial-bars">
         <div class="radial-bar">
           <svg viewBox="0 0 200 200" aria-hidden="true">
@@ -250,7 +259,7 @@
             <ul class="project-tags" aria-label="Technologies">
               <li>React</li><li>TypeScript</li><li>GitHub Pages</li>
             </ul>
-            <a class="project-link" href="https://rabehabo321-hash.github.io/progress/" target="_blank" rel="noopener"><span data-en="Live site" data-ar="الموقع">Live site</span> <span aria-hidden="true">↗</span></a>
+            <a class="project-link" href="https://rabehabo321-hash.github.io/progress/" target="_blank" rel="noopener"><span data-en="Visit the site" data-ar="زيارة الموقع">Visit the site</span> <span aria-hidden="true">↗</span></a>
           </div>
         </article>
         <article class="row project-card">
@@ -259,11 +268,11 @@
           </div>
           <div class="project-details">
             <h3><a href="https://rabehabo321-hash.github.io/ali-portfolio/" target="_blank" rel="noopener"><span data-en="Ali El Maghawry — portfolio" data-ar="علي المغاوري — بورتفوليو">Ali El Maghawry — portfolio</span></a></h3>
-            <p data-en="Client work for a digital marketing and data analyst: his book opens in an in-page PDF reader, projects open in a lightbox, a CV download, and contact links that all work." data-ar="عمل لعميل، متخصص تسويق رقمي وتحليل بيانات: كتابه يُفتح في قارئ PDF داخل الصفحة، والمشاريع في نافذة عرض، وتنزيل للسيرة الذاتية، وروابط تواصل تعمل كلها.">Client work for a digital marketing and data analyst: his book opens in an in-page PDF reader, projects open in a lightbox, a CV download, and contact links that all work.</p>
+            <p data-en="Portfolio built for a digital marketer and data analyst: his book opens in an in-page PDF reader, projects open in a lightbox, a CV download, and working contact links." data-ar="عمل لعميل متخصص في التسويق الرقمي وتحليل البيانات: كتابه يُفتح في قارئ PDF داخل الصفحة، والمشاريع في نافذة عرض، وتنزيل للسيرة الذاتية، وروابط تواصل تعمل جميعها.">Portfolio built for a digital marketer and data analyst: his book opens in an in-page PDF reader, projects open in a lightbox, a CV download, and working contact links.</p>
             <ul class="project-tags" aria-label="Technologies">
               <li>HTML</li><li>CSS</li><li>JavaScript</li>
             </ul>
-            <a class="project-link" href="https://rabehabo321-hash.github.io/ali-portfolio/" target="_blank" rel="noopener"><span data-en="Live site" data-ar="الموقع">Live site</span> <span aria-hidden="true">↗</span></a>
+            <a class="project-link" href="https://rabehabo321-hash.github.io/ali-portfolio/" target="_blank" rel="noopener"><span data-en="Visit the site" data-ar="زيارة الموقع">Visit the site</span> <span aria-hidden="true">↗</span></a>
           </div>
         </article>
         <article class="row project-card">
@@ -271,12 +280,12 @@
             <img src="./this.jpg" alt="Screenshot of this portfolio: the hero with the floating 3D shapes around the portrait" loading="lazy" decoding="async">
           </div>
           <div class="project-details">
-            <h3><a href="https://rabehabo321-hash.github.io/portfolio-3d-v4/v7/" target="_blank" rel="noopener"><span data-en="This portfolio" data-ar="هذا الموقع">This portfolio</span></a></h3>
-            <p data-en="The page you are reading: the opening kept as it is, every section after it built in the design of my first portfolio, and a WebGL stage of eight glossy forms behind the portrait." data-ar="الصفحة التي تقرأها: الافتتاحية كما هي، وكل قسم بعدها بتصميم أول بورتفوليو لي، ومشهد ثلاثي الأبعاد من ثمانية أشكال خلف الصورة.">The page you are reading: the opening kept as it is, every section after it built in the design of my first portfolio, and a WebGL stage of eight glossy forms behind the portrait.</p>
+            <h3><a href="https://github.com/rabehabo321-hash/portfolio-3d-v4/tree/main/v7" target="_blank" rel="noopener"><span data-en="This portfolio" data-ar="هذا الموقع">This portfolio</span></a></h3>
+            <p data-en="The page you are reading: the opening kept as it is, every section after it built in the design of my first portfolio, and a WebGL stage of five glossy forms around the portrait." data-ar="الصفحة التي تقرأها: الافتتاحية كما هي، وكل قسم بعدها بتصميم أول بورتفوليو لي، ومشهد ثلاثي الأبعاد من خمسة أشكال حول الصورة.">The page you are reading: the opening kept as it is, every section after it built in the design of my first portfolio, and a WebGL stage of five glossy forms around the portrait.</p>
             <ul class="project-tags" aria-label="Technologies">
               <li>HTML</li><li>CSS</li><li>three.js</li>
             </ul>
-            <a class="project-link" href="https://rabehabo321-hash.github.io/portfolio-3d-v4/v7/" target="_blank" rel="noopener"><span data-en="Live site" data-ar="الموقع">Live site</span> <span aria-hidden="true">↗</span></a>
+            <a class="project-link" href="https://github.com/rabehabo321-hash/portfolio-3d-v4/tree/main/v7" target="_blank" rel="noopener"><span data-en="View the code" data-ar="شاهد الكود">View the code</span> <span aria-hidden="true">↗</span></a>
           </div>
         </article>
       </div>
@@ -287,16 +296,12 @@
   <section class="contact" id="contact">
     <div class="contact-text">
       <h2><span class="st-w" data-en="Contact" data-ar=""></span> <span data-en="Me" data-ar="تواصل معي">Me</span></h2>
-      <h4 data-en="Let's work Together" data-ar="لنعمل معًا">Let's work Together</h4>
+      <h3 data-en="Let's work together" data-ar="لنعمل معًا">Let's work together</h3>
       <p data-en="If you have any project or collaboration idea in mind, feel free to reach out to me." data-ar="إن كان لديك مشروع أو فكرة تعاون، تواصل معي بلا تردد.">If you have any project or collaboration idea in mind, feel free to reach out to me.</p>
       <ul class="contact-list">
         <li><i class='bx bxs-send' aria-hidden="true"></i> <a href="mailto:rabehabo321@gmail.com">rabehabo321@gmail.com</a></li>
         <li><i class='bx bxs-phone' aria-hidden="true"></i> <a href="tel:+201002912381">01002912381</a></li>
       </ul>
-      <a href="https://wa.me/201002912381" class="whatsapp-button" target="_blank" rel="noopener noreferrer">
-        <i class='bx bxl-whatsapp' aria-hidden="true"></i>
-        <span data-en="Chat on WhatsApp" data-ar="تحدث على واتساب">Chat on WhatsApp</span>
-      </a>
       <div class="contact-icons" role="group" aria-label="Social and contact links">
         <a href="https://wa.me/201002912381" class="social-link--whatsapp" aria-label="Message Rabea on WhatsApp" title="WhatsApp" target="_blank" rel="noopener noreferrer"><i class='bx bxl-whatsapp' aria-hidden="true"></i></a>
         <a href="https://github.com/rabehabo321-hash" class="social-link--github" aria-label="Rabea on GitHub" title="GitHub" target="_blank" rel="noopener noreferrer"><i class='bx bxl-github' aria-hidden="true"></i></a>
@@ -305,14 +310,28 @@
       </div>
     </div>
 
-    <div class="contact-form">
-      <form action="mailto:rabehabo321@gmail.com" method="post" enctype="text/plain">
-        <input type="text" name="name" autocomplete="name" aria-label="Your name" data-ph-en="Enter Your Name" data-ph-ar="اكتب اسمك" placeholder="Enter Your Name" required>
-        <input type="email" name="email" autocomplete="email" aria-label="Your email" data-ph-en="Enter Your Email" data-ph-ar="اكتب إيميلك" placeholder="Enter Your Email" required>
-        <input type="text" name="subject" aria-label="Subject" data-ph-en="Enter Your Subject" data-ph-ar="الموضوع" placeholder="Enter Your Subject">
-        <textarea name="message" rows="10" aria-label="Your message" data-ph-en="Enter Your Message" data-ph-ar="رسالتك" placeholder="Enter Your Message" required></textarea>
-        <input type="submit" value="Submit" class="send" data-en="Submit" data-ar="إرسال">
-      </form>
+    <div class="contact-actions">
+      <a class="ca ca--mail" href="mailto:rabehabo321@gmail.com?subject=Project%20enquiry%20from%20your%20portfolio">
+        <i class='bx bxs-envelope' aria-hidden="true"></i>
+        <span class="ca-txt">
+          <span class="ca-title" data-en="Email me" data-ar="راسلني على البريد">Email me</span>
+          <span class="ca-sub">rabehabo321@gmail.com</span>
+        </span>
+      </a>
+      <a class="ca ca--wa" href="https://wa.me/201002912381?text=Hello%20Rabea%2C%20I%20saw%20your%20portfolio" target="_blank" rel="noopener noreferrer">
+        <i class='bx bxl-whatsapp' aria-hidden="true"></i>
+        <span class="ca-txt">
+          <span class="ca-title" data-en="Message me on WhatsApp" data-ar="تواصل معي على واتساب">Message me on WhatsApp</span>
+          <span class="ca-sub">01002912381</span>
+        </span>
+      </a>
+      <button class="ca ca--copy" id="copy-email" type="button" data-email="rabehabo321@gmail.com" data-copied="false">
+        <i class='bx bx-copy' aria-hidden="true"></i>
+        <span class="ca-txt">
+          <span class="ca-title" data-en="Copy my email" data-ar="انسخ بريدي">Copy my email</span>
+          <span class="ca-sub" id="copy-email-status" aria-live="polite">rabehabo321@gmail.com</span>
+        </span>
+      </button>
     </div>
   </section>
 
@@ -322,8 +341,8 @@
 <div class="orig">
 <footer class="o-foot">
   <div class="o-foot-in">
-    <span class="o-foot-brand">RM · <span data-en="Rabea Mahmoud · Tanta, Egypt · 2026" data-ar="ربيع محمود · طنطا، مصر · ٢٠٢٦">Rabea Mahmoud · Tanta, Egypt · 2026</span></span>
-    <span data-en="Hand-built: HTML, CSS and JavaScript" data-ar="مبني بيدي: HTML و CSS و JavaScript">Hand-built: HTML, CSS and JavaScript</span>
+    <span class="o-foot-brand"><span data-en="Rabea Mahmoud · Tanta, Egypt · 2026" data-ar="ربيع محمود · طنطا، مصر · ٢٠٢٦">Rabea Mahmoud · Tanta, Egypt · 2026</span></span>
+    <span data-en="Hand-built: HTML, CSS, JavaScript and three.js" data-ar="مبني بيدي: HTML وCSS وJavaScript وthree.js">Hand-built: HTML, CSS, JavaScript and three.js</span>
   </div>
 </footer>
 </div>

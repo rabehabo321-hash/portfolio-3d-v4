@@ -866,13 +866,6 @@ html.intro .hero h1 .wm { animation: wm-in .5s ease 1.7s both; }
   .contact-list li:hover, .card:hover, .project:hover { transform: none !important; box-shadow: none; }
 }
 
-/* =========================================================================
-   The original portfolio's stylesheet, scoped
-   -------------------------------------------------------------------------
-   Every selector below is prefixed with .orig, and only the sections after the
-   opening carry that class. Its universal margin/padding/font reset and its
-   body colours therefore stay off the header, the hero and the About section.
-   ========================================================================= */
 .orig{
     --pitch-black: #070709;
     --deep-black: #000000;
@@ -2274,7 +2267,7 @@ html[lang="ar"] .orig { line-height: 1.85; }
 html[lang="ar"] .sub-title,
 html[lang="ar"] .main-text h2,
 html[lang="ar"] .contact-text h2,
-html[lang="ar"] .contact-text h4,
+html[lang="ar"] .contact-text h3,
 html[lang="ar"] .heading1 {
   font-family: var(--font-ar);
   letter-spacing: 0;
@@ -2385,12 +2378,12 @@ html[lang="ar"] .services-list > div .s-meta {
 
 /* ---------- 5. right to left ---------- */
 html[dir="rtl"] .contact-text h2 { text-align: right; }
-html[dir="rtl"] .contact-text h4,
+html[dir="rtl"] .contact-text h3,
 html[dir="rtl"] .contact-text p,
 html[dir="rtl"] .contact-text li { text-align: right; }
 html[dir="rtl"] .contact .contact-list i { margin-right: 0; margin-left: 10px; }
 html[dir="rtl"] .services-list > div::before { left: auto; right: 18%; }
-html[dir="rtl"] .services-list > div h2,
+html[dir="rtl"] .services-list > div h3,
 html[dir="rtl"] .services-list > div p,
 html[dir="rtl"] .services-list > div a { text-align: right; }
 html[dir="rtl"] .project-details::before { left: auto; right: 24px; }
@@ -2399,38 +2392,37 @@ html[dir="rtl"] .preview-label { right: auto; left: 12px; }
 html[dir="rtl"] .Technical-bars .bar .progress-line span { transform-origin: right; }
 html[dir="rtl"] .Technical-bars .bar .info { text-align: right; }
 html[dir="rtl"] .Technical-bars .bar > i { margin-right: 0; margin-left: 6px; }
-html[dir="rtl"] .contact-form form input,
-html[dir="rtl"] .contact-form form textarea { text-align: right; }
 html[dir="rtl"] .o-foot-in { text-align: right; }
 
 /* ---------- 6. light theme for the original-design sections ---------- */
 [data-theme="light"] .orig {
-  --pitch-black: #eef1f5;
-  --deep-black: #e9edf2;
-  --web-black: #ffffff;
-  --white: #0f1720;
-  --dark-slate: #ffffff;
-  --muted-gray: #56626f;
-  --steel-blue: #e4eaf0;
-  --light-blue: #0a7fa6;
-  --cyan-accent: #0a7fa6;
-  --electric-blue: #1f6feb;
-  --crimson: #d31d3f;
-  --ui-border: rgba(15, 23, 32, .12);
-  --blue-glow: 0 0 28px rgba(10, 127, 166, .14);
-  --blue-shadow: 0 16px 40px rgba(15, 23, 32, .10);
+  /* one page colour for every section, and mint is the only accent */
+  --pitch-black: #f7f3ea;
+  --deep-black: #f7f3ea;
+  --dark-slate: #f7f3ea;
+  --web-black: #fffdf8;
+  --white: #17140f;
+  --muted-gray: #6d6659;
+  --steel-blue: #efe7d8;
+  --light-blue: var(--mint);
+  --cyan-accent: var(--mint);
+  --electric-blue: var(--mint);
+  --crimson: var(--mint);
+  --ui-border: rgba(23, 20, 15, .13);
+  --blue-glow: 0 0 28px rgba(15, 122, 90, .14);
+  --blue-shadow: 0 16px 40px rgba(64, 50, 28, .12);
 }
 [data-theme="light"] .services-list > div {
-  background: #ffffff;
-  border-color: rgba(15, 23, 32, .12);
+  background: #fffdf8;
+  border-color: rgba(23, 20, 15, .12);
 }
 [data-theme="light"] .row {
-  background: #ffffff;
-  border-color: rgba(15, 23, 32, .12);
-  border-top-color: rgba(10, 127, 166, .5);
+  background: #fffdf8;
+  border-color: rgba(23, 20, 15, .12);
+  border-top-color: color-mix(in srgb, var(--mint) 55%, transparent);
 }
 [data-theme="light"] #project,
-[data-theme="light"] #project .portfolio { background: #f4f6f9; }
+[data-theme="light"] #project .portfolio { background: #f7f3ea; }
 [data-theme="light"] .main-text h2 { color: #0f1720; }
 [data-theme="light"] .project-details h3 { color: #0f1720; }
 [data-theme="light"] .project-link { color: #0f1720; }
@@ -2439,22 +2431,16 @@ html[dir="rtl"] .o-foot-in { text-align: right; }
   color: #0f1720;
 }
 [data-theme="light"] .services,
-[data-theme="light"] .contact { background: #e9edf2; }
+[data-theme="light"] .contact { background: #f7f3ea; }
 [data-theme="light"] .skills-container,
 [data-theme="light"] .sub-title--band,
-[data-theme="light"] .o-foot { background: #eef1f5; }
+[data-theme="light"] .o-foot { background: #f7f3ea; }
 [data-theme="light"] .container1:hover {
-  background: #ffffff;
-  border-color: rgba(15, 23, 32, .1);
-}
-[data-theme="light"] .contact-form form input,
-[data-theme="light"] .contact-form form textarea {
-  background: #ffffff;
-  color: #0f1720;
-  border-color: rgba(15, 23, 32, .14);
+  background: #fffdf8;
+  border-color: rgba(23, 20, 15, .1);
 }
 [data-theme="light"] .Technical-bars .bar .progress-line {
-  background-color: rgba(15, 23, 32, .12);
+  background-color: rgba(23, 20, 15, .12);
 }
 [data-theme="light"] .radial-bars .radial-bar .progress-bar { stroke: rgba(15, 23, 32, .1); }
 
@@ -2469,3 +2455,105 @@ html[dir="rtl"] .o-foot-in { text-align: right; }
   .portfolio-content { padding: 0 7% 56px; }
   .o-foot { padding: 22px 7%; }
 }
+
+/* =========================================================================
+   7. audit fixes: heading levels, skills, phone menu, contact actions
+   ========================================================================= */
+
+/* the heading levels changed (h1 -> h2, h2 -> h3); the look does not */
+.orig .sub-title { margin-top: 14px; }
+.orig .sub-title--band { margin-top: 0; }
+.orig .heading1 { display: block; }
+.orig .services-list > div h3 { font-size: 30px; font-weight: 500; margin-bottom: 15px; }
+.orig .contact-text h3 { display: block; margin: 15px 0; color: var(--white); font-size: 20px; font-weight: 600; }
+
+/* skills: the site's mint instead of the crimson, and a number beside each bar */
+.orig .Technical-bars .bar .info {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+}
+.orig .Technical-bars .bar .info .pct {
+  font-size: 13px; font-weight: 600; color: var(--mint);
+  font-variant-numeric: tabular-nums; letter-spacing: .02em;
+}
+.orig .Technical-bars .bar .progress-line span { background-color: var(--mint); }
+.orig .Technical-bars .bar:hover .progress-line span {
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--mint) 55%, transparent));
+}
+
+/* ---------- the phone menu ---------- */
+.nav-toggle { display: none; }
+.nav-toggle svg { width: 18px; height: 18px; }
+.icon-close { display: none; }
+
+@media (max-width: 720px) {
+  .nav-toggle { display: inline-flex; align-items: center; justify-content: center; }
+  .site-head.is-open .icon-menu { display: none; }
+  .site-head.is-open .icon-close { display: block; }
+  .site-head .site-nav {
+    display: none;
+    position: absolute; inset-inline: 0; top: 100%;
+    flex-direction: column; align-items: stretch; gap: 0;
+    margin: 0; padding: 4px 18px 12px;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 22px 44px rgba(0, 0, 0, .34);
+    max-height: calc(100dvh - 60px); overflow-y: auto;
+  }
+  .site-head.is-open .site-nav { display: flex; }
+  .site-head .site-nav a {
+    padding: 13px 2px; font-size: 1rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .site-head .site-nav a:last-child { border-bottom: 0; }
+  .site-head .site-nav a::after { display: none; }
+}
+
+/* ---------- contact: three actions that work, no dead form ---------- */
+.contact-actions { display: grid; gap: 14px; align-content: center; }
+.ca {
+  display: flex; align-items: center; gap: 16px;
+  padding: 18px 20px; border-radius: 12px;
+  background: var(--steel-blue); color: var(--white);
+  border: 1px solid var(--ui-border);
+  font: inherit; text-align: start; text-decoration: none; cursor: pointer;
+  transition: transform .22s ease, border-color .22s ease, background-color .22s ease;
+}
+.ca:hover { transform: translateY(-2px); border-color: var(--mint); }
+.ca:focus-visible { outline: 2px solid var(--mint); outline-offset: 3px; transform: translateY(-2px); }
+.ca > i { font-size: 26px; color: var(--mint); flex: none; }
+.ca--wa > i { color: #25D366; }
+.ca-txt { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.ca-title { font-size: 15px; font-weight: 600; }
+.ca-sub { font-size: 13px; color: var(--muted-gray); overflow-wrap: anywhere; }
+/* the primary action keeps one colour in both themes */
+.ca--mail { background: var(--mint); border-color: var(--mint); color: var(--mint-ink, #fff); }
+.ca--mail > i { color: var(--mint-ink, #fff); }
+.ca--mail .ca-sub { color: var(--mint-ink, #fff); opacity: .82; }
+.ca--mail:hover { border-color: var(--mint-2, var(--mint)); }
+.ca--copy[data-copied="true"] { border-color: var(--mint); }
+.ca--copy[data-copied="true"] .ca-sub { color: var(--mint); font-weight: 600; }
+
+/* ---------- Arabic: the hero name, whole words ---------- */
+.hero h1 .word--ar {
+  display: inline-block;
+  opacity: 0;
+  animation: arWordIn .62s cubic-bezier(.22, .61, .36, 1) forwards;
+}
+@keyframes arWordIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero h1 .word--ar { animation: none; opacity: 1; transform: none; }
+}
+
+/* light theme: buttons and chips keep an edge on the pale page */
+[data-theme="light"] .orig .services-list > div a {
+  background: #efe7d8;
+  color: #17140f;
+}
+[data-theme="light"] .orig .services-list > div a:hover {
+  background: var(--mint);
+  color: #fffdf8;
+}
+[data-theme="light"] .orig .preview-label { background: rgba(255, 253, 248, .92); }

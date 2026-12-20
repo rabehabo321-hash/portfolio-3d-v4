@@ -13,18 +13,20 @@
     ar: "ربيع محمود — مطوّر واجهات في طنطا، مصر"
   };
   var ROLES = {
-    en: ["Web Developer", "Front-end Developer", "Data Analysis", "Building small sites"],
-    ar: ["مطوّر ويب", "مطوّر واجهات", "تحليل البيانات", "بناء مواقع صغيرة"]
+    en: ["Web Developer", "Front-end Developer", "Data Analyst", "Site Builder"],
+    ar: ["مطوّر ويب", "مطوّر واجهات", "محلّل بيانات", "أبني مواقع صغيرة"]
   };
   var LABELS = {
-    en: { lang: "Switch to Arabic", theme: "Switch to light theme", themeDark: "Switch to dark theme", nav: "Sections" },
-    ar: { lang: "التبديل إلى الإنجليزية", theme: "التبديل إلى الوضع الفاتح", themeDark: "التبديل إلى الوضع الغامق", nav: "أقسام الصفحة" }
+    en: { lang: "Switch to Arabic", theme: "Switch to light theme", themeDark: "Switch to dark theme", nav: "Sections", menu: "Menu", menuClose: "Close menu" },
+    ar: { lang: "التبديل إلى الإنجليزية", theme: "التبديل إلى الوضع الفاتح", themeDark: "التبديل إلى الوضع الغامق", nav: "أقسام الصفحة", menu: "القائمة", menuClose: "إغلاق القائمة" }
   };
 
   var langBtn = document.getElementById("lang-toggle");
   var themeBtn = document.getElementById("theme-toggle");
   var nav = document.querySelector(".site-nav");
   var roleEl = document.getElementById("role");
+  var navBtn = document.getElementById("nav-toggle");
+  var head = document.querySelector(".site-head");
 
   var lang = "en";
   try { lang = localStorage.getItem(LANG_KEY) === "ar" ? "ar" : "en"; } catch (e) {}
@@ -51,6 +53,9 @@
       langBtn.setAttribute("aria-label", LABELS[lang].lang);
     }
     if (nav) nav.setAttribute("aria-label", LABELS[lang].nav);
+    if (navBtn && head && !head.classList.contains("is-open")) navBtn.setAttribute("aria-label", LABELS[lang].menu);
+    var nameH1 = document.querySelector(".hero h1");
+    if (nameH1) nameH1.setAttribute("aria-label", isAr ? "ربيع محمود" : "Rabea Mahmoud");
     updateThemeLabel();
 
     try { localStorage.setItem(LANG_KEY, lang); } catch (e) {}
@@ -61,7 +66,7 @@
   function applyTheme(next, remember) {
     root.setAttribute("data-theme", next === "light" ? "light" : "dark");
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", next === "light" ? "#f5f7f6" : "#0e1416");
+    if (meta) meta.setAttribute("content", next === "light" ? "#f7f3ea" : "#0b1113");
     updateThemeLabel();
     if (remember) { try { localStorage.setItem(THEME_KEY, next); } catch (e) {} }
     if (window.__rmStage && window.__rmStage.retheme) window.__rmStage.retheme();
@@ -109,7 +114,7 @@
       roleEl.textContent = word.slice(0, pos);
       var delay = deleting ? 32 : 58;
       if (!deleting && pos >= word.length) { deleting = true; delay = 1800; }
-      else if (deleting && pos <= 0) { deleting = false; idx = (idx + 1) % list.length; delay = 260; }
+      else if (deleting && pos <= 0) { deleting = false; idx = (idx + 1) % list.length; pos = 1; roleEl.textContent = list[idx].slice(0, 1); delay = 58; }
       roleTimer = setTimeout(tick, delay);
     })();
   }
@@ -138,6 +143,53 @@
       });
     }, { rootMargin: "-45% 0px -50% 0px" });
     sections.forEach(function (s) { navIO.observe(s); });
+  }
+
+  /* ---------- the phone menu ---------- */
+  if (navBtn && nav && head) {
+    var setOpen = function (open) {
+      head.classList.toggle("is-open", open);
+      navBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      navBtn.setAttribute("aria-label", open ? LABELS[lang].menuClose : LABELS[lang].menu);
+    };
+    navBtn.addEventListener("click", function () { setOpen(!head.classList.contains("is-open")); });
+    nav.addEventListener("click", function (e) {
+      var hit = e.target && e.target.closest ? e.target.closest("a") : null;
+      if (hit) setOpen(false);
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && head.classList.contains("is-open")) { setOpen(false); navBtn.focus(); }
+    });
+    window.addEventListener("resize", function () { if (window.innerWidth > 720) setOpen(false); });
+  }
+
+  /* ---------- copy the email ---------- */
+  var copyBtn = document.getElementById("copy-email");
+  if (copyBtn) {
+    var copyStatus = document.getElementById("copy-email-status");
+    var copyAddr = copyBtn.getAttribute("data-email") || "rabehabo321@gmail.com";
+    var copyBase = copyStatus ? copyStatus.textContent : copyAddr;
+    var copyDone = function () {
+      copyBtn.setAttribute("data-copied", "true");
+      if (copyStatus) copyStatus.textContent = lang === "ar" ? "تم النسخ ✓" : "Copied ✓";
+      setTimeout(function () {
+        copyBtn.setAttribute("data-copied", "false");
+        if (copyStatus) copyStatus.textContent = copyBase;
+      }, 2400);
+    };
+    var copyFallback = function () {
+      var ta = document.createElement("textarea");
+      ta.value = copyAddr; ta.setAttribute("readonly", "");
+      ta.style.position = "fixed"; ta.style.top = "-1000px"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); copyDone(); } catch (err) {}
+      document.body.removeChild(ta);
+    };
+    copyBtn.addEventListener("click", function () {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(copyAddr).then(copyDone, copyFallback);
+      } else copyFallback();
+    });
   }
 
   applyLang(lang);
@@ -191,7 +243,7 @@
 
   /* ---------- reveal on scroll, as in the original ---------- */
   var targets = document.querySelectorAll(
-    "#services .sub-title, .services-list > div, main > .sub-title, .container1, .main-text h2, .portfolio-content .row, .contact-text, .contact-form"
+    "#services .sub-title, .services-list > div, .sub-title--band, .container1, .main-text h2, .portfolio-content .row, .contact-text, .contact-actions"
   );
 
   if (!reduce && "IntersectionObserver" in window) {
@@ -271,6 +323,7 @@
   var root = document.documentElement;
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var narrow = window.innerWidth < 760;
+  var rtl = document.documentElement.getAttribute("dir") === "rtl";
   function hasWebGL() {
     try { var c = document.createElement("canvas");
       return !!(window.WebGLRenderingContext && (c.getContext("webgl") || c.getContext("experimental-webgl"))); }
@@ -341,6 +394,18 @@
     var group = new THREE.Group();
     scene.add(group);
 
+    /* on a pale page the near-white pearl cone disappears: tint the pale
+       materials with the page theme so every prop keeps its edge */
+    function tintForTheme() {
+      var light = document.documentElement.getAttribute("data-theme") === "light";
+      if (M.pearl) M.pearl.color.set(light ? 0xbcd3c8 : 0xf3ece0);
+      if (M.chrome) M.chrome.color.set(light ? 0x9fb2aa : 0xdfe7e4);
+    }
+    tintForTheme();
+    if (window.MutationObserver) {
+      new MutationObserver(tintForTheme).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+    }
+
     function roundedBox(s, r) {
       var g = new THREE.BoxGeometry(s, s, s, 4, 4, 4);
       return g;
@@ -375,6 +440,7 @@
       if (narrow && it.p[1] < -1) return; /* on phones the low props would land on the buttons */
       var m = new THREE.Mesh(it.geo, it.mat);
       var pp = (narrow && it.pn) ? it.pn : it.p;
+      if (rtl && !narrow) pp = [-pp[0], pp[1], pp[2]];
       m.position.set(pp[0], pp[1], pp[2]);
       m.rotation.set(i * 0.4, i * 0.7, i * 0.2);
       group.add(m);
@@ -391,6 +457,34 @@
     /* On phones the only prop is placed by measurement, not by hand: it goes in the
        empty band between the availability line and the portrait, and is hidden if
        that band cannot hold it. */
+    /* last resort on phones: no empty band to sit in, so the prop tucks against
+       the top corner of the portrait, faint, instead of leaving a dead canvas */
+    function behindPortrait() {
+      var o = props[0];
+      var fig = document.querySelector(".portrait-wrap");
+      if (!o || !fig) { if (o) { o.m.visible = false; if (o.sh) o.sh.visible = false; } return; }
+      var stageRect = stage.getBoundingClientRect();
+      var r = fig.getBoundingClientRect();
+      var w = stage.clientWidth || window.innerWidth, h = stage.clientHeight || window.innerHeight;
+      var sx = r.left - stageRect.left + r.width * 0.16;
+      var sy = r.top - stageRect.top + r.height * 0.06;
+      var tan = Math.tan(camera.fov * Math.PI / 360), asp = camera.aspect, d = camera.position.z - 0.4, k = group.scale.x;
+      var nx = (sx / w) * 2 - 1, ny = 1 - (sy / h) * 2;
+      o.m.visible = true;
+      o.m.scale.setScalar(0.5);
+      if (o.m.material) {
+        o.m.material.transparent = true;
+        o.m.material.opacity = 0.34;
+        o.m.material.depthWrite = false;
+      }
+      if (o.sh) o.sh.visible = false;
+      o.m.position.set((nx * tan * asp * d + camera.position.x) / k,
+                       ((ny * tan * d + camera.position.y) - group.position.y) / k,
+                       0.2 / k);
+      o.y0 = o.m.position.y; o.ph = 0; o.sp = 0.05; o.ax = 0;
+      window.__rmBand = { mode: "behind-portrait" };
+    }
+
     function phonePlace() {
       if (!narrow || !props.length) return;
       var o = props[0];
@@ -406,10 +500,10 @@
       var eb = R(".hero .eyebrow"), yr = R(".hero-year");
       var tops = [eb, yr, h1].filter(Boolean).map(function (r) { return r.top; });
       var b2t = nav ? nav.bottom + 6 : 70, b2b = (tops.length ? Math.min.apply(null, tops) : 190) - 6;
-      var top, bottom, nx = 0;
-      if (b1b - b1t >= 44) { top = b1t; bottom = b1b; }
-      else if (b2b - b2t >= 44) { top = b2t; bottom = b2b; nx = 0.28; }
-      else { o.m.visible = false; if (o.sh) o.sh.visible = false; return; }
+      var top, bottom, nx = 0, MIN_BAND = 26;
+      if (b1b - b1t >= MIN_BAND) { top = b1t; bottom = b1b; }
+      else if (b2b - b2t >= MIN_BAND) { top = b2t; bottom = b2b; nx = 0.28; }
+      else { behindPortrait(); return; }
       var band = bottom - top;
       /* size the prop from the band it has to live in, so it can never reach the text */
       var rWorld = (0.30 * band) / pxPerWorld;
@@ -427,6 +521,56 @@
       window.__rmBand = { top: Math.round(top), bottom: Math.round(bottom), y: Math.round(targetY), scale: +sc.toFixed(2) };
     }
 
+    /* Arabic reads right to left: the props are mirrored, then any prop that lands
+       on the name, the role line or the paragraph is moved off that column. */
+    function rtlPlace() {
+      if (!rtl || !props.length) return;
+      var stageRect = stage.getBoundingClientRect();
+      var els = [".hero h1", ".hero .role", ".hero .lede"].map(function (s) { return document.querySelector(s); }).filter(Boolean);
+      if (!els.length) return;
+      var boxes = els.map(function (el) {
+        var r = el.getBoundingClientRect();
+        return { l: r.left - stageRect.left, r: r.right - stageRect.left, t: r.top - stageRect.top, b: r.bottom - stageRect.top };
+      });
+      var ng = {
+        l: Math.min.apply(null, boxes.map(function (b) { return b.l; })) - 14,
+        r: Math.max.apply(null, boxes.map(function (b) { return b.r; })) + 14,
+        t: Math.min.apply(null, boxes.map(function (b) { return b.t; })) - 14,
+        b: Math.max.apply(null, boxes.map(function (b) { return b.b; })) + 14
+      };
+      var fig = document.querySelector(".portrait-wrap");
+      var fr = fig ? fig.getBoundingClientRect() : null;
+      var figBox = fr ? { l: fr.left - stageRect.left, r: fr.right - stageRect.left, t: fr.top - stageRect.top, b: fr.bottom - stageRect.top } : null;
+      var w = stage.clientWidth || window.innerWidth, h = stage.clientHeight || window.innerHeight;
+      var tan = Math.tan(camera.fov * Math.PI / 360), asp = camera.aspect, d = camera.position.z - 0.4, k = group.scale.x;
+      function toScreen(p) {
+        var ny = (p.y * k + group.position.y) / (tan * d);
+        var nx = (p.x * k - camera.position.x) / (tan * asp * d);
+        return { x: (nx * 0.5 + 0.5) * w, y: (0.5 - ny * 0.5) * h };
+      }
+      function toWorld(sx, sy) {
+        var nx = (sx / w) * 2 - 1, ny = 1 - (sy / h) * 2;
+        return { x: (nx * tan * asp * d + camera.position.x) / k, y: ((ny * tan * d + camera.position.y) - group.position.y) / k };
+      }
+      var moved = 0;
+      props.forEach(function (o) {
+        var s = toScreen(o.m.position);
+        if (s.x <= ng.l || s.x >= ng.r || s.y <= ng.t || s.y >= ng.b) return;
+        moved++;
+        var tx = Math.max(26, ng.l - 44), ty = s.y;
+        if (figBox && tx > figBox.l - 34 && tx < figBox.r + 34 && ty > figBox.t - 26 && ty < figBox.b + 26) {
+          ty = (ty - figBox.t < figBox.b - ty) ? figBox.t - 40 : figBox.b + 40;
+        }
+        ty = Math.min(Math.max(ty, 96), h - 56);
+        var wp = toWorld(tx, ty);
+        o.m.position.x = wp.x;
+        o.m.position.y = wp.y;
+        o.y0 = wp.y;
+        o.m.scale.setScalar(0.78);
+      });
+      window.__rmRtl = { textLeft: Math.round(ng.l), moved: moved };
+    }
+
     function size() {
       var w = stage.clientWidth || window.innerWidth, h = stage.clientHeight || window.innerHeight;
       renderer.setSize(w, h, false);
@@ -440,6 +584,7 @@
       group.scale.setScalar(k);
       group.position.y = 0;
       if (narrow) phonePlace();
+      else if (rtl) rtlPlace();
     }
     size();
     window.addEventListener("resize", size);
@@ -703,6 +848,26 @@
   if (ink) ink.remove();
   var wms = [].slice.call(h1.querySelectorAll(".wm"));
   if (!wms.length) return;
+  h1.setAttribute("aria-label", wms.map(function (w) { return w.textContent.trim(); }).join(" "));
+  if (document.documentElement.getAttribute("lang") === "ar") {
+    /* Arabic letters join: animate whole words, never per character */
+    var arWords = [];
+    wms.forEach(function (w) {
+      var txt = w.textContent.trim();
+      w.textContent = "";
+      var word = document.createElement("span");
+      word.className = "word word--ar";
+      word.textContent = txt;
+      word.setAttribute("aria-hidden", "true");
+      w.appendChild(word);
+      arWords.push(word);
+    });
+    h1.classList.add("writing");
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { h1.classList.add("written"); return; }
+    arWords.forEach(function (w, i) { w.style.animationDelay = (i * 240) + "ms"; });
+    setTimeout(function () { h1.classList.add("written"); h1.classList.remove("writing"); }, arWords.length * 240 + 760);
+    return;
+  }
   var letters = [];
   wms.forEach(function (w) {
     var txt = w.textContent;
