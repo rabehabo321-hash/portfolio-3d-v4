@@ -2544,14 +2544,6 @@ html[dir="rtl"] .o-foot-in { text-align: right; }
   border: 1px solid var(--ui-border); background: rgba(15, 15, 20, .86);
   transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
 }
-@media (hover: hover) and (pointer: fine) {
-  .orig .how-steps li:hover {
-    transform: translateY(-4px);
-    border-color: rgba(53, 185, 139, .46);
-    box-shadow: 0 16px 30px rgba(53, 185, 139, .10);
-  }
-  .orig .how-steps li:hover .how-n { color: var(--mint-2); }
-}
 .orig .how-n { transition: color .2s ease; }
 .orig .how-n {
   display: block; font-family: var(--mono); font-size: 12px;
@@ -2566,6 +2558,15 @@ html[dir="rtl"] .o-foot-in { text-align: right; }
 [data-theme="light"] .orig .how { background: #f7f3ea; }
 [data-theme="light"] .orig .how-steps li { background: #fffdf8; border-color: rgba(23, 20, 15, .12); }
 [data-theme="light"] .orig .how-steps p { color: #6d6659; }
+
+@media (hover: hover) and (pointer: fine) {
+  .orig .how-steps li:hover {
+    transform: translateY(-4px);
+    border-color: rgba(53, 185, 139, .46);
+    box-shadow: 0 16px 30px rgba(53, 185, 139, .10);
+  }
+  .orig .how-steps li:hover .how-n { color: var(--mint-2); }
+}
 
 /* the floating WhatsApp button: never over the footer, never under the menu */
 .wa-fab {
