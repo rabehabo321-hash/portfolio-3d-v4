@@ -1218,14 +1218,19 @@
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
   var SVG = [
-    '<svg viewBox="0 0 26 22" focusable="false" aria-hidden="true">',
-    '<path class="b-tail" d="M6.4 11.7 0.9 8.9l1.5 4.7 4-.5z"/>',
-    '<ellipse class="b-body" cx="13" cy="13" rx="7.6" ry="6"/>',
-    '<path class="b-wing" d="M10.1 11.3c2.5-1.7 5.7-1 7.1 1.1-2.3 2.1-5.8 2-7.1-1.1z"/>',
-    '<circle class="b-skull" cx="19" cy="8.4" r="4"/>',
-    '<path class="b-beak" d="M22.8 7.3l3.6 1.3-3.6 1.5z"/>',
-    '<circle class="b-eye" cx="20.2" cy="7.4" r="0.8"/>',
-    '<g class="b-legs"><path d="M11.4 18.6v3.2M15.1 18.6v3.2"/><path d="M10.2 21.9h2.5M13.9 21.9h2.5"/></g>',
+    '<svg viewBox="0 0 40 36" focusable="false" aria-hidden="true">',
+    '<path class="b-tail" d="M9.6 19.8 1.6 14.2l1.4 6.4 6.6 3.2z"/>',
+    '<path class="b-body" d="M9.2 21.6c.5-4.6 3.6-8 8.4-9.2 5.6-1.3 11 .8 13.2 4.9 1.9 3.6.8 7.6-2.6 9.9-3.6 2.4-9.4 2.4-13.6.5-2.6-1.2-5.6-3.4-5.4-6.1z"/>',
+    '<path class="b-belly" d="M13.4 25.2c3.4 2.4 9.2 2.6 12.8.6-2.2 3.4-9 4.2-12.8-.6z"/>',
+    '<circle class="b-head" cx="29" cy="13.4" r="6.4"/>',
+    '<circle class="b-breast" cx="24.6" cy="18" r="5.1"/>',
+    '<path class="b-beak" d="M35 11.5 40 13.5 35 15.5z"/>',
+    '<circle class="b-eye" cx="30.7" cy="11.7" r="1.65"/>',
+    '<circle class="b-glint" cx="31.2" cy="11.2" r="0.5"/>',
+    '<path class="b-wing" d="M13.8 18.4c2.7-2.9 7.5-3.3 10.9-1.1-1.2 4.1-6.1 6.3-9.9 4.7-1.1-.5-1.5-2.1-1-3.6z"/>',
+    '<path class="b-feather" d="M17.2 19.2c2.2-1.1 4.7-1.1 6.7-.1M17.8 21.4c2-1 4.3-1 6.1-.2"/>',
+    '<path class="b-legs" d="M18.6 27.4v4.4M22.4 27.4v4.4"/>',
+    '<path class="b-legs" d="M16.8 32.2h3.6M20.6 32.2h3.6"/>',
     "</svg>"
   ].join("");
 
@@ -1294,55 +1299,64 @@
   function spots() {
     var out = [];
     var h = hero.getBoundingClientRect();
-    function add(el, fx, edge) {
-      if (!el) return;
-      var r = el.getBoundingClientRect();
-      if (!r.width || !r.height) return;
-      var y = edge === "bottom" ? r.bottom - h.top - 3 : r.top - h.top - 2;
-      out.push({ x: r.left - h.left + r.width * fx, y: y });
-    }
     var pic = hero.querySelector(".portrait img");
-    add(pic, 0.16, "top");
-    add(pic, 0.84, "top");
-    add(pic, 0.2, "bottom");
-    add(pic, 0.8, "bottom");
-    add(hero.querySelector("h1"), 0.965, "top");
+    if (!pic) return out;
+    var r = pic.getBoundingClientRect();
+    if (!r.width || !r.height) return out;
+    function at(fx, fy) {
+      return { x: r.left - h.left + r.width * fx, y: r.top - h.top + r.height * fy };
+    }
+    /* his shoulder, the railing he leans on, and the two ends of the frame */
+    out.push(at(0.21, 0.452));
+    out.push(at(0.30, 0.838));
+    out.push(at(0.62, 0.832));
+    out.push(at(0.14, 0.018));
+    out.push(at(0.86, 0.018));
 
-    /* only perch somewhere the visitor can actually see right now */
     var vh = window.innerHeight;
     var visible = out.filter(function (p) {
       var y = h.top + p.y;
-      return y > 96 && y < vh - 24;
+      return y > 90 && y < vh - 10;
     });
-    if (visible.length) return visible;
-    return out.filter(function (p, i) { return i === out.length - 1; });
+    return visible.length ? visible : out.slice(0, 1);
   }
 
   var live = 0;
+  var busy = [];
 
   function fly() {
-    if (live >= 2) return;
+    if (live >= 3) return;
     var list = spots();
     if (!list.length) return;
-    var spot = list[Math.floor(Math.random() * list.length)];
+    var free = list.filter(function (p) {
+      return !busy.some(function (q) { return Math.abs(q.x - p.x) < 18 && Math.abs(q.y - p.y) < 18; });
+    });
+    var spot = (free.length ? free : list)[Math.floor(Math.random() * (free.length || list.length))];
+    busy.push(spot);
     var w = hero.clientWidth;
     var dir = Math.random() < 0.5 ? 1 : -1;
     var startX = dir === 1 ? -50 : w + 50;
     var startY = 40 + Math.random() * 150;
-    var scale = 0.9 + Math.random() * 0.25;
-    var px = Math.round(spot.x - 13);
-    var py = Math.round(spot.y - 22);
+    var pic = hero.querySelector(".portrait img");
+    var pw = pic ? pic.getBoundingClientRect().width : 380;
+    var bw = Math.max(17, Math.min(30, Math.round(pw * 0.072)));
+    var bh = Math.round(bw * 0.9);
+    var px = Math.round(spot.x - bw / 2);
+    var py = Math.round(spot.y - bh + 2);
+    var tilt = -9;
 
     var b = document.createElement("span");
     b.className = "bird is-flying";
+    b.style.width = bw + "px";
+    b.style.height = bh + "px";
     b.innerHTML = '<span class="bird-inner">' + SVG + "</span>";
     layer.appendChild(b);
     live++;
 
     var go = b.animate([
-      { transform: "translate3d(" + startX + "px," + startY + "px,0) scale(" + scale + ")" },
-      { transform: "translate3d(" + Math.round(startX + (px - startX) * 0.5) + "px," + Math.round(Math.min(startY, py) - 34) + "px,0) scale(" + scale + ")" },
-      { transform: "translate3d(" + px + "px," + py + "px,0) scale(" + scale + ")" }
+      { transform: "translate3d(" + startX + "px," + startY + "px,0) rotate(0deg)" },
+      { transform: "translate3d(" + Math.round(startX + (px - startX) * 0.5) + "px," + Math.round(Math.min(startY, py) - 34) + "px,0) rotate(-4deg)" },
+      { transform: "translate3d(" + px + "px," + py + "px,0) rotate(" + tilt + "deg)" }
     ], { duration: 2700 + Math.random() * 900, easing: "ease-in-out", fill: "forwards" });
 
     go.onfinish = function () {
@@ -1355,16 +1369,28 @@
         var awayX = px + (Math.random() < 0.5 ? -1 : 1) * (180 + Math.random() * 140);
         var awayY = py - 130 - Math.random() * 90;
         var off = b.animate([
-          { transform: "translate3d(" + px + "px," + py + "px,0) scale(" + scale + ")" },
-          { transform: "translate3d(" + awayX + "px," + awayY + "px,0) scale(" + scale + ")" }
+          { transform: "translate3d(" + px + "px," + py + "px,0) rotate(" + tilt + "deg)" },
+          { transform: "translate3d(" + awayX + "px," + awayY + "px,0) rotate(-2deg)" }
         ], { duration: 2100, easing: "ease-in", fill: "forwards" });
-        off.onfinish = function () { b.remove(); live--; };
+        off.onfinish = function () {
+          b.remove();
+          live--;
+          var i = busy.indexOf(spot);
+          if (i >= 0) busy.splice(i, 1);
+        };
       }, 3400 + Math.random() * 2600);
     };
   }
 
-  function schedule() {
-    window.setTimeout(function () { fly(); schedule(); }, 18000 + Math.random() * 14000);
+  /* a little flock settles, then the page stays quiet for a while */
+  function flock() {
+    var n = 2 + Math.floor(Math.random() * 2);
+    for (var i = 0; i < n; i++) {
+      window.setTimeout(fly, i * (1100 + Math.random() * 1400));
+    }
   }
-  window.setTimeout(function () { fly(); schedule(); }, 3600 + Math.random() * 1600);
+  function schedule() {
+    window.setTimeout(function () { flock(); schedule(); }, 22000 + Math.random() * 14000);
+  }
+  window.setTimeout(function () { flock(); schedule(); }, 3600 + Math.random() * 1600);
 })();
