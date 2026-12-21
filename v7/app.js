@@ -344,11 +344,22 @@
     catch (e) { return false; }
   }
   if (!hasWebGL()) { root.classList.add("no3d"); return; }
+  /* a phone shows the contour background and the type; the glossy forms are not
+     visible at that width, so the ~700KB three.js build is not downloaded there */
+  if (window.innerWidth <= 720) { return; }
 
-  Promise.all([
-    import("three"),
-    import("three/addons/environments/RoomEnvironment.js").catch(function () { return null; })
-  ]).then(function (mods) {
+  /* the 3D build is heavy: fetch it once the page has loaded and the browser is
+     idle, so it never competes with the first paint */
+  var idleReady = new Promise(function (res) {
+    var fire = function () { (window.requestIdleCallback || function (f) { setTimeout(f, 500); })(res, { timeout: 1500 }); };
+    if (document.readyState === "complete") fire(); else window.addEventListener("load", fire);
+  });
+  idleReady.then(function () {
+    return Promise.all([
+      import("three"),
+      import("three/addons/environments/RoomEnvironment.js").catch(function () { return null; })
+    ]);
+  }).then(function (mods) {
     var THREE = mods[0], ROOM = mods[1];
     var stage = canvas.parentElement;
     var renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true, powerPreference: "high-performance" });
@@ -668,7 +679,19 @@
     if (!(window.WebGLRenderingContext && (probe.getContext("webgl") || probe.getContext("experimental-webgl")))) return;
   } catch (e) { return; }
 
-  import("https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js").then(function (THREE) {
+  /* the keycap row sits far down the page: load three only when it is close */
+  var near = new Promise(function (res) {
+    if (!("IntersectionObserver" in window)) { res(); return; }
+    var io = new IntersectionObserver(function (es) {
+      for (var i = 0; i < es.length; i++) {
+        if (es[i].isIntersecting) { io.disconnect(); res(); return; }
+      }
+    }, { rootMargin: "700px 0px" });
+    io.observe(canvas);
+  });
+  near.then(function () {
+    return import("https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js");
+  }).then(function (THREE) {
     var stage = canvas.parentElement;
     var renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, narrow ? 1.5 : 2));
@@ -1596,4 +1619,18 @@
   } else {
     whenNameLanded();
   }
+})();
+
+/* ---------- the price line: one place for the number ---------- */
+(function () {
+  "use strict";
+  /* PRICE_FROM — the single place the price goes once Rabea gives it.
+     Empty now, so the line keeps its neutral wording and nothing else shows.
+     When he answers, put the exact wording here, e.g. "From EGP 2,500". */
+  var PRICE_FROM = "";
+  if (!PRICE_FROM) return;
+  var el = document.getElementById("price-num");
+  if (!el) return;
+  el.textContent = PRICE_FROM;
+  el.hidden = false;
 })();
