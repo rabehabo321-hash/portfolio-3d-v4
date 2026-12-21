@@ -2834,9 +2834,9 @@ html[lang="ar"] .nav-cta { font-family: var(--font-ar); font-size: 14px; }
 .b-glint { fill: #ffffff; opacity: .9; }
 .b-legs { fill: none; stroke: #b3865a; stroke-width: 1.2; stroke-linecap: round; }
 
-.bird.is-flying .b-wing { animation: birdFlap .24s ease-in-out infinite alternate; }
-.bird.is-perched .bird-inner { animation: birdHop 3.4s ease-in-out infinite; }
-.bird.is-perched .b-wing { animation: birdWingFuss 5.2s ease-in-out infinite; }
+.bird.is-flying .b-wing { animation: birdFlap .5s ease-in-out infinite alternate; }
+.bird.is-perched .bird-inner { animation: birdHop 5.6s ease-in-out infinite; }
+.bird.is-perched .b-wing { animation: birdWingFuss 7.5s ease-in-out infinite; }
 
 @keyframes birdFlap {
   from { transform: rotate(-24deg); }
