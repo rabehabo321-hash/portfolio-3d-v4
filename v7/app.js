@@ -1218,19 +1218,22 @@
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
   var SVG = [
-    '<svg viewBox="0 0 40 36" focusable="false" aria-hidden="true">',
-    '<path class="b-tail" d="M9.6 19.8 1.6 14.2l1.4 6.4 6.6 3.2z"/>',
-    '<path class="b-body" d="M9.2 21.6c.5-4.6 3.6-8 8.4-9.2 5.6-1.3 11 .8 13.2 4.9 1.9 3.6.8 7.6-2.6 9.9-3.6 2.4-9.4 2.4-13.6.5-2.6-1.2-5.6-3.4-5.4-6.1z"/>',
-    '<path class="b-belly" d="M13.4 25.2c3.4 2.4 9.2 2.6 12.8.6-2.2 3.4-9 4.2-12.8-.6z"/>',
-    '<circle class="b-head" cx="29" cy="13.4" r="6.4"/>',
-    '<circle class="b-breast" cx="24.6" cy="18" r="5.1"/>',
-    '<path class="b-beak" d="M35 11.5 40 13.5 35 15.5z"/>',
-    '<circle class="b-eye" cx="30.7" cy="11.7" r="1.65"/>',
-    '<circle class="b-glint" cx="31.2" cy="11.2" r="0.5"/>',
-    '<path class="b-wing" d="M13.8 18.4c2.7-2.9 7.5-3.3 10.9-1.1-1.2 4.1-6.1 6.3-9.9 4.7-1.1-.5-1.5-2.1-1-3.6z"/>',
-    '<path class="b-feather" d="M17.2 19.2c2.2-1.1 4.7-1.1 6.7-.1M17.8 21.4c2-1 4.3-1 6.1-.2"/>',
-    '<path class="b-legs" d="M18.6 27.4v4.4M22.4 27.4v4.4"/>',
-    '<path class="b-legs" d="M16.8 32.2h3.6M20.6 32.2h3.6"/>',
+    '<svg viewBox="0 0 40 34" focusable="false" aria-hidden="true">',
+    '<defs><clipPath id="birdBody"><path d="M10.2 20.6c1.2-4.2 5.2-7.2 10.4-7.6 3.8-.3 6.8 1.2 8 3.6 1.4 2.8.2 6.8-3.4 9-4.2 2.6-10.6 1.8-13.6-1.2-1.2-1.2-1.8-2.6-1.4-3.8z"/></clipPath></defs>',
+    '<path class="b-tail" d="M11.4 19.4 3.6 15.4c-.6-.4-1 .2-.8 1l1.8 6.2c.2.8 1 1.2 1.8 1l5.2-1.6z"/>',
+    '<path class="b-body" d="M10.2 20.6c1.2-4.2 5.2-7.2 10.4-7.6 3.8-.3 6.8 1.2 8 3.6 1.4 2.8.2 6.8-3.4 9-4.2 2.6-10.6 1.8-13.6-1.2-1.2-1.2-1.8-2.6-1.4-3.8z"/>',
+    '<g clip-path="url(#birdBody)">',
+    '<ellipse class="b-pale" cx="24.4" cy="25.4" rx="9" ry="5.4"/>',
+    '<ellipse class="b-shade" cx="17.6" cy="12.4" rx="10" ry="4.4"/>',
+    '</g>',
+    '<circle class="b-head" cx="29.6" cy="12.4" r="5.2"/>',
+    '<path class="b-beak" d="M34.4 11.2 39.2 12.9 34.4 14.6z"/>',
+    '<circle class="b-eye" cx="30.8" cy="11.4" r="1.4"/>',
+    '<circle class="b-glint" cx="31.2" cy="10.9" r="0.42"/>',
+    '<path class="b-wing" d="M13.6 18.4c2.8-2.4 7.8-2.6 11-.4-.2 3.6-4.2 6-8.2 5.2-2-.4-3.2-2.4-2.8-4.8z"/>',
+    '<path class="b-feather" d="M16 19.4c2-1 4.6-1 6.6 0M16.6 21.2c1.8-.8 4-.8 5.6 0"/>',
+    '<path class="b-legs" d="M18.6 26.8v3.6M22 26.8v3.6"/>',
+    '<path class="b-legs" d="M18.6 30.6l-1.8 1.4M18.6 30.6l1.6 1.4M22 30.6l-1.8 1.4M22 30.6l1.8 1.4"/>',
     "</svg>"
   ].join("");
 
