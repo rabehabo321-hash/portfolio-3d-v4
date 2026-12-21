@@ -1383,7 +1383,7 @@
       var off = b.animate([
         { transform: "translate3d(" + px + "px," + py + "px,0) rotate(" + tilt + "deg)" },
         { transform: "translate3d(" + awayX + "px," + awayY + "px,0) rotate(-2deg)" }
-      ], { duration: 2100, easing: "ease-in", fill: "forwards" });
+      ], { duration: 3600, easing: "ease-in", fill: "forwards" });
       off.onfinish = function () {
         b.remove();
         live--;
@@ -1398,7 +1398,7 @@
       { transform: "translate3d(" + startX + "px," + startY + "px,0) rotate(0deg)" },
       { transform: "translate3d(" + Math.round(startX + (px - startX) * 0.5) + "px," + Math.round(Math.min(startY, py) - 34) + "px,0) rotate(-4deg)" },
       { transform: "translate3d(" + px + "px," + py + "px,0) rotate(" + tilt + "deg)" }
-    ], { duration: 2700 + Math.random() * 900, easing: "ease-in-out", fill: "forwards" });
+    ], { duration: 4800 + Math.random() * 1400, easing: "ease-in-out", fill: "forwards" });
 
     go.onfinish = function () {
       b.classList.remove("is-flying");
@@ -1411,7 +1411,7 @@
           group.leave.forEach(function (fn, i) {
             window.setTimeout(fn, i * 220);
           });
-        }, 4600);
+        }, 6500);
       }
     };
   }
@@ -1430,9 +1430,9 @@
         group.timer = 1;
         group.leave.forEach(function (fn, i) { window.setTimeout(fn, i * 220); });
       }
-    }, 9000);
+    }, 12000);
     list.forEach(function (spot, i) {
-      window.setTimeout(function () { fly(spot, group); }, i * 420);
+      window.setTimeout(function () { fly(spot, group); }, i * 700);
     });
   }
   function schedule() {
