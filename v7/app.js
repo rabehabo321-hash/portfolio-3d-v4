@@ -1314,6 +1314,8 @@
     out.push(at(0.212, 0.450, -9));
     out.push(at(0.160, 0.520, -15));
     out.push(at(0.110, 0.588, -19));
+    out.push(at(0.14, 0.018, -2));
+    out.push(at(0.86, 0.018, -2));
 
     var vh = window.innerHeight;
     var visible = out.filter(function (p) {
