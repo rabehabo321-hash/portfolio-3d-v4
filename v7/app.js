@@ -1353,6 +1353,8 @@
     b.className = "bird is-flying";
     b.style.width = bw + "px";
     b.style.height = bh + "px";
+    /* always face the way it is travelling */
+    b.style.setProperty("--flip", px > startX ? "1" : "-1");
     b.innerHTML = '<span class="bird-inner">' + SVG + "</span>";
     layer.appendChild(b);
     live++;
@@ -1372,6 +1374,7 @@
         b.classList.add("is-flying");
         var awayX = px + (Math.random() < 0.5 ? -1 : 1) * (180 + Math.random() * 140);
         var awayY = py - 130 - Math.random() * 90;
+        b.style.setProperty("--flip", awayX > px ? "1" : "-1");
         var off = b.animate([
           { transform: "translate3d(" + px + "px," + py + "px,0) rotate(" + tilt + "deg)" },
           { transform: "translate3d(" + awayX + "px," + awayY + "px,0) rotate(-2deg)" }
