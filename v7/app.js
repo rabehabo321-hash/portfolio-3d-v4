@@ -1395,12 +1395,20 @@
     return frames;
   }
 
-  function fly(spot, group) {
+  /* on a phone the two birds that land on his photo come in from opposite
+     sides, so both arrivals are visible: the shoulder bird from the left,
+     the bird on his hand from the right. wider screens keep the random side. */
+  function entrySide(spot) {
+    if (window.innerWidth > 720) return 0;
+    return spot.key === "hand" ? -1 : 1;
+  }
+
+  function fly(spot, group, side) {
     if (live >= 3 || !spot) return;
     if (busy.some(function (q) { return q.key === spot.key; })) return;
     busy.push(spot);
     var w = hero.clientWidth;
-    var dir = Math.random() < 0.5 ? 1 : -1;
+    var dir = side || (Math.random() < 0.5 ? 1 : -1);
     var startX = dir === 1 ? -60 : w + 60;
     var startY = 60 + Math.random() * 160;
     var pic = hero.querySelector(".portrait img");
@@ -1530,7 +1538,7 @@
       p.group.total = 1 + p.rest.length;
       armSafety(p.group, 16000);
       p.rest.forEach(function (spot, i) {
-        window.setTimeout(function () { fly(spot, p.group); }, 220 + i * 700);
+        window.setTimeout(function () { fly(spot, p.group, entrySide(spot)); }, 220 + i * 700);
       });
     } else {
       pending = null;
@@ -1553,7 +1561,7 @@
       group.total = 1 + rest.length;
       armSafety(group, 16000);
       rest.forEach(function (spot, i) {
-        window.setTimeout(function () { fly(spot, group); }, 700 * (i + 1));
+        window.setTimeout(function () { fly(spot, group, entrySide(spot)); }, 700 * (i + 1));
       });
     } else {
       pending = { group: group, rest: rest };
