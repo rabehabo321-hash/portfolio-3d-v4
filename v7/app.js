@@ -1479,34 +1479,86 @@
       }
       chirp();
       group.perched++;
-      if (group.perched >= group.total && !group.timer) {
-        group.timer = window.setTimeout(function () {
-          group.leave.forEach(function (fn, i) {
-            window.setTimeout(fn, i * 220);
-          });
-        }, 6500);
-      }
+      if (group.perched >= group.total) startHold(group);
     };
   }
 
-  /* a flock settles on every perch at once, holds, then leaves */
+  /* the two birds on his shoulder and his hand only come down once the visitor
+     scrolls: the landing is gated on scroll, one time, never re-triggered */
+  var unlocked = false;
+  var scrollArmed = false;
+  var pending = null;
+
+  function releaseGroup(group) {
+    if (group.dead) return;
+    group.dead = true;
+    group.timer = 1;
+    group.leave.forEach(function (fn, i) { window.setTimeout(fn, i * 220); });
+  }
+
+  function armSafety(group, ms) {
+    if (group.safety) window.clearTimeout(group.safety);
+    group.safety = window.setTimeout(function () {
+      if (!group.dead && group.perched < group.total) releaseGroup(group);
+    }, ms);
+  }
+
+  /* the flock holds together only once every perch in the group is taken, and
+     never while the shoulder/hand pair is still waiting for the scroll */
+  function startHold(group) {
+    if (group.dead || group.timer || group.gated) return;
+    group.timer = window.setTimeout(function () {
+      group.leave.forEach(function (fn, i) { window.setTimeout(fn, i * 220); });
+    }, 6500);
+  }
+
+  function armScroll() {
+    if (scrollArmed || unlocked) return;
+    scrollArmed = true;
+    window.addEventListener("scroll", onScroll, { passive: true });
+  }
+
+  function onScroll() {
+    var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+    if (y < 40) return;
+    unlocked = true;
+    window.removeEventListener("scroll", onScroll);
+    if (pending && !pending.group.dead) {
+      var p = pending;
+      pending = null;
+      p.group.gated = false;
+      p.group.total = 1 + p.rest.length;
+      armSafety(p.group, 16000);
+      p.rest.forEach(function (spot, i) {
+        window.setTimeout(function () { fly(spot, p.group); }, 220 + i * 700);
+      });
+    } else {
+      pending = null;
+    }
+  }
+
+  /* a flock settles on the R at once; the other two wait for a scroll */
   function flock() {
     var list = spots();
     if (list.length < 3) {
       window.setTimeout(flock, 700);
       return;
     }
-    var group = { perched: 0, total: list.length, leave: [], timer: null };
+    var group = { perched: 0, total: 1, leave: [], timer: null, dead: false, gated: !unlocked, safety: null };
     /* safety: never strand a bird if one landing animation is interrupted */
-    window.setTimeout(function () {
-      if (group.perched < group.total && !group.timer) {
-        group.timer = 1;
-        group.leave.forEach(function (fn, i) { window.setTimeout(fn, i * 220); });
-      }
-    }, 12000);
-    list.forEach(function (spot, i) {
-      window.setTimeout(function () { fly(spot, group); }, i * 700);
-    });
+    armSafety(group, 14000);
+    fly(list[0], group);
+    var rest = list.slice(1);
+    if (unlocked) {
+      group.total = 1 + rest.length;
+      armSafety(group, 16000);
+      rest.forEach(function (spot, i) {
+        window.setTimeout(function () { fly(spot, group); }, 700 * (i + 1));
+      });
+    } else {
+      pending = { group: group, rest: rest };
+      armScroll();
+    }
   }
   function schedule() {
     window.setTimeout(function () { flock(); schedule(); }, 12000 + Math.random() * 6000);
