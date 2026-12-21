@@ -2895,3 +2895,38 @@ html[lang="ar"] .nav-cta { font-family: var(--font-ar); font-size: 14px; }
 @media (prefers-reduced-motion: reduce) {
   .hero-contours * { animation: none !important; }
 }
+
+/* ---------- price line under the how-we-work steps ---------- */
+/* neutral wording until a number exists; the number is dropped in by PRICE_FROM
+   in app.js, so there is one place to change it and nothing invented here. */
+.orig .price-line {
+  margin: 34px 0 0; text-align: center;
+  font-family: var(--mono); font-size: 14px; letter-spacing: .04em;
+  color: var(--mint);
+}
+html[lang="ar"] .orig .price-line { font-family: var(--font-ar); letter-spacing: 0; font-size: 16px; }
+.orig .price-line .price-num { display: block; margin-top: 8px; color: var(--ink); letter-spacing: .02em; }
+.orig .price-line .price-num[hidden] { display: none; }
+
+/* ---------- FAQ: four plain answers, no marketing ---------- */
+.orig .faq-list { margin: 40px 0 0; display: grid; gap: 12px; max-width: 880px; }
+.orig .faq-item {
+  border: 1px solid var(--ui-border); border-radius: 14px;
+  background: rgba(15, 15, 20, .86); padding: 0 22px;
+}
+.orig .faq-item summary {
+  cursor: pointer; list-style: none; padding: 20px 0;
+  font-size: 17px; font-weight: 600; color: var(--ink);
+}
+.orig .faq-item summary::-webkit-details-marker { display: none; }
+.orig .faq-item summary::after { content: "+"; float: right; color: var(--mint); font-weight: 400; }
+.orig .faq-item[open] summary::after { content: "\2013"; }
+[dir="rtl"] .orig .faq-item summary::after { float: left; }
+.orig .faq-item p { margin: 0 0 20px; font-size: 14px; line-height: 1.7; color: var(--muted-gray); }
+[data-theme="light"] .orig .faq-item { background: #fffdf8; border-color: rgba(23, 20, 15, .12); }
+[data-theme="light"] .orig .faq-item p { color: #6d6659; }
+@media (max-width: 720px) {
+  .orig .faq-item { padding: 0 16px; }
+  .orig .faq-item summary { font-size: 16px; }
+  .orig .price-line { font-size: 13px; }
+}
