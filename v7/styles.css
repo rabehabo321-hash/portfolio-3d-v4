@@ -2738,17 +2738,24 @@ html[lang="ar"] .eyebrow { font-size: clamp(1.1875rem, 2vw, 1.75rem); }
    One pass, ease-out, the two lines staggered. The h1 clips while it runs, so
    the name can never draw up over the eyebrow or into the header; the class
    comes off when it lands, so nothing stays clipped. */
+/* the name comes down and lands flat: it arrives as a thin blurred smear and
+   stretches up to full height, squashing once as it settles on the baseline */
 @keyframes nameDrop {
-  from { opacity: 0; transform: translate3d(0, -0.4em, 0); }
-  to   { opacity: 1; transform: translate3d(0, 0, 0); }
+  0%   { opacity: 0; transform: translate3d(0, -1.05em, 0) scaleY(.05); filter: blur(6px); }
+  40%  { opacity: 1; transform: translate3d(0, -0.06em, 0) scaleY(1.08); filter: blur(1.6px); }
+  62%  { transform: translate3d(0, 0.03em, 0) scaleY(.95); filter: blur(.4px); }
+  80%  { transform: translate3d(0, -0.01em, 0) scaleY(1.015); filter: blur(0); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) scaleY(1); filter: blur(0); }
 }
 html .hero h1.name-drop { overflow: hidden; padding-bottom: .06em; margin-bottom: -.06em; }
 html .hero h1.name-drop .wm {
   display: inline-block;
-  animation: nameDrop .9s cubic-bezier(.22, 1, .36, 1) both;
+  transform-origin: 50% 100%;
+  will-change: transform, filter;
+  animation: nameDrop .82s cubic-bezier(.2, .85, .25, 1) both;
 }
-/* one word at a time: the second waits until the first has landed */
-html .hero h1.name-drop .wm + .wm { animation-delay: .85s; }
+/* one word at a time: the second lands just after the first */
+html .hero h1.name-drop .wm + .wm { animation-delay: .24s; }
 html .hero h1.name-drop .word--ar,
 html .hero h1.name-done .word--ar {
   animation: none !important;
