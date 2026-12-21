@@ -2942,3 +2942,9 @@ html[lang="ar"] .orig .price-line { font-family: var(--font-ar); letter-spacing:
    while the cards inside stay opaque, so nothing loses contrast */
 .orig .how { background: rgba(7, 7, 9, .86); }
 [data-theme="light"] .orig .how { background: rgba(247, 243, 234, .92); }
+
+/* the hero web has to sit above the .stage canvas (same z-index, later in DOM
+   would otherwise win), and the copy above the web so text never depends on
+   the mask alone */
+.hero > #web-b { z-index: 2; }
+.hero > .hero-inner { z-index: 3; }
