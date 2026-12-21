@@ -1308,19 +1308,29 @@
     /* 1. on top of the capital R of his name */
     if (h1) {
       var span = h1.querySelector(".wm");
-      var node = span && span.firstChild;
-      if (node && node.nodeType === 3) {
-        var range = document.createRange();
-        range.setStart(node, 0);
-        range.setEnd(node, 1);
-        var rr = range.getBoundingClientRect();
-        if (rr.width) {
-          out.push({
-            x: rr.left - h.left + rr.width * 0.46,
-            y: rr.top - h.top + 3,
-            t: -4,
-            key: "R"
-          });
+      var node = null;
+      if (span) {
+        var walker = document.createTreeWalker(span, NodeFilter.SHOW_TEXT, null, false);
+        while ((node = walker.nextNode())) {
+          if (node.nodeValue && node.nodeValue.trim()) break;
+          node = null;
+        }
+      }
+      if (node) {
+        var i0 = node.nodeValue.search(/\S/);
+        if (i0 >= 0) {
+          var range = document.createRange();
+          range.setStart(node, i0);
+          range.setEnd(node, i0 + 1);
+          var rr = range.getBoundingClientRect();
+          if (rr.width) {
+            out.push({
+              x: rr.left - h.left + rr.width * 0.5,
+              y: rr.top - h.top + rr.height * 0.14,
+              t: -4,
+              key: "R"
+            });
+          }
         }
       }
     }
