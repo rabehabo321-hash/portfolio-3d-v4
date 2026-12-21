@@ -1348,7 +1348,7 @@
   var live = 0;
   var busy = [];
 
-  function fly(spot) {
+  function fly(spot, group) {
     if (live >= 3 || !spot) return;
     if (busy.some(function (q) { return q.key === spot.key; })) return;
     busy.push(spot);
@@ -1374,6 +1374,26 @@
     layer.appendChild(b);
     live++;
 
+    function leave() {
+      b.classList.remove("is-perched");
+      b.classList.add("is-flying");
+      var awayX = px + (Math.random() < 0.5 ? -1 : 1) * (180 + Math.random() * 140);
+      var awayY = py - 130 - Math.random() * 90;
+      b.style.setProperty("--flip", awayX > px ? "1" : "-1");
+      var off = b.animate([
+        { transform: "translate3d(" + px + "px," + py + "px,0) rotate(" + tilt + "deg)" },
+        { transform: "translate3d(" + awayX + "px," + awayY + "px,0) rotate(-2deg)" }
+      ], { duration: 2100, easing: "ease-in", fill: "forwards" });
+      off.onfinish = function () {
+        b.remove();
+        live--;
+        var i = busy.indexOf(spot);
+        if (i >= 0) busy.splice(i, 1);
+      };
+    }
+
+    group.leave.push(leave);
+
     var go = b.animate([
       { transform: "translate3d(" + startX + "px," + startY + "px,0) rotate(0deg)" },
       { transform: "translate3d(" + Math.round(startX + (px - startX) * 0.5) + "px," + Math.round(Math.min(startY, py) - 34) + "px,0) rotate(-4deg)" },
@@ -1384,30 +1404,35 @@
       b.classList.remove("is-flying");
       b.classList.add("is-perched");
       chirp();
-      window.setTimeout(function () {
-        b.classList.remove("is-perched");
-        b.classList.add("is-flying");
-        var awayX = px + (Math.random() < 0.5 ? -1 : 1) * (180 + Math.random() * 140);
-        var awayY = py - 130 - Math.random() * 90;
-        b.style.setProperty("--flip", awayX > px ? "1" : "-1");
-        var off = b.animate([
-          { transform: "translate3d(" + px + "px," + py + "px,0) rotate(" + tilt + "deg)" },
-          { transform: "translate3d(" + awayX + "px," + awayY + "px,0) rotate(-2deg)" }
-        ], { duration: 2100, easing: "ease-in", fill: "forwards" });
-        off.onfinish = function () {
-          b.remove();
-          live--;
-          var i = busy.indexOf(spot);
-          if (i >= 0) busy.splice(i, 1);
-        };
-      }, 3400 + Math.random() * 2600);
+      group.perched++;
+      if (group.perched >= group.total && !group.timer) {
+        /* every perch is taken: hold them all, then leave together */
+        group.timer = window.setTimeout(function () {
+          group.leave.forEach(function (fn, i) {
+            window.setTimeout(fn, i * 220);
+          });
+        }, 4600);
+      }
     };
   }
 
-  /* a little flock settles, then the page stays quiet for a while */
+  /* a flock settles on every perch at once, holds, then leaves */
   function flock() {
-    spots().forEach(function (spot, i) {
-      window.setTimeout(function () { fly(spot); }, i * (900 + Math.random() * 1200));
+    var list = spots();
+    if (list.length < 3) {
+      window.setTimeout(flock, 700);
+      return;
+    }
+    var group = { perched: 0, total: list.length, leave: [], timer: null };
+    /* safety: never strand a bird if one landing animation is interrupted */
+    window.setTimeout(function () {
+      if (group.perched < group.total && !group.timer) {
+        group.timer = 1;
+        group.leave.forEach(function (fn, i) { window.setTimeout(fn, i * 220); });
+      }
+    }, 9000);
+    list.forEach(function (spot, i) {
+      window.setTimeout(function () { fly(spot, group); }, i * 420);
     });
   }
   function schedule() {
