@@ -247,7 +247,7 @@ html[lang="ar"] .status { font-family: var(--font-ar); letter-spacing: 0; font-s
 @media (max-width: 1100px) { .scroll-cue { display: none; } }
 
 /* ---------------- sections ---------------- */
-.section { padding-block: var(--section); border-top: 1px solid var(--line); }
+.section { padding-block: var(--section); border-top: 1px solid transparent; }
 .section-services { background: var(--bg-2); }
 .section-work { background: var(--bg-2); }
 
@@ -2948,3 +2948,6 @@ main, .o-foot { position: relative; z-index: 1; } /* not the header: it is fixed
    the mask alone */
 .hero > #web-b { z-index: 2; }
 .hero > .hero-inner { z-index: 3; }
+
+/* hero bottom fades into the section colour so the page reads as one surface */
+.hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 150px; background: linear-gradient(to bottom, rgba(11,17,19,0) 0%, #0b1113 100%); pointer-events: none; z-index: 1; }
