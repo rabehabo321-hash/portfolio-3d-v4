@@ -437,38 +437,45 @@
     }
     /* One family, five objects, one scale: mint ceramic and chrome, laid along a
        loose diagonal that runs from the name out to the portrait and the right edge. */
+    /* ---- alternative prop sets (stills only, not on the live site) ---- */
+    function pbox(w,h,d,mat,x,y,z,rz){var m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);if(rz)m.rotation.z=rz;return m;}
+    function chevron(mat,dir,L,w){var g=new THREE.Group();g.add(pbox(L,w,w*1.4,mat,dir*0.354*L,0.354*L,0,dir*Math.PI/4));g.add(pbox(L,w,w*1.4,mat,dir*0.354*L,-0.354*L,0,-dir*Math.PI/4));return g;}
+    function slash(mat,L,w){var m=pbox(L,w,w*1.4,mat,0,0,0,Math.PI/3.1);return m;}
+    function cursorObj(mat,s){var sh=new THREE.Shape();sh.moveTo(0,0);sh.lineTo(0,1.05*s);sh.lineTo(0.30*s,0.76*s);sh.lineTo(0.50*s,1.08*s);sh.lineTo(0.68*s,0.99*s);sh.lineTo(0.47*s,0.66*s);sh.lineTo(0.84*s,0.64*s);sh.closePath();var g=new THREE.ExtrudeGeometry(sh,{depth:0.16*s,bevelEnabled:true,bevelSize:0.03*s,bevelThickness:0.03*s,bevelSegments:2});var m=new THREE.Mesh(g,mat);m.rotation.z=Math.PI;m.position.set(-0.42*s,0.52*s,0);return m;}
+    function keyObj(mat,topMat,s){var g=new THREE.Group();g.add(pbox(1.05*s,1.05*s,0.44*s,mat,0,0,0));g.add(pbox(0.9*s,0.9*s,0.1*s,topMat,0,0,0.25*s));return g;}
+    function panesObj(mat,s){var g=new THREE.Group();for(var i=0;i<3;i++){g.add(pbox(1.6*s,1.05*s,0.06*s,mat,i*0.17*s,-i*0.15*s,i*0.13*s));}return g;}
     var SETS = {
-      a: [
-        { geo: new THREE.SphereGeometry(1.05, 48, 32),           mat: M.mint,   p: [-6.6, 2.9, 0.4] },
-        { geo: new THREE.SphereGeometry(0.62, 40, 28),           mat: M.chrome, p: [1.3, 3.3, -0.9] },
-        { geo: new THREE.CapsuleGeometry(0.5, 1.0, 12, 24),      mat: M.pearl,  p: [2.9, 1.7, -1.3] },
-        { geo: new THREE.SphereGeometry(0.92, 40, 28),           mat: M.mint,   p: [5.6, 0.2, 0.6] },
-        { geo: new THREE.SphereGeometry(0.46, 32, 24),           mat: M.chrome, p: [5.9, -3.3, 1.0] }
+      code: [
+        { obj: chevron(M.mint,  1, 1.9, 0.24), p: [-6.2, 2.6, 0.4] },
+        { obj: chevron(M.chrome,-1, 1.9, 0.24), p: [1.4, 3.1, -0.9] },
+        { obj: slash(M.pearl, 2.0, 0.26),      p: [3.0, 1.5, -1.2] },
+        { obj: pbox(1.9, 0.26, 0.3, M.mint, 0, 0, 0), p: [5.5, 0.3, 0.6] },
+        { obj: pbox(0.5, 0.5, 0.5, M.chrome, 0, 0, 0), p: [5.8, -3.2, 1.0] }
       ],
-      b: [
-        { geo: new THREE.IcosahedronGeometry(1.15, 0),           mat: M.chrome, p: [-6.6, 2.9, 0.4] },
-        { geo: new THREE.OctahedronGeometry(0.85, 0),            mat: M.mint,   p: [1.3, 3.3, -0.9] },
-        { geo: new THREE.TorusGeometry(0.72, 0.07, 16, 80),      mat: M.chrome, p: [2.9, 1.7, -1.3] },
-        { geo: new THREE.CylinderGeometry(0.5, 0.5, 0.14, 48),   mat: M.pearl,  p: [5.6, 0.2, 0.6] },
-        { geo: new THREE.IcosahedronGeometry(0.55, 0),           mat: M.mint,   p: [5.9, -3.3, 1.0] }
+      cursor: [
+        { obj: cursorObj(M.mint, 1.5),         p: [-6.2, 2.5, 0.4] },
+        { obj: cursorObj(M.chrome, 1.1),       p: [1.4, 3.0, -0.9] },
+        { obj: pbox(1.5, 0.85, 0.18, M.pearl, 0, 0, 0), p: [3.0, 1.4, -1.2] },
+        { obj: cursorObj(M.chrome, 0.9),       p: [5.5, 0.2, 0.6] },
+        { obj: pbox(1.2, 0.2, 0.2, M.mint, 0, 0, 0), p: [5.8, -3.2, 1.0] }
       ],
-      c: [
-        { geo: new THREE.SphereGeometry(1.15, 56, 40),           mat: M.glass,  p: [-6.6, 2.9, 0.4] },
-        { geo: new THREE.SphereGeometry(0.7, 48, 32),            mat: M.glass,  p: [1.3, 3.3, -0.9] },
-        { geo: new THREE.TorusGeometry(0.76, 0.2, 24, 72),       mat: M.chrome, p: [2.9, 1.7, -1.3] },
-        { geo: new THREE.SphereGeometry(0.52, 40, 28),           mat: M.mint,   p: [5.6, 0.2, 0.6] },
-        { geo: new THREE.SphereGeometry(0.95, 48, 32),           mat: M.glass,  p: [5.9, -3.3, 1.0] }
+      keys: [
+        { obj: keyObj(M.mint,   M.pearl, 1.5), p: [-6.2, 2.5, 0.4] },
+        { obj: keyObj(M.chrome, M.mint,  1.1), p: [1.4, 3.0, -0.9] },
+        { obj: keyObj(M.pearl,  M.mint,  0.95), p: [3.0, 1.4, -1.2] },
+        { obj: keyObj(M.mint,   M.chrome, 1.0), p: [5.5, 0.2, 0.6] },
+        { obj: keyObj(M.chrome, M.pearl, 0.85), p: [5.8, -3.2, 1.0] }
       ],
-      d: [
-        { geo: new THREE.CylinderGeometry(1.05, 1.05, 0.12, 64), mat: M.mint,   p: [-6.6, 2.9, 0.4] },
-        { geo: new THREE.BoxGeometry(1.0, 1.0, 0.12),            mat: M.chrome, p: [1.3, 3.3, -0.9] },
-        { geo: new THREE.CylinderGeometry(0.8, 0.8, 0.1, 64),    mat: M.pearl,  p: [2.9, 1.7, -1.3] },
-        { geo: new THREE.BoxGeometry(0.9, 0.9, 0.1),             mat: M.mint,   p: [5.6, 0.2, 0.6] },
-        { geo: new THREE.CylinderGeometry(0.6, 0.6, 0.1, 64),    mat: M.chrome, p: [5.9, -3.3, 1.0] }
+      panes: [
+        { obj: panesObj(M.mint, 1.3),          p: [-6.2, 2.4, 0.4] },
+        { obj: panesObj(M.chrome, 1.0),        p: [1.4, 3.0, -0.9] },
+        { obj: pbox(1.5, 1.0, 0.08, M.pearl, 0, 0, 0), p: [3.0, 1.4, -1.2] },
+        { obj: panesObj(M.mint, 0.9),          p: [5.5, 0.2, 0.6] },
+        { obj: pbox(0.9, 0.9, 0.08, M.chrome, 0, 0, 0), p: [5.8, -3.2, 1.0] }
       ]
     };
-    var pick = (location.search.match(/set=([abcd])/) || [])[1] || "a";
-    var items = SETS[pick];
+    var pick = (location.search.match(/set=([a-z]+)/) || [])[1] || "code";
+    var items = SETS[pick] || SETS.code;
     if (narrow) items = [items[0]]; /* phones: one prop, placed by measurement so it cannot touch text */
 
     /* a soft contact shadow under each prop so they sit on something */
@@ -488,11 +495,11 @@
     var props = [];
     items.forEach(function (it, i) {
       if (narrow && it.p[1] < -1) return; /* on phones the low props would land on the buttons */
-      var m = new THREE.Mesh(it.geo, it.mat);
+      var m = it.obj ? it.obj : new THREE.Mesh(it.geo, it.mat);
       var pp = (narrow && it.pn) ? it.pn : it.p;
       if (rtl && !narrow) pp = [-pp[0], pp[1], pp[2]];
       m.position.set(pp[0], pp[1], pp[2]);
-      m.rotation.set(i * 0.4, i * 0.7, i * 0.2);
+      if (!it.obj) m.rotation.set(i * 0.4, i * 0.7, i * 0.2);
       group.add(m);
       var sh = new THREE.Mesh(
         new THREE.PlaneGeometry(2.4, 2.4),
