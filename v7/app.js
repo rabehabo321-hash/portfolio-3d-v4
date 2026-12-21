@@ -1306,15 +1306,14 @@
     if (!pic) return out;
     var r = pic.getBoundingClientRect();
     if (!r.width || !r.height) return out;
-    function at(fx, fy) {
-      return { x: r.left - h.left + r.width * fx, y: r.top - h.top + r.height * fy };
+    function at(fx, fy, tilt) {
+      return { x: r.left - h.left + r.width * fx, y: r.top - h.top + r.height * fy, t: tilt };
     }
-    /* his shoulder, the railing he leans on, and the two ends of the frame */
-    out.push(at(0.21, 0.452));
-    out.push(at(0.30, 0.838));
-    out.push(at(0.62, 0.832));
-    out.push(at(0.14, 0.018));
-    out.push(at(0.86, 0.018));
+    /* the shoulder itself, then down the same shoulder and upper arm line.
+       nothing on the hand, nothing on the railing. */
+    out.push(at(0.212, 0.450, -9));
+    out.push(at(0.160, 0.520, -15));
+    out.push(at(0.110, 0.588, -19));
 
     var vh = window.innerHeight;
     var visible = out.filter(function (p) {
@@ -1346,7 +1345,7 @@
     var bh = Math.round(bw * 0.9);
     var px = Math.round(spot.x - bw / 2);
     var py = Math.round(spot.y - bh + 2);
-    var tilt = -9;
+    var tilt = spot.t || -9;
 
     var b = document.createElement("span");
     b.className = "bird is-flying";
