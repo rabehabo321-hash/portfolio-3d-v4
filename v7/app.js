@@ -1209,3 +1209,154 @@
   }, { threshold: [0, SHOW_AT] });
   groups.forEach(function (g) { io.observe(g.root); });
 })();
+
+/* ---------- our own little birds: they fly in, perch, chirp and leave ---------- */
+(function () {
+  "use strict";
+  var hero = document.querySelector(".hero");
+  if (!hero) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  var SVG = [
+    '<svg viewBox="0 0 26 22" focusable="false" aria-hidden="true">',
+    '<path class="b-tail" d="M6.4 11.7 0.9 8.9l1.5 4.7 4-.5z"/>',
+    '<ellipse class="b-body" cx="13" cy="13" rx="7.6" ry="6"/>',
+    '<path class="b-wing" d="M10.1 11.3c2.5-1.7 5.7-1 7.1 1.1-2.3 2.1-5.8 2-7.1-1.1z"/>',
+    '<circle class="b-skull" cx="19" cy="8.4" r="4"/>',
+    '<path class="b-beak" d="M22.8 7.3l3.6 1.3-3.6 1.5z"/>',
+    '<circle class="b-eye" cx="20.2" cy="7.4" r="0.8"/>',
+    '<g class="b-legs"><path d="M11.4 18.6v3.2M15.1 18.6v3.2"/><path d="M10.2 21.9h2.5M13.9 21.9h2.5"/></g>',
+    "</svg>"
+  ].join("");
+
+  var layer = document.createElement("div");
+  layer.className = "bird-layer";
+  layer.setAttribute("aria-hidden", "true");
+  hero.appendChild(layer);
+
+  /* ---- the chirps: short cheep / chip / trill, made in the browser ---- */
+  var actx = null, unlocked = false;
+  function ac() {
+    var C = window.AudioContext || window.webkitAudioContext;
+    if (!C) return null;
+    if (!actx) actx = new C();
+    if (actx.state === "suspended") actx.resume();
+    return actx;
+  }
+  function unlock() {
+    if (unlocked) return;
+    unlocked = true;
+    var a = ac();
+    if (!a) return;
+    var o = a.createOscillator(), g = a.createGain();
+    g.gain.value = 0.0001;
+    o.connect(g); g.connect(a.destination);
+    o.start(); o.stop(a.currentTime + 0.02);
+  }
+  ["pointerdown", "keydown", "touchstart", "wheel"].forEach(function (ev) {
+    window.addEventListener(ev, unlock, { once: true, passive: true });
+  });
+
+  var VOICES = {
+    cheep: [[0, 3200, 4600, 3600, 0.07, 1]],
+    chip: [[0, 4700, 5400, 4900, 0.03, 0.9], [0.09, 4800, 5500, 5000, 0.03, 0.8]],
+    trill: [[0, 4400, 5000, 4500, 0.05, 1], [0.06, 4200, 4900, 4400, 0.05, 0.9], [0.12, 4000, 4800, 4300, 0.05, 0.8], [0.18, 3900, 4700, 4200, 0.05, 0.7]],
+    chirrup: [[0, 2800, 4900, 3900, 0.06, 1], [0.1, 3400, 4200, 3300, 0.07, 0.8]]
+  };
+  function chirp() {
+    if (!unlocked) return;
+    var a = ac();
+    if (!a) return;
+    var names = Object.keys(VOICES);
+    var notes = VOICES[names[Math.floor(Math.random() * names.length)]];
+    var t0 = a.currentTime + 0.02;
+    var master = a.createGain();
+    master.gain.value = 0.05;
+    master.connect(a.destination);
+    notes.forEach(function (n) {
+      var t = t0 + n[0];
+      var o = a.createOscillator(), g = a.createGain();
+      o.type = "sine";
+      o.frequency.setValueAtTime(n[1], t);
+      o.frequency.exponentialRampToValueAtTime(n[2], t + n[4] * 0.4);
+      o.frequency.exponentialRampToValueAtTime(n[3], t + n[4]);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(n[5], t + 0.006);
+      g.gain.setValueAtTime(n[5], t + n[4] * 0.6);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + n[4]);
+      o.connect(g); g.connect(master);
+      o.start(t); o.stop(t + n[4] + 0.03);
+    });
+  }
+
+  /* ---- where a bird may stand: the top or bottom edge of the photo, and the
+     far corner of the name. never over his face, never over text. ---- */
+  function spots() {
+    var out = [];
+    var h = hero.getBoundingClientRect();
+    function add(el, fx, edge) {
+      if (!el) return;
+      var r = el.getBoundingClientRect();
+      if (!r.width || !r.height) return;
+      var y = edge === "bottom" ? r.bottom - h.top - 3 : r.top - h.top - 2;
+      out.push({ x: r.left - h.left + r.width * fx, y: y });
+    }
+    var pic = hero.querySelector(".portrait img");
+    add(pic, 0.16, "top");
+    add(pic, 0.84, "top");
+    add(pic, 0.2, "bottom");
+    add(pic, 0.8, "bottom");
+    add(hero.querySelector("h1"), 0.965, "top");
+    return out;
+  }
+
+  var live = 0;
+
+  function fly() {
+    if (live >= 2) return;
+    var list = spots();
+    if (!list.length) return;
+    var spot = list[Math.floor(Math.random() * list.length)];
+    var w = hero.clientWidth;
+    var dir = Math.random() < 0.5 ? 1 : -1;
+    var startX = dir === 1 ? -50 : w + 50;
+    var startY = 40 + Math.random() * 150;
+    var scale = 0.9 + Math.random() * 0.25;
+    var px = Math.round(spot.x - 13);
+    var py = Math.round(spot.y - 22);
+
+    var b = document.createElement("span");
+    b.className = "bird is-flying";
+    b.innerHTML = '<span class="bird-inner">' + SVG + "</span>";
+    layer.appendChild(b);
+    live++;
+
+    var go = b.animate([
+      { transform: "translate3d(" + startX + "px," + startY + "px,0) scale(" + scale + ")" },
+      { transform: "translate3d(" + Math.round(startX + (px - startX) * 0.5) + "px," + Math.round(Math.min(startY, py) - 34) + "px,0) scale(" + scale + ")" },
+      { transform: "translate3d(" + px + "px," + py + "px,0) scale(" + scale + ")" }
+    ], { duration: 2700 + Math.random() * 900, easing: "ease-in-out", fill: "forwards" });
+
+    go.onfinish = function () {
+      b.classList.remove("is-flying");
+      b.classList.add("is-perched");
+      chirp();
+      window.setTimeout(function () {
+        b.classList.remove("is-perched");
+        b.classList.add("is-flying");
+        var awayX = px + (Math.random() < 0.5 ? -1 : 1) * (180 + Math.random() * 140);
+        var awayY = py - 130 - Math.random() * 90;
+        var off = b.animate([
+          { transform: "translate3d(" + px + "px," + py + "px,0) scale(" + scale + ")" },
+          { transform: "translate3d(" + awayX + "px," + awayY + "px,0) scale(" + scale + ")" }
+        ], { duration: 2100, easing: "ease-in", fill: "forwards" });
+        off.onfinish = function () { b.remove(); live--; };
+      }, 3400 + Math.random() * 2600);
+    };
+  }
+
+  function schedule() {
+    window.setTimeout(function () { fly(); schedule(); }, 18000 + Math.random() * 14000);
+  }
+  window.setTimeout(function () { fly(); schedule(); }, 3600 + Math.random() * 1600);
+})();
