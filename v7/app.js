@@ -1303,39 +1303,44 @@
     var out = [];
     var h = hero.getBoundingClientRect();
     var pic = hero.querySelector(".portrait img");
-    if (!pic) return out;
-    var r = pic.getBoundingClientRect();
-    if (!r.width || !r.height) return out;
-    function at(fx, fy, tilt) {
-      return { x: r.left - h.left + r.width * fx, y: r.top - h.top + r.height * fy, t: tilt };
-    }
-    /* the shoulder itself, then down the same shoulder and upper arm line.
-       nothing on the hand, nothing on the railing. */
-    out.push(at(0.212, 0.450, -9));
-    out.push(at(0.160, 0.520, -15));
-    out.push(at(0.110, 0.588, -19));
-    out.push(at(0.14, 0.018, -2));
-    out.push(at(0.86, 0.018, -2));
+    var h1 = hero.querySelector("h1");
 
-    var vh = window.innerHeight;
-    var visible = out.filter(function (p) {
-      var y = h.top + p.y;
-      return y > 90 && y < vh - 10;
-    });
-    return visible.length ? visible : out.slice(0, 1);
+    /* 1. on top of the capital R of his name */
+    if (h1) {
+      var span = h1.querySelector(".wm");
+      var node = span && span.firstChild;
+      if (node && node.nodeType === 3) {
+        var range = document.createRange();
+        range.setStart(node, 0);
+        range.setEnd(node, 1);
+        var rr = range.getBoundingClientRect();
+        if (rr.width) {
+          out.push({
+            x: rr.left - h.left + rr.width * 0.46,
+            y: rr.top - h.top + 3,
+            t: -4,
+            key: "R"
+          });
+        }
+      }
+    }
+
+    if (pic) {
+      var r = pic.getBoundingClientRect();
+      /* 2. his shoulder */
+      out.push({ x: r.left - h.left + r.width * 0.212, y: r.top - h.top + r.height * 0.450, t: -9, key: "shoulder" });
+      /* 3. the back of his hand on the railing */
+      out.push({ x: r.left - h.left + r.width * 0.655, y: r.top - h.top + r.height * 0.795, t: -6, key: "hand" });
+    }
+    return out;
   }
 
   var live = 0;
   var busy = [];
 
-  function fly() {
-    if (live >= 3) return;
-    var list = spots();
-    if (!list.length) return;
-    var free = list.filter(function (p) {
-      return !busy.some(function (q) { return Math.abs(q.x - p.x) < 18 && Math.abs(q.y - p.y) < 18; });
-    });
-    var spot = (free.length ? free : list)[Math.floor(Math.random() * (free.length || list.length))];
+  function fly(spot) {
+    if (live >= 3 || !spot) return;
+    if (busy.some(function (q) { return q.key === spot.key; })) return;
     busy.push(spot);
     var w = hero.clientWidth;
     var dir = Math.random() < 0.5 ? 1 : -1;
@@ -1391,10 +1396,9 @@
 
   /* a little flock settles, then the page stays quiet for a while */
   function flock() {
-    var n = 2 + Math.floor(Math.random() * 2);
-    for (var i = 0; i < n; i++) {
-      window.setTimeout(fly, i * (1100 + Math.random() * 1400));
-    }
+    spots().forEach(function (spot, i) {
+      window.setTimeout(function () { fly(spot); }, i * (900 + Math.random() * 1200));
+    });
   }
   function schedule() {
     window.setTimeout(function () { flock(); schedule(); }, 22000 + Math.random() * 14000);
