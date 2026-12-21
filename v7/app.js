@@ -1325,8 +1325,8 @@
           var rr = range.getBoundingClientRect();
           if (rr.width) {
             out.push({
-              x: rr.left - h.left + rr.width * 0.5,
-              y: rr.top - h.top + rr.height * 0.38,
+              x: rr.left - h.left + rr.width * 0.42,
+              y: rr.top - h.top + rr.height * 0.24,
               t: -4,
               key: "R"
             });
@@ -1338,7 +1338,7 @@
     if (pic) {
       var r = pic.getBoundingClientRect();
       /* 2. his shoulder */
-      out.push({ x: r.left - h.left + r.width * 0.212, y: r.top - h.top + r.height * 0.450, t: -9, key: "shoulder" });
+      out.push({ x: r.left - h.left + r.width * 0.39, y: r.top - h.top + r.height * 0.468, t: -9, key: "shoulder" });
       /* 3. the back of his hand on the railing */
       out.push({ x: r.left - h.left + r.width * 0.655, y: r.top - h.top + r.height * 0.795, t: -6, key: "hand" });
     }
