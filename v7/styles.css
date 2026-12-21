@@ -2930,3 +2930,15 @@ html[lang="ar"] .orig .price-line { font-family: var(--font-ar); letter-spacing:
   .orig .faq-item summary { font-size: 16px; }
   .orig .price-line { font-size: 13px; }
 }
+
+/* ---------- hero background: the web replaced the contour ribbons ---------- */
+/* the contour block stays in index.html and in the sheet, switched off here */
+.hero-contours.is-off { display: none !important; }
+.hero .web-layer { z-index: 0; }
+
+/* the page web sits behind everything; content rides above it */
+.site-head, main, .o-foot { position: relative; z-index: 1; }
+/* the how section used to be a solid block: a scrim lets the web run under it
+   while the cards inside stay opaque, so nothing loses contrast */
+.orig .how { background: rgba(7, 7, 9, .86); }
+[data-theme="light"] .orig .how { background: rgba(247, 243, 234, .92); }
