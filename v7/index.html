@@ -26,7 +26,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500;1,9..144,600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
 <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
-<link rel="stylesheet" href="./styles.css?v=42">
+<link rel="stylesheet" href="./styles.css?v=44">
+<link rel="stylesheet" href="./web-b.css?v=44">
 <script type="importmap">
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}
 </script>
@@ -78,9 +79,12 @@
     </div>
   </div>
 </header>
+<div class="web-layer web-b web-page" id="web-bg" aria-hidden="true"></div>
 <main id="main">
   <section class="hero" id="home">
-    <div class="hero-contours" aria-hidden="true">
+    <div class="web-layer web-b" id="web-b" aria-hidden="true"></div>
+    <!-- contour ribbons kept in the repo, switched off while the web is the hero background -->
+    <div class="hero-contours is-off" aria-hidden="true">
       <svg viewBox="0 0 1600 900" preserveAspectRatio="none"><defs>
 <linearGradient id="ct-sg" x1="0" y1="0" x2="1" y2="0">
  <stop offset="0" stop-color="#35b98b" stop-opacity="0"/>
@@ -466,6 +470,7 @@
   <i class='bx bxl-whatsapp' aria-hidden="true"></i>
 </a>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" defer></script>
-<script src="./app.js?v=42" defer></script>
+<script src="./web-b.js?v=44" defer></script>
+<script src="./app.js?v=44" defer></script>
 </body>
 </html>
