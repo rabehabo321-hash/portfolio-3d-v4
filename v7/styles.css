@@ -2951,3 +2951,6 @@ main, .o-foot { position: relative; z-index: 1; } /* not the header: it is fixed
 
 /* hero bottom fades into the section colour so the page reads as one surface */
 .hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 200px; background: linear-gradient(to bottom, rgba(11,17,19,0) 0%, rgba(11,17,19,.55) 55%, #0b1113 100%); pointer-events: none; z-index: 1; }
+
+/* services and contact bands share the page colour so no seam shows at their top edge */
+.orig .services, .orig .contact { background: var(--bg); }
