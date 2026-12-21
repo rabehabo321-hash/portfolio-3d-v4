@@ -1307,7 +1307,15 @@
     add(pic, 0.2, "bottom");
     add(pic, 0.8, "bottom");
     add(hero.querySelector("h1"), 0.965, "top");
-    return out;
+
+    /* only perch somewhere the visitor can actually see right now */
+    var vh = window.innerHeight;
+    var visible = out.filter(function (p) {
+      var y = h.top + p.y;
+      return y > 96 && y < vh - 24;
+    });
+    if (visible.length) return visible;
+    return out.filter(function (p, i) { return i === out.length - 1; });
   }
 
   var live = 0;
