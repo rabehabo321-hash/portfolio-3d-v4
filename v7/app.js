@@ -1571,10 +1571,21 @@
     started = true;
     window.setTimeout(function () { flock(); schedule(); }, 260 + Math.random() * 220);
   }
+  /* wait for the name to finish landing before measuring the R: the wordmark is
+     mid-transform while it drops, and a perch taken then would be wrong */
+  function whenNameLanded() {
+    var h1 = hero.querySelector("h1");
+    var t0 = Date.now();
+    (function poll() {
+      var done = !h1 || h1.classList.contains("name-done") || Date.now() - t0 > 2600;
+      if (done) { window.setTimeout(start, 140); return; }
+      window.setTimeout(poll, 120);
+    })();
+  }
   if (document.fonts && document.fonts.ready && document.fonts.ready.then) {
-    document.fonts.ready.then(start);
-    window.setTimeout(start, 700);
+    document.fonts.ready.then(whenNameLanded);
+    window.setTimeout(whenNameLanded, 900);
   } else {
-    start();
+    whenNameLanded();
   }
 })();
