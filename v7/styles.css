@@ -2937,7 +2937,7 @@ html[lang="ar"] .orig .price-line { font-family: var(--font-ar); letter-spacing:
 .hero .web-layer { z-index: 0; }
 
 /* the page web sits behind everything; content rides above it */
-.site-head, main, .o-foot { position: relative; z-index: 1; }
+main, .o-foot { position: relative; z-index: 1; } /* not the header: it is fixed and must stay put */
 /* the how section used to be a solid block: a scrim lets the web run under it
    while the cards inside stay opaque, so nothing loses contrast */
 .orig .how { background: rgba(7, 7, 9, .86); }
