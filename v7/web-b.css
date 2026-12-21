@@ -1,0 +1,30 @@
+/* ============================================================
+   Spider-web hero background — Option B "Spun on load"
+   ------------------------------------------------------------
+   The same orb webs, but the silk draws itself in: anchor
+   threads, then spokes, then the capture spiral ring by ring,
+   then the long bridge. ~2.4s, once, then it is still.
+   Reduced motion: the finished web is shown immediately.
+   ============================================================ */
+.web-layer{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.web-layer svg{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}
+.web-b .thread{fill:none;stroke:#35b98b;stroke-width:1;stroke-linecap:round}
+.web-b .thread--bright{stroke:#5fe0b4}
+.web-b .web-body{filter:drop-shadow(0 0 2px rgba(53,185,139,.3))}
+.web-b .hub{fill:#7ee7bd;opacity:0;animation:webB-hub .8s ease 2.15s forwards}
+.web-b .draw{
+  stroke-dasharray:1;stroke-dashoffset:1;
+  animation:webB-draw var(--len,.62s) cubic-bezier(.35,.75,.25,1) var(--d,0s) forwards;
+}
+@keyframes webB-draw{to{stroke-dashoffset:0}}
+@keyframes webB-hub{to{opacity:.55}}
+@media (prefers-reduced-motion: reduce){
+  .web-b .draw{animation:none!important;stroke-dashoffset:0!important}
+  .web-b .hub{animation:none!important;opacity:.55}
+}
+
+/* the page-wide layer: fixed behind the document, one build, no scroll work */
+.web-layer.web-page { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.web-layer.web-page svg { width: 100vw; height: 100vh; }
+.web-b .thread { stroke-width: 1.15; }
+.web-b .hub { opacity: 0; }
