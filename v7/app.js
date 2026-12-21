@@ -1326,7 +1326,7 @@
           if (rr.width) {
             out.push({
               x: rr.left - h.left + rr.width * 0.42,
-              y: rr.top - h.top + rr.height * 0.24,
+              y: rr.top - h.top + rr.height * 0.213,
               t: -4,
               key: "R"
             });
