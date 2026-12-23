@@ -607,9 +607,8 @@ html.no3d .hero .stage {
    base state is fully visible, so if masks or the animation are unavailable
    the name simply appears instead of half-rendering. */
 @keyframes rm-brush {
-  0%   { -webkit-mask-position: -105% 0; mask-position: -105% 0; filter: blur(6px); }
-  60%  { filter: blur(2px); }
-  100% { -webkit-mask-position: 0% 0; mask-position: 0% 0; filter: blur(0); }
+  0%   { -webkit-mask-position: -105% 0; mask-position: -105% 0; }
+  100% { -webkit-mask-position: 0% 0; mask-position: 0% 0; }
 }
 html.intro .hero h1 {
   clip-path: none;
@@ -2741,11 +2740,11 @@ html[lang="ar"] .eyebrow { font-size: clamp(1.1875rem, 2vw, 1.75rem); }
 /* the name comes down and lands flat: it arrives as a thin blurred smear and
    stretches up to full height, squashing once as it settles on the baseline */
 @keyframes nameDrop {
-  0%   { opacity: 0; transform: translate3d(0, -1.05em, 0) scaleY(.05); filter: blur(6px); }
-  40%  { opacity: 1; transform: translate3d(0, -0.06em, 0) scaleY(1.08); filter: blur(1.6px); }
-  62%  { transform: translate3d(0, 0.03em, 0) scaleY(.95); filter: blur(.4px); }
-  80%  { transform: translate3d(0, -0.01em, 0) scaleY(1.015); filter: blur(0); }
-  100% { opacity: 1; transform: translate3d(0, 0, 0) scaleY(1); filter: blur(0); }
+  0%   { opacity: 0; transform: translate3d(0, -1.05em, 0) scaleY(.05); }
+  40%  { opacity: 1; transform: translate3d(0, -0.06em, 0) scaleY(1.08); }
+  62%  { transform: translate3d(0, 0.03em, 0) scaleY(.95); }
+  80%  { transform: translate3d(0, -0.01em, 0) scaleY(1.015); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) scaleY(1); }
 }
 html .hero h1.name-drop { overflow: hidden; padding-bottom: .06em; margin-bottom: -.06em; }
 html .hero h1.name-drop .wm {
