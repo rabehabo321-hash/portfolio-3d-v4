@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500;1,9..144,600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
 <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
-<link rel="stylesheet" href="./styles.min.css?v=76">
+<link rel="stylesheet" href="./styles.min.css?v=78">
 <link rel="stylesheet" href="./web-b.css?v=45">
 <script type="importmap">
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}
@@ -169,11 +169,6 @@
             <a class="btn btn-line" href="#portfolio" data-en="See the projects" data-ar="شاهد المشاريع">See the projects</a>
             <a class="btn btn-cv" href="Rabea-Mahmoud-CV.pdf" download="Rabea-Mahmoud-CV.pdf" type="application/pdf" data-en="Download CV" data-ar="تحميل السيرة الذاتية">Download CV</a>
           </div>
-          <p class="about-facts reveal">
-            <span class="af"><b class="af-n" data-en="2" data-ar="٢">2</b> <span data-en="years of experience" data-ar="سنين خبرة">years of experience</span></span>
-            <span class="af-sep" aria-hidden="true">·</span>
-            <span class="af"><span data-en="sites built and live" data-ar="مواقع مبنية وشغالة">sites built and live</span></span>
-          </p>
         </div>
       </div>
     </div>
@@ -369,10 +364,6 @@
           <p data-en="The code and the live site are yours at the end." data-ar="الكود والموقع المنشور ملكك في النهاية.">The code and the live site are yours at the end.</p>
         </li>
       </ol>
-      <p class="price-line">
-        <span data-en="Small sites start at 1,000 EGP; larger builds run to 5,000 EGP." data-ar="الموقع الصغير يبدأ من 1000 جنيه، والموقع الأكبر يوصل لـ 5000 جنيه.">Small sites start at 1,000 EGP; larger builds run to 5,000 EGP.</span>
-        <span class="price-num" id="price-num" hidden></span>
-      </p>
     </div>
   </section>
 
@@ -395,6 +386,10 @@
     <div class="container">
       <h2 class="sub-title"><span class="st-w" data-en="Questions" data-ar=""></span> <span data-en="people ask" data-ar="أسئلة بتتكرر">people ask</span></h2>
       <div class="faq-list">
+        <details class="faq-item">
+          <summary><span data-en="What does a site cost?" data-ar="الموقع بكام؟">What does a site cost?</span></summary>
+          <p data-en="A small site starts at 1,000 EGP, and a larger one runs up to 5,000 EGP. The exact figure depends on the size: how many pages there are, and what each one has to do." data-ar="الموقع الصغير يبدأ من 1000 جنيه، والموقع الأكبر يوصل لـ 5000 جنيه. الرقم بالظبط بيتحدد على حسب الحجم: عدد الصفحات، وكل صفحة محتاجة تعمل إيه.">A small site starts at 1,000 EGP, and a larger one runs up to 5,000 EGP. The exact figure depends on the size: how many pages there are, and what each one has to do.</p>
+        </details>
         <details class="faq-item">
           <summary><span data-en="How long does a small site take?" data-ar="الموقع الصغير بياخد قد إيه؟">How long does a small site take?</span></summary>
           <p data-en="Two days for a normal site. A large one takes longer. You watch it on a live link while it is being built, so you always know where it stands." data-ar="الموقع العادي بياخد يومين. الموقع الكبير بياخد وقت أطول. وبتشوفه على رابط مباشر أثناء البناء، فدايمًا عارف وصل لفين.">Two days for a normal site. A large one takes longer. You watch it on a live link while it is being built, so you always know where it stands.</p>
@@ -440,7 +435,6 @@
         <i class='bx bxs-envelope' aria-hidden="true"></i>
         <span class="ca-txt">
           <span class="ca-title" data-en="Email" data-ar="إيميل">Email</span>
-          <span class="ca-sub" data-en="Opens your mail app" data-ar="بيفتح تطبيق الإيميل">Opens your mail app</span>
         </span>
       </a>
       <a class="ca ca--wa" href="https://wa.me/201002912381?text=Hello%20Rabea%2C%20I%20saw%20your%20portfolio" target="_blank" rel="noopener noreferrer">
@@ -510,6 +504,6 @@
 </a>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" defer></script>
 <script src="./web-b.js?v=44" defer></script>
-<script src="./app.js?v=76" defer></script>
+<script src="./app.js?v=78" defer></script>
 </body>
 </html>
