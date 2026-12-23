@@ -217,13 +217,34 @@
     });
   }
 
-  /* ---------- the floating WhatsApp button steps aside for the footer ---------- */
+  /* ---------- the floating WhatsApp button steps aside for text ---------- */
+  /* it keeps a clear box: any heading or the price line inside that box pushes
+     it away, and so does the footer. Nothing ever sits under it. */
   var fab = document.querySelector(".wa-fab");
   var foot = document.querySelector(".o-foot");
-  if (fab && foot && "IntersectionObserver" in window) {
-    new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) { fab.classList.toggle("is-hidden", e.isIntersecting); });
-    }, { threshold: 0.12 }).observe(foot);
+  if (fab) {
+    var fabHeads = [].slice.call(document.querySelectorAll(".orig h2, .orig .price-line"));
+    var fabRaf = 0;
+    var fabUpdate = function () {
+      fabRaf = 0;
+      var r = fab.getBoundingClientRect();
+      var pad = 10;
+      var blocked = fabHeads.some(function (h) {
+        var b = h.getBoundingClientRect();
+        if (!b.width || !b.height) return false;
+        return b.left < r.right + pad && b.right > r.left - pad &&
+               b.top < r.bottom + pad && b.bottom > r.top - pad;
+      });
+      if (!blocked && foot) {
+        blocked = foot.getBoundingClientRect().top < r.bottom;
+      }
+      fab.classList.toggle("is-hidden", blocked);
+    };
+    var fabQueue = function () { if (!fabRaf) fabRaf = requestAnimationFrame(fabUpdate); };
+    window.addEventListener("scroll", fabQueue, { passive: true });
+    window.addEventListener("resize", fabQueue);
+    window.addEventListener("load", fabQueue);
+    fabUpdate();
   }
 
   applyLang(lang);
