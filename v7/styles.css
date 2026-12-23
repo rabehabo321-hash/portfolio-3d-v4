@@ -2953,3 +2953,25 @@ main, .o-foot { position: relative; z-index: 1; } /* not the header: it is fixed
 
 /* services and contact bands share the page colour so no seam shows at their top edge */
 .orig .services, .orig .contact { background: transparent; }
+
+/* ---------- audit fix: the hero fades into the light page, not into black ---------- */
+[data-theme="light"] .hero::after { background: linear-gradient(to bottom, rgba(247,243,234,0) 0%, rgba(247,243,234,.55) 55%, #f7f3ea 100%); }
+
+/* ---------- audit fix: the About block sits on one axis ---------- */
+/* label, heading, title, paragraphs, buttons and facts all share the column's
+   left edge, so the heading lines up with the paragraphs underneath it */
+#about .wrap { --about-col: 632px; }
+#about .section-head,
+#about .about-copy { max-width: var(--about-col); margin-inline: auto; }
+#about .section-head { text-align: start; align-items: flex-start; }
+#about .section-head .sec-label { justify-content: flex-start; }
+#about .section-head .h2-lead,
+#about .section-head h2 { text-align: start; }
+#about .about-copy { text-align: start; }
+#about .about-title { text-align: start; }
+#about .about-copy p { max-width: none; margin-inline: 0; }
+#about .about-cta { justify-content: flex-start; }
+#about .about-facts { justify-content: flex-start; }
+
+/* ---------- audit fix: the FAQ list centres under its heading ---------- */
+.orig .faq-list { margin: 40px auto 0; }
