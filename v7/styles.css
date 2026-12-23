@@ -2999,6 +2999,7 @@ main, .o-foot { position: relative; z-index: 1; } /* not the header: it is fixed
   .o-foot-in { gap: 6px 14px; font-size: 12.5px; }
   .o-foot-links { gap: 4px 12px; }
   .o-foot-copy { order: -1; }
+  .o-foot-brand { display: none; }
 }
 /* ---------- audit fix: the hero heading must spell his name ---------- */
 /* Fraunces at display size (opsz ~134px) drops the "e" of Rabea at weight 500
