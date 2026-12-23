@@ -3063,3 +3063,7 @@ main, .o-foot { position: relative; z-index: 1; } /* not the header: it is fixed
 [data-theme="light"] .mb-field input, [data-theme="light"] .mb-field textarea { background: #fff; border-color: rgba(23, 20, 15, .18); }
 [data-theme="light"] .mb-out { background: #f4efe4; }
 @media (max-width: 560px) { .mb-row { grid-template-columns: 1fr; } }
+
+@media (min-width: 721px) {
+  .msg-build { grid-column: 1 / -1; max-width: 760px; margin-inline: auto; }
+}
