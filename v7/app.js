@@ -1693,3 +1693,88 @@
   var el = document.getElementById("foot-year");
   if (el) el.textContent = String(new Date().getFullYear());
 })();
+
+/* ---------- the contact message builder ---------- */
+/* it writes a message; it never sends one and never claims to */
+(function () {
+  "use strict";
+  var form = document.getElementById("msg-build");
+  if (!form) return;
+  var nameEl = document.getElementById("mb-name");
+  var reachEl = document.getElementById("mb-reach");
+  var needEl = document.getElementById("mb-need");
+  var status = document.getElementById("mb-status");
+  var out = document.getElementById("mb-out");
+  var copyBtn = document.getElementById("mb-copy");
+  var waLink = document.getElementById("mb-wa");
+  var ADDR = "rabehabo321@gmail.com";
+  var WA = "201002912381";
+  var T = {
+    en: {
+      subject: "Message from your portfolio",
+      greet: "Hi Rabea,",
+      name: "Name", reach: "Reach", need: "What I need",
+      invalid: "Fill in all three fields first: your name, how to reach you, and what you need.",
+      ready: "Your message is ready in your mail app. Press send there. If nothing opened, copy it below or send it on WhatsApp.",
+      copied: "Copied. Paste it wherever you like."
+    },
+    ar: {
+      subject: "رسالة من البورتفوليو",
+      greet: "مساء الخير ربيع،",
+      name: "الاسم", reach: "طريقة التواصل", need: "محتاج إيه",
+      invalid: "املا التلات خانات الأول: اسمك، طريقة التواصل، ومحتاج إيه.",
+      ready: "رسالتك جاهزة في تطبيق الإيميل. دوس إرسال هناك. ولو مفتحش حاجة، انسخها من تحت أو ابعتها على واتساب.",
+      copied: "اتنسخت. الصقها في أي مكان تحبه."
+    }
+  };
+  function lang() { return document.documentElement.lang === "ar" ? "ar" : "en"; }
+  function compose() {
+    var t = T[lang()];
+    return t.greet + "\n\n" + t.name + ": " + nameEl.value.trim() +
+           "\n" + t.reach + ": " + reachEl.value.trim() +
+           "\n" + t.need + ": " + needEl.value.trim();
+  }
+  function mailHref(text) {
+    return "mailto:" + ADDR + "?subject=" + encodeURIComponent(T[lang()].subject) +
+           "&body=" + encodeURIComponent(text);
+  }
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var t = T[lang()];
+    if (!nameEl.value.trim() || !reachEl.value.trim() || !needEl.value.trim()) {
+      status.textContent = t.invalid;
+      status.className = "mb-status is-warn";
+      return;
+    }
+    var text = compose();
+    out.textContent = text;
+    out.hidden = false;
+    copyBtn.hidden = false;
+    waLink.href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(text);
+    waLink.hidden = false;
+    status.textContent = t.ready;
+    status.className = "mb-status is-ok";
+    try { window.location.href = mailHref(text); } catch (err) {}
+  });
+  copyBtn.addEventListener("click", function () {
+    var text = out.textContent;
+    var done = function () {
+      status.textContent = T[lang()].copied;
+      status.className = "mb-status is-ok";
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text, done); });
+    } else { fallbackCopy(text, done); }
+  });
+  function fallbackCopy(text, done) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "-1000px";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); done(); } catch (err) {}
+    document.body.removeChild(ta);
+  }
+})();
