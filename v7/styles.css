@@ -2979,8 +2979,10 @@ main, .o-foot { position: relative; z-index: 1; } /* not the header: it is fixed
 /* ---------- audit fix: the portfolio sits in the same column as the rest ---------- */
 /* its cards were on a 1320px track while every other section uses 1140px */
 @media (min-width: 701px) {
-  .orig .main-text { max-width: 1140px; margin-inline: auto; padding: 72px 30px 0; }
-  .orig .portfolio-content { max-width: 1140px; margin-inline: auto; padding: 0 30px 76px; }
+  /* the same column the other sections use: 80% of the page, capped at 1140px,
+     with the container's 30px padding inside it */
+  .orig .main-text { width: min(80%, 1140px); max-width: none; margin-inline: auto; padding: 72px 30px 0; }
+  .orig .portfolio-content { width: min(80%, 1140px); max-width: none; margin-inline: auto; padding: 0 30px 76px; }
 }
 
 /* ---------- audit fix: a real footer row ---------- */
