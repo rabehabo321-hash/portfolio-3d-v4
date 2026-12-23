@@ -3023,3 +3023,43 @@ main, .o-foot { position: relative; z-index: 1; } /* not the header: it is fixed
   .hero .hero-inner { grid-template-columns: minmax(0, 1fr) minmax(0, 0.6fr); gap: 1.4rem; }
   .hero .portrait-wrap { width: 100%; }
 }
+
+/* ---------- the message builder in the contact block ---------- */
+.msg-build {
+  margin-top: 22px; padding: 20px;
+  border: 1px solid var(--ui-border); border-radius: 16px;
+  background: rgba(15, 15, 20, .86);
+  display: grid; gap: 12px;
+}
+.mb-title { margin: 0; font-size: 17px; font-weight: 600; color: var(--ink); }
+.mb-hint { margin: 0; font-size: 13px; line-height: 1.6; color: var(--muted-gray); }
+.mb-row { display: grid; gap: 12px; grid-template-columns: 1fr 1fr; }
+.mb-field { display: grid; gap: 6px; font-size: 12px; letter-spacing: .02em; color: var(--muted-gray); }
+.mb-field input, .mb-field textarea {
+  width: 100%; padding: 11px 12px; border-radius: 10px;
+  border: 1px solid var(--ui-border); background: rgba(0, 0, 0, .28);
+  color: var(--ink); font: inherit; font-size: 14px; resize: vertical;
+}
+.mb-field input:focus, .mb-field textarea:focus { outline: 2px solid var(--mint); outline-offset: 1px; border-color: var(--mint); }
+.mb-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.mb-submit, .mb-copy, .mb-wa {
+  display: inline-flex; align-items: center; justify-content: center;
+  height: 42px; padding: 0 18px; border-radius: 999px;
+  font-size: 14px; font-weight: 600; text-decoration: none; cursor: pointer;
+  border: 1px solid var(--mint); font-family: inherit;
+}
+.mb-submit { background: var(--mint); color: #06281a; }
+.mb-copy, .mb-wa { background: transparent; color: var(--ink); border-color: var(--ui-border); }
+.mb-copy[hidden], .mb-wa[hidden], .mb-out[hidden] { display: none; }
+.mb-status { margin: 0; font-size: 13px; line-height: 1.6; }
+.mb-status.is-ok { color: var(--mint); }
+.mb-status.is-warn { color: #ff9c7a; }
+.mb-out {
+  margin: 0; padding: 12px; border-radius: 10px; white-space: pre-wrap; overflow-wrap: anywhere;
+  background: rgba(0, 0, 0, .3); border: 1px solid var(--ui-border);
+  font-family: var(--mono); font-size: 12px; color: var(--ink);
+}
+[data-theme="light"] .msg-build { background: #fffdf8; border-color: rgba(23, 20, 15, .12); }
+[data-theme="light"] .mb-field input, [data-theme="light"] .mb-field textarea { background: #fff; border-color: rgba(23, 20, 15, .18); }
+[data-theme="light"] .mb-out { background: #f4efe4; }
+@media (max-width: 560px) { .mb-row { grid-template-columns: 1fr; } }
