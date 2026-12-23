@@ -1355,9 +1355,9 @@
     if (pic) {
       var r = pic.getBoundingClientRect();
       /* 2. his shoulder */
-      out.push({ x: r.left - h.left + r.width * 0.39, y: r.top - h.top + r.height * 0.468, t: -9, key: "shoulder" });
+      out.push({ x: r.left - h.left + r.width * 0.315, y: r.top - h.top + r.height * 0.455, t: -9, key: "shoulder" });
       /* 3. the back of his hand on the railing */
-      out.push({ x: r.left - h.left + r.width * 0.655, y: r.top - h.top + r.height * 0.795, t: -6, key: "hand" });
+      out.push({ x: r.left - h.left + r.width * 0.68, y: r.top - h.top + r.height * 0.855, t: -6, key: "hand" });
     }
     return out;
   }
