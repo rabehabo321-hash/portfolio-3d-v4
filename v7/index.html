@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500;1,9..144,600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
 <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
-<link rel="stylesheet" href="./styles.css?v=69">
+<link rel="stylesheet" href="./styles.css?v=70">
 <link rel="stylesheet" href="./web-b.css?v=45">
 <script type="importmap">
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}
@@ -447,6 +447,32 @@
         </span>
       </a>
     </div>
+
+    <form class="msg-build" id="msg-build" novalidate>
+      <h3 class="mb-title" data-en="Write me a message" data-ar="اكتب لي رسالة">Write me a message</h3>
+      <p class="mb-hint" data-en="Fill this in and I will put it in your mail app, ready for you to send." data-ar="املا الخانات دي وهحطها لك في تطبيق الإيميل، جاهزة إنك تبعتها.">Fill this in and I will put it in your mail app, ready for you to send.</p>
+      <div class="mb-row">
+        <label class="mb-field">
+          <span data-en="Your name" data-ar="اسمك">Your name</span>
+          <input type="text" id="mb-name" name="name" autocomplete="name" required>
+        </label>
+        <label class="mb-field">
+          <span data-en="How to reach you" data-ar="إزاي أرد عليك">How to reach you</span>
+          <input type="text" id="mb-reach" name="reach" autocomplete="email" required>
+        </label>
+      </div>
+      <label class="mb-field">
+        <span data-en="What you need" data-ar="محتاج إيه">What you need</span>
+        <textarea id="mb-need" name="need" rows="3" required></textarea>
+      </label>
+      <div class="mb-actions">
+        <button class="mb-submit" type="submit" data-en="Write the message" data-ar="اكتب الرسالة">Write the message</button>
+        <button class="mb-copy" id="mb-copy" type="button" hidden data-en="Copy the message" data-ar="انسخ الرسالة">Copy the message</button>
+        <a class="mb-wa" id="mb-wa" href="#" target="_blank" rel="noopener noreferrer" hidden data-en="Send it on WhatsApp" data-ar="ابعتها على واتساب">Send it on WhatsApp</a>
+      </div>
+      <p class="mb-status" id="mb-status" role="status" aria-live="polite"></p>
+      <pre class="mb-out" id="mb-out" hidden></pre>
+    </form>
   </section>
 
   </div>
@@ -473,6 +499,6 @@
 </a>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" defer></script>
 <script src="./web-b.js?v=44" defer></script>
-<script src="./app.js?v=69" defer></script>
+<script src="./app.js?v=70" defer></script>
 </body>
 </html>
