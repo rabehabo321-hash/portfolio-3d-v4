@@ -1335,6 +1335,9 @@
     g.gain.value = 0.0001;
     o.connect(g); g.connect(a.destination);
     o.start(); o.stop(a.currentTime + 0.02);
+    /* the first flock lands before the visitor touches anything, so give the
+       gesture itself one real chirp: that is the moment the birdsong starts */
+    window.setTimeout(chirp, 160);
   }
   ["pointerdown", "keydown", "touchstart", "wheel"].forEach(function (ev) {
     window.addEventListener(ev, unlock, { once: true, passive: true });
@@ -1354,7 +1357,7 @@
     var notes = VOICES[names[Math.floor(Math.random() * names.length)]];
     var t0 = a.currentTime + 0.02;
     var master = a.createGain();
-    master.gain.value = 0.05;
+    master.gain.value = 0.18;
     master.connect(a.destination);
     notes.forEach(function (n) {
       var t = t0 + n[0];
