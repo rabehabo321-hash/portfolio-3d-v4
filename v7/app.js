@@ -13,8 +13,10 @@
     ar: "ربيع محمود — مطوّر Full Stack"
   };
   var ROLES = {
-    en: ["Full Stack Developer", "Front-End Developer", "Back-End Developer"],
-    ar: ["مطوّر Full Stack", "مطوّر Front-End", "مطوّر Back-End"]
+    /* one role only: the page copy, the About heading and the CV all say
+       Full Stack Developer, so the typed line must not contradict them */
+    en: ["Full Stack Developer"],
+    ar: ["مطوّر Full Stack"]
   };
   var LABELS = {
     en: { lang: "Switch to Arabic", theme: "Switch to light theme", themeDark: "Switch to dark theme", nav: "Sections", menu: "Menu", menuClose: "Close menu" },
@@ -133,7 +135,10 @@
       pos += deleting ? -1 : 1;
       roleEl.textContent = word.slice(0, pos);
       var delay = deleting ? 32 : 58;
-      if (!deleting && pos >= word.length) { deleting = true; delay = 1600; }
+      if (!deleting && pos >= word.length) {
+        if (list.length === 1) { roleEl.textContent = word; return; }
+        deleting = true; delay = 1600;
+      }
       else if (deleting && pos <= 0) { deleting = false; idx = (idx + 1) % list.length; pos = 1; roleEl.textContent = list[idx].slice(0, 1); delay = 58; }
       roleTimer = setTimeout(tick, delay);
     })();
@@ -1627,4 +1632,11 @@
   if (!el) return;
   el.textContent = PRICE_FROM;
   el.hidden = false;
+})();
+
+/* ---------- footer year ---------- */
+(function () {
+  "use strict";
+  var el = document.getElementById("foot-year");
+  if (el) el.textContent = String(new Date().getFullYear());
 })();
