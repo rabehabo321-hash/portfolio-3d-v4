@@ -2975,3 +2975,34 @@ main, .o-foot { position: relative; z-index: 1; } /* not the header: it is fixed
 
 /* ---------- audit fix: the FAQ list centres under its heading ---------- */
 .orig .faq-list { margin: 40px auto 0; }
+
+/* ---------- audit fix: the portfolio sits in the same column as the rest ---------- */
+/* its cards were on a 1320px track while every other section uses 1140px */
+@media (min-width: 701px) {
+  .orig .main-text { max-width: 1140px; margin-inline: auto; padding: 72px 30px 0; }
+  .orig .portfolio-content { max-width: 1140px; margin-inline: auto; padding: 0 30px 76px; }
+}
+
+/* ---------- audit fix: a real footer row ---------- */
+.o-foot-in { row-gap: 8px; }
+.o-foot-links { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 18px; }
+.o-foot-links a {
+  color: var(--muted); text-decoration: none; border-bottom: 1px solid transparent;
+  padding-bottom: 1px; transition: color .2s ease, border-color .2s ease;
+}
+.o-foot-links a:hover { color: var(--text); border-bottom-color: var(--mint); }
+.o-foot-copy { color: var(--muted); white-space: nowrap; }
+[data-theme="light"] .o-foot { color: var(--muted); }
+[data-theme="light"] .o-foot-brand { color: var(--text); }
+
+@media (max-width: 560px) {
+  .o-foot-in { gap: 6px 14px; font-size: 12.5px; }
+  .o-foot-links { gap: 4px 12px; }
+  .o-foot-copy { order: -1; }
+}
+/* ---------- audit fix: the hero heading must spell his name ---------- */
+/* Fraunces at display size (opsz ~134px) drops the "e" of Rabea at weight 500
+   in this browser build: the letter is in the DOM and laid out, the glyph just
+   is not drawn. Turning optical sizing off draws every letter correctly and
+   keeps the same weight and the same face. */
+.hero h1, html.intro .hero h1 { font-optical-sizing: none; }
