@@ -239,7 +239,7 @@
   var fab = document.querySelector(".wa-fab");
   var foot = document.querySelector(".o-foot");
   if (fab) {
-    var fabHeads = [].slice.call(document.querySelectorAll(".orig h2, .orig .price-line"));
+    var fabHeads = [].slice.call(document.querySelectorAll(".orig h2, .orig .price-line, .msg-build"));
     var fabRaf = 0;
     var fabUpdate = function () {
       fabRaf = 0;
