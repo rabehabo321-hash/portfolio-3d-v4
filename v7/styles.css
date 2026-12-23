@@ -3078,3 +3078,20 @@ main, .o-foot { position: relative; z-index: 1; } /* not the header: it is fixed
 .pd-facts dd { margin: 0; font-size: 14px; line-height: 1.65; color: var(--muted-gray); }
 [data-theme="light"] .pd-facts dd { color: #5c564b; }
 @media (max-width: 720px) { .pd-facts dd { font-size: 13.5px; } }
+
+/* ---------- light mode: give the cards a surface and a visible edge ---------- */
+[data-theme="light"] .contact-actions .ca {
+  background: #fffdf8;
+  border-color: rgba(23, 20, 15, .18);
+}
+[data-theme="light"] .contact-actions .ca--mail {
+  background: #0f7a5a;
+  border-color: #0f7a5a;
+}
+[data-theme="light"] .row,
+[data-theme="light"] .services-list > div {
+  border-color: rgba(23, 20, 15, .18);
+}
+[data-theme="light"] .orig .services-list > div a {
+  border: 1px solid rgba(23, 20, 15, .22);
+}
