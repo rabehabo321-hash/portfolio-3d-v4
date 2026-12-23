@@ -2451,12 +2451,12 @@ html[dir="rtl"] .o-foot-in { text-align: right; }
   filter: drop-shadow(0 0 6px color-mix(in srgb, var(--mint) 55%, transparent));
 }
 
-/* ---------- the phone menu ---------- */
+/* ---------- the phone menu (and the same dropdown on tablet) ---------- */
 .nav-toggle { display: none; }
 .nav-toggle svg { width: 18px; height: 18px; }
 .icon-close { display: none; }
 
-@media (max-width: 720px) {
+@media (max-width: 1024px) {
   .nav-toggle { display: inline-flex; align-items: center; justify-content: center; }
   .site-head.is-open .icon-menu { display: none; }
   .site-head.is-open .icon-close { display: block; }
@@ -3020,8 +3020,6 @@ main, .o-foot { position: relative; z-index: 1; } /* not the header: it is fixed
 /* ---------- tablet (721-1024): bar has room, hero sits centred ---------- */
 @media (min-width: 721px) and (max-width: 1024px) {
   .orig .header { padding-inline: 3%; }
-  .site-nav { gap: 14px; }
-  .site-nav a { font-size: 13px; }
   .hero .hero-inner { grid-template-columns: minmax(0, 1fr) minmax(0, 0.6fr); gap: 1.4rem; }
   .hero .portrait-wrap { width: 100%; }
 }
