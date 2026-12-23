@@ -2998,8 +2998,8 @@ main, .o-foot { position: relative; z-index: 1; } /* not the header: it is fixed
 [data-theme="light"] .o-foot-brand { color: var(--text); }
 
 @media (max-width: 560px) {
-  .o-foot-in { gap: 6px 14px; font-size: 12.5px; }
-  .o-foot-links { gap: 4px 12px; }
+  .o-foot-in { gap: 6px 10px; font-size: 12px; }
+  .o-foot-links { gap: 4px 8px; }
   .o-foot-copy { order: -1; }
   .o-foot-brand { display: none; }
 }
