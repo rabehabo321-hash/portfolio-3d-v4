@@ -34,6 +34,14 @@
   try { lang = localStorage.getItem(LANG_KEY) === "ar" ? "ar" : "en"; } catch (e) {}
 
   /* ---------- language ---------- */
+  var ORDER_MSG = {
+    en: "Hi Rabea, I saw your portfolio and I would like to know more about getting a site built.",
+    ar: "\u0645\u0633\u0627\u0621 \u0627\u0644\u062e\u064a\u0631\u060c \u0634\u0641\u062a \u0627\u0644\u0628\u0648\u0631\u062a\u0641\u0648\u0644\u064a\u0648 \u0648\u0639\u0627\u064a\u0632 \u0623\u0639\u0631\u0641 \u062a\u0641\u0627\u0635\u064a\u0644 \u0639\u0646 \u0639\u0645\u0644 \u0645\u0648\u0642\u0639."
+  };
+  function orderHref(isAr) {
+    return "https://wa.me/201002912381?text=" + encodeURIComponent(ORDER_MSG[isAr ? "ar" : "en"]);
+  }
+
   function applyLang(next) {
     lang = next === "ar" ? "ar" : "en";
     var isAr = lang === "ar";
@@ -47,6 +55,14 @@
       var text = el.getAttribute(isAr ? "data-ar" : "data-en");
       if (text !== null && text !== "") el.textContent = text;
       else if (text === "") el.textContent = "";
+    }
+
+    /* the "Order your site" buttons open WhatsApp with a message in the page language */
+    var ctaNodes = document.querySelectorAll(".nav-cta");
+    for (var c = 0; c < ctaNodes.length; c++) {
+      ctaNodes[c].setAttribute("href", orderHref(isAr));
+      ctaNodes[c].setAttribute("target", "_blank");
+      ctaNodes[c].setAttribute("rel", "noopener noreferrer");
     }
 
     if (langBtn) {
@@ -245,6 +261,22 @@
     window.addEventListener("resize", fabQueue);
     window.addEventListener("load", fabQueue);
     fabUpdate();
+  }
+
+  /* if the browser blocks the WhatsApp tab, the button falls back to the contact block */
+  var ctas = document.querySelectorAll(".nav-cta");
+  for (var ci = 0; ci < ctas.length; ci++) {
+    ctas[ci].addEventListener("click", function (e) {
+      var win = null;
+      try { win = window.open(this.href, "_blank"); } catch (err) { win = null; }
+      if (!win) {
+        e.preventDefault();
+        var target = document.getElementById("contact");
+        if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+      } else {
+        e.preventDefault();
+      }
+    });
   }
 
   applyLang(lang);
