@@ -3009,3 +3009,10 @@ main, .o-foot { position: relative; z-index: 1; } /* not the header: it is fixed
    is not drawn. Turning optical sizing off draws every letter correctly and
    keeps the same weight and the same face. */
 .hero h1, html.intro .hero h1 { font-optical-sizing: none; }
+
+/* ---------- phone: tighten the gap between the steps and the FAQ ---------- */
+@media (max-width: 720px) {
+  #how { padding-bottom: 34px; }
+  #faq { padding-top: 20px; }
+  .orig .price-line { margin-top: 22px; }
+}
