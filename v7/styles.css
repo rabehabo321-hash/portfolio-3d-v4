@@ -3067,3 +3067,14 @@ main, .o-foot { position: relative; z-index: 1; } /* not the header: it is fixed
 @media (min-width: 721px) {
   .msg-build { grid-column: 1 / -1; max-width: 760px; margin-inline: auto; }
 }
+
+/* ---------- project cards: problem, what I built, the link ---------- */
+.pd-facts { display: grid; gap: 10px; margin: 12px 0 14px; }
+.pd-facts div { display: grid; gap: 3px; }
+.pd-facts dt {
+  font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--mint);
+}
+.pd-facts dd { margin: 0; font-size: 14px; line-height: 1.65; color: var(--muted-gray); }
+[data-theme="light"] .pd-facts dd { color: #5c564b; }
+@media (max-width: 720px) { .pd-facts dd { font-size: 13.5px; } }
