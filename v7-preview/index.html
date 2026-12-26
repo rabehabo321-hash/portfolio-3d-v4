@@ -687,7 +687,7 @@
     if (p < target) { p = Math.min(target, p + rate*dt); }
     else if (p > target) { p = Math.max(target, p - rate*dt); }
     if (introOn) {
-      introP = Math.min(1, (performance.now() - introT0)/650);
+      introP = Math.min(1, (performance.now() - introT0)/1500);
       if (introP >= 1) introOn = false;
     }
     draw();
