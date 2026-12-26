@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en" dir="ltr" data-theme="dark">
-<head>
+<head><link rel="preload" as="image" href="/portfolio-3d-v4/v7-preview/machine.webp?v=6"><link rel="preload" as="image" href="/portfolio-3d-v4/v7-preview/mask.png?v=6">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark light">
@@ -517,8 +517,8 @@
     pointer-events:none;
     opacity:0;
     will-change:opacity;
-    -webkit-mask-image:url(/portfolio-3d-v4/v7-preview/webmask.png?v=2);
-    mask-image:url(/portfolio-3d-v4/v7-preview/webmask.png?v=2);
+    -webkit-mask-image:url(/portfolio-3d-v4/v7-preview/webmask.png?v=3);
+    mask-image:url(/portfolio-3d-v4/v7-preview/webmask.png?v=3);
     -webkit-mask-size:100% 100%;
     mask-size:100% 100%;
     -webkit-mask-repeat:no-repeat;
@@ -544,22 +544,37 @@
          + 'void main(){ vUv = aPos*0.5+0.5; gl_Position = vec4(aPos,0.0,1.0); }';
   var FS = 'precision mediump float;'
          + 'varying vec2 vUv;'
-         + 'uniform sampler2D uMach; uniform sampler2D uMask; uniform vec2 uTexel; uniform float uProg; uniform vec2 uCenter; uniform float uRadius;'
+         + 'uniform sampler2D uMach; uniform sampler2D uMask; uniform vec2 uTexel;'
+         + 'uniform float uProg; uniform vec2 uCenter; uniform float uRadius;'
+         + 'uniform float uIntro; uniform vec2 uOrigin; uniform float uTime;'
          + 'void main(){'
-         + '  float m = texture2D(uMask, vUv).r;'
+         + '  vec4 mk = texture2D(uMask, vUv);'
+         + '  float m = mk.r;'
+         + '  float mi = mk.r;'
          + '  vec2 d = uTexel * 2.2;'
          + '  float mx = texture2D(uMask, vUv+vec2(d.x,0.0)).r - texture2D(uMask, vUv-vec2(d.x,0.0)).r;'
          + '  float my = texture2D(uMask, vUv+vec2(0.0,d.y)).r - texture2D(uMask, vUv-vec2(0.0,d.y)).r;'
          + '  float g = length(vec2(mx,my));'
-         + '  float gate = texture2D(uMask, vUv).g;'
+         + '  float gate = mk.g;'
          + '  float rim = smoothstep(0.012, 0.34, g) * smoothstep(0.50, 0.92, m) * gate;'
          + '  vec3 base = texture2D(uMach, vUv).rgb;'
-         + '  vec3 rimCol = vec3(0.208, 0.725, 0.545);'
-         + '  vec3 rimHot = vec3(0.373, 0.878, 0.706);'
-         + '  base += mix(rimCol, rimHot, rim) * rim * 1.05;'
-         + '  float dd = length(vec2((vUv.x-uCenter.x), (vUv.y-uCenter.y)*1.25));'
-         + '  float rev = 1.0 - smoothstep(uRadius*0.55, uRadius, dd);'
-         + '  float a = clamp(m*uProg*rev + rim*uProg*0.55*rev, 0.0, 1.0);'
+         + '  vec3 vCol = vec3(0.478, 0.353, 0.937);'
+         + '  vec3 vHot = vec3(0.780, 0.678, 1.0);'
+         + '  base += mix(vCol, vHot, rim*0.6) * rim * 1.05;'
+         + '  float dp = length(vec2((vUv.x-uCenter.x), (vUv.y-uCenter.y)*1.25));'
+         + '  float rev = 1.0 - smoothstep(uRadius*0.55, uRadius, dp);'
+         + '  float patch = clamp(m*uProg*rev + rim*uProg*0.55*rev, 0.0, 1.0);'
+         + '  vec2 dv = vec2((vUv.x-uOrigin.x)*0.80, (vUv.y-uOrigin.y)*1.30);'
+         + '  float dd = clamp(length(dv)/1.05, 0.0, 1.0);'
+         + '  float th = dd*0.86;'
+         + '  float hum = smoothstep(th, th+0.16, uIntro);'
+         + '  float band = smoothstep(0.02,0.30,hum)*(1.0-smoothstep(0.62,0.98,hum));'
+         + '  float ang = atan(dv.y, dv.x);'
+         + '  float fl = 0.55 + 0.45*sin(ang*11.0 + uTime*9.0)*sin(ang*4.0 - uTime*5.0);'
+         + '  float edge = band*fl;'
+         + '  float introA = clamp(mi*(1.0-hum) + edge*0.45, 0.0, 1.0);'
+         + '  float a = clamp(max(introA, patch), 0.0, 1.0);'
+         + '  base += mix(vCol, vHot, edge*0.25) * edge * 0.85;'
          + '  gl_FragColor = vec4(base, a);'
          + '}';
 
@@ -588,7 +603,10 @@
     texel: gl.getUniformLocation(prog,'uTexel'),
     prog: gl.getUniformLocation(prog,'uProg'),
     center: gl.getUniformLocation(prog,'uCenter'),
-    radius: gl.getUniformLocation(prog,'uRadius')
+    radius: gl.getUniformLocation(prog,'uRadius'),
+    intro: gl.getUniformLocation(prog,'uIntro'),
+    origin: gl.getUniformLocation(prog,'uOrigin'),
+    time: gl.getUniformLocation(prog,'uTime')
   };
 
   gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
@@ -611,13 +629,16 @@
       gl.bindTexture(gl.TEXTURE_2D, slot);
       gl.texImage2D(gl.TEXTURE_2D, 0, fmt, fmt, gl.UNSIGNED_BYTE, im);
       ready++;
-      if (ready === 2) { resize(); draw(); }
+      if (ready === 2) {
+        resize(); draw();
+        setTimeout(function(){ introP = 0; introT0 = performance.now(); introOn = true; kick(); }, 600);
+      }
     };
     im.src = url;
   }
   var texMach = tex(), texMask = tex(), ready = 0;
-  load('/portfolio-3d-v4/v7-preview/machine.webp?v=5', texMach, gl.RGBA);
-  load('/portfolio-3d-v4/v7-preview/mask.png?v=5', texMask, gl.RGBA);
+  load('/portfolio-3d-v4/v7-preview/machine.webp?v=6', texMach, gl.RGBA);
+  load('/portfolio-3d-v4/v7-preview/mask.png?v=6', texMask, gl.RGBA);
 
   var dpr = Math.min(2, window.devicePixelRatio || 1);
   function resize(){
@@ -627,7 +648,8 @@
     gl.viewport(0, 0, canvas.width, canvas.height);
   }
 
-  var p = 0, target = 0, rateIn = 1/0.30, rateOut = 1/0.30, running = false, lastT = 0, decay = null;
+  var p = 0, target = 0, rateIn = 1/0.30, rateOut = 1/0.30, running = false, lastT = 0, hold = null;
+  var introP = 0, introOn = false, introT0 = 0;
   var cx = 0.5, cy = 0.5;   // reveal centre in texture UV
   function setCentre(e){
     var r = host.getBoundingClientRect();
@@ -645,6 +667,9 @@
     gl.uniform1f(U.prog, p);
     gl.uniform2f(U.center, cx, cy);
     gl.uniform1f(U.radius, 0.29);
+    gl.uniform1f(U.intro, introP);
+    gl.uniform2f(U.origin, 0.44, 0.82);
+    gl.uniform1f(U.time, performance.now()/1000);
     // the photo leans with the pointer; carry the same transform onto the machine layer
     var tr = getComputedStyle(img).transform;
     canvas.style.transform = (tr && tr !== 'none') ? tr : '';
@@ -658,35 +683,48 @@
     var rate = (target > p) ? rateIn : rateOut;
     if (p < target) { p = Math.min(target, p + rate*dt); }
     else if (p > target) { p = Math.max(target, p - rate*dt); }
+    if (introOn) {
+      introP = Math.min(1, (performance.now() - introT0)/650);
+      if (introP >= 1) introOn = false;
+    }
     draw();
-    if (Math.abs(p - target) < 0.001) { p = target; draw(); running = false; lastT = 0; return; }
+    if (!introOn && Math.abs(p - target) < 0.001) { p = target; draw(); running = false; lastT = 0; return; }
     requestAnimationFrame(frame);
   }
   function kick(){ if (running) return; running = true; lastT = 0; requestAnimationFrame(frame); }
 
   var canHover = window.matchMedia('(hover: hover)').matches;
+  function poke(e, fast){
+    if (introOn) return;
+    setCentre(e); clearTimeout(hold);
+    target = 1; rateIn = fast ? 1/0.15 : 1/0.18; rateOut = 1/0.30; kick();
+    hold = setTimeout(function(){ target = 0; kick(); }, 350);
+  }
   host.addEventListener('pointerenter', function(e){
     if (e.pointerType === 'touch') return;
-    setCentre(e); clearTimeout(decay); target = 1; rateIn = 1/0.30; rateOut = 1/0.30; kick();
+    poke(e, false);
   });
   host.addEventListener('pointermove', function(e){
     if (e.pointerType === 'touch') return;
-    setCentre(e); if (target !== 1) { target = 1; } kick();
+    poke(e, false);
   });
   host.addEventListener('pointerleave', function(e){
     if (e.pointerType === 'touch') return;
-    target = 0; kick();
+    clearTimeout(hold); target = 0; kick();
   });
   host.addEventListener('pointerdown', function(e){
     if (e.pointerType === 'mouse' && canHover) return;
-    setCentre(e); clearTimeout(decay);
-    target = 1; rateIn = 1/0.15; rateOut = 1/0.45; kick();
-    decay = setTimeout(function(){ target = 0; kick(); }, 1200);
+    if (introOn) return;
+    setCentre(e); clearTimeout(hold);
+    target = 1; rateIn = 1/0.15; rateOut = 1/0.35; kick();
+    hold = setTimeout(function(){ target = 0; kick(); }, 700);
   });
 
   window.addEventListener('resize', function(){ if (ready === 2) draw(); });
-  window.__v7machine = { state: function(){ return {p:p, target:target, ready:ready, cx:cx, cy:cy}; },
-                         pulse: function(v){ target = v ? 1 : 0; kick(); } };
+  window.__v7machine = { state: function(){ return {p:p, target:target, ready:ready, cx:cx, cy:cy, intro:introP, introOn:introOn}; },
+                         pulse: function(v){ target = v ? 1 : 0; kick(); },
+                         freezeIntro: function(v){ introOn = false; introP = v; draw(); },
+                         replayIntro: function(){ introP = 0; introT0 = performance.now(); introOn = true; kick(); } };
 })();
 </script>
 
