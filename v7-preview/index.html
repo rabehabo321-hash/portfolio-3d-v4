@@ -560,10 +560,12 @@
          + '  vec3 base = texture2D(uMach, vUv).rgb;'
          + '  vec3 vCol = vec3(0.478, 0.353, 0.937);'
          + '  vec3 vHot = vec3(0.780, 0.678, 1.0);'
-         + '  base += mix(vCol, vHot, rim*0.6) * rim * 1.05;'
+         + '  base += mix(vCol, vHot, rim*0.6) * rim * 0.0;'
          + '  float dp = length(vec2((vUv.x-uCenter.x), (vUv.y-uCenter.y)*1.25));'
          + '  float rev = 1.0 - smoothstep(uRadius*0.55, uRadius, dp);'
-         + '  float patch = clamp(m*uProg*rev + rim*uProg*0.55*rev, 0.0, 1.0);'
+         + '  float ring = smoothstep(uRadius*0.80, uRadius*0.97, dp) * (1.0 - smoothstep(uRadius*0.97, uRadius*1.12, dp));'
+         + '  float ringA = clamp(ring*uProg, 0.0, 1.0);'
+         + '  float patch = clamp(m*uProg*rev + ringA*0.95, 0.0, 1.0);'
          + '  vec2 dv = vec2((vUv.x-uOrigin.x)*0.80, (vUv.y-uOrigin.y)*1.30);'
          + '  float dd = clamp(length(dv)/1.05, 0.0, 1.0);'
          + '  float th = dd*0.86;'
@@ -575,6 +577,7 @@
          + '  float introA = clamp(mi*(1.0-hum) + edge*0.45, 0.0, 1.0);'
          + '  float a = clamp(max(introA, patch), 0.0, 1.0);'
          + '  base += mix(vCol, vHot, edge*0.25) * edge * 0.85;'
+         + '  base = mix(base, mix(vCol, vHot, ring*0.40)*1.25, ringA*0.92);'
          + '  gl_FragColor = vec4(base, a);'
          + '}';
 
